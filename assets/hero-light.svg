@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Muse Glimmer 1.5 benchmark hero">
+<rect width="1200" height="300" fill="#ffffff"/>
+<rect x="0" y="0" width="8" height="300" fill="#087f5b"/>
+<text x="32" y="62" font-family="system-ui,sans-serif" font-size="32" font-weight="800" fill="#1f2328">Muse Glimmer 1.5 30B · 本地实测矩阵</text>
+<text x="32" y="98" font-family="system-ui,sans-serif" font-size="16" fill="#57606a">Meta Superintelligence Labs · 2026-12-18 发布 · Apache-2.0 · 29.6B 稠密多模态 · 1M+ 上下文 · DFlash-2</text>
+<rect x="32" y="128" width="272" height="132" rx="12" fill="#f0f3f6" stroke="#087f5b" stroke-width="1"/>
+<text x="50" y="188" font-family="system-ui,sans-serif" font-size="42" font-weight="800" fill="#087f5b">271.8</text>
+<text x="50" y="228" font-family="system-ui,sans-serif" font-size="12" fill="#57606a">tok/s · RTX 5090 INT4 @128 + DFlash2（官方）</text>
+<rect x="324" y="128" width="272" height="132" rx="12" fill="#f0f3f6" stroke="#087f5b" stroke-width="1"/>
+<text x="342" y="188" font-family="system-ui,sans-serif" font-size="42" font-weight="800" fill="#0969da">553</text>
+<text x="342" y="228" font-family="system-ui,sans-serif" font-size="12" fill="#57606a">tok/s · 2×RTX 3090 vLLM code（社区一手）</text>
+<rect x="616" y="128" width="272" height="132" rx="12" fill="#f0f3f6" stroke="#087f5b" stroke-width="1"/>
+<text x="634" y="188" font-family="system-ui,sans-serif" font-size="42" font-weight="800" fill="#087f5b">34</text>
+<text x="634" y="228" font-family="system-ui,sans-serif" font-size="12" fill="#57606a">AA 智能指数 v5.0.2（官方模型卡）</text>
+<rect x="908" y="128" width="272" height="132" rx="12" fill="#f0f3f6" stroke="#087f5b" stroke-width="1"/>
+<text x="926" y="188" font-family="system-ui,sans-serif" font-size="42" font-weight="800" fill="#0969da">74.1</text>
+<text x="926" y="228" font-family="system-ui,sans-serif" font-size="12" fill="#57606a">DeepSWE v1.1（上一代仅 4.4）</text>
+<text x="1176" y="284" font-family="system-ui,sans-serif" font-size="11" fill="#57606a" text-anchor="end">https://github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks</text>
+</svg>
