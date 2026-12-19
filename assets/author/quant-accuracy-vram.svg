@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="400" viewBox="0 0 860 400" role="img" aria-label="Quantization trade-off — Unsloth UD v3.1 Top-1 vs BF16 GGUF (695K tokens, 10 domains)"><rect width="860" height="400" fill="#ffffff"/><text x="24" y="34" font-family="system-ui,sans-serif" font-size="18" font-weight="700" fill="#1f2328">Quantization trade-off — Unsloth UD v3.1 Top-1 vs BF16 GGUF (695K tokens, 10 domains)</text>
+<line x1="110" y1="330" x2="800" y2="330" stroke="#57606a" stroke-width="1.5"/>
+<text x="44" y="210" font-family="system-ui,sans-serif" font-size="12" font-weight="400" fill="#57606a" text-anchor="middle">Top-1 %</text>
+<line x1="110" y1="330.0" x2="800" y2="330.0" stroke="#d8dee4" stroke-width="1"/>
+<text x="98" y="334.0" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#57606a" text-anchor="end">0</text>
+<line x1="110" y1="270.0" x2="800" y2="270.0" stroke="#d8dee4" stroke-width="1"/>
+<text x="98" y="274.0" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#57606a" text-anchor="end">25</text>
+<line x1="110" y1="210.0" x2="800" y2="210.0" stroke="#d8dee4" stroke-width="1"/>
+<text x="98" y="214.0" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#57606a" text-anchor="end">50</text>
+<line x1="110" y1="150.0" x2="800" y2="150.0" stroke="#d8dee4" stroke-width="1"/>
+<text x="98" y="154.0" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#57606a" text-anchor="end">75</text>
+<line x1="110" y1="90.0" x2="800" y2="90.0" stroke="#d8dee4" stroke-width="1"/>
+<text x="98" y="94.0" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#57606a" text-anchor="end">100</text>
+<rect x="138.75" y="116.71199999999996" width="51.5" height="213.28800000000004" rx="4" fill="#8250df"/>
+<text x="164.5" y="110.71199999999996" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#8250df" text-anchor="middle">88.9</text>
+<text x="167.5" y="354" font-family="system-ui,sans-serif" font-size="10" font-weight="400" fill="#1f2328" text-anchor="middle">IQ2_XXS 10.7</text>
+<rect x="253.75" y="108.36000000000001" width="51.5" height="221.64" rx="4" fill="#8250df"/>
+<text x="279.5" y="102.36000000000001" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#8250df" text-anchor="middle">92.3</text>
+<text x="282.5" y="354" font-family="system-ui,sans-serif" font-size="10" font-weight="400" fill="#1f2328" text-anchor="middle">IQ3_XXS 13.1</text>
+<rect x="368.75" y="102.33599999999998" width="51.5" height="227.66400000000002" rx="4" fill="#8250df"/>
+<text x="394.5" y="96.33599999999998" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#8250df" text-anchor="middle">94.9</text>
+<text x="397.5" y="354" font-family="system-ui,sans-serif" font-size="10" font-weight="400" fill="#1f2328" text-anchor="middle">IQ4_XS 15.7</text>
+<rect x="483.75" y="97.29600000000002" width="51.5" height="232.70399999999998" rx="4" fill="#8250df"/>
+<text x="509.5" y="91.29600000000002" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#8250df" text-anchor="middle">97.0</text>
+<text x="512.5" y="354" font-family="system-ui,sans-serif" font-size="10" font-weight="400" fill="#1f2328" text-anchor="middle">Q5_K_M 19.2</text>
+<rect x="598.75" y="94.00799999999998" width="51.5" height="235.99200000000002" rx="4" fill="#8250df"/>
+<text x="624.5" y="88.00799999999998" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#8250df" text-anchor="middle">98.3</text>
+<text x="627.5" y="354" font-family="system-ui,sans-serif" font-size="10" font-weight="400" fill="#1f2328" text-anchor="middle">Q6_K_XL 26.3</text>
+<rect x="713.75" y="93.36000000000001" width="51.5" height="236.64" rx="4" fill="#8250df"/>
+<text x="739.5" y="87.36000000000001" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#8250df" text-anchor="middle">98.6</text>
+<text x="742.5" y="354" font-family="system-ui,sans-serif" font-size="10" font-weight="400" fill="#1f2328" text-anchor="middle">Q8_0 29.6</text>
+<rect x="420" y="50" width="14" height="14" rx="3" fill="#8250df"/>
+<text x="440" y="62" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#1f2328" text-anchor="start">Top-1 vs BF16</text>
+<text x="110" y="384" font-family="system-ui,sans-serif" font-size="10.5" font-weight="400" fill="#57606a" text-anchor="start">KLD: 0.1085 / 0.0566 / 0.0312 / 0.0142 / 0.0066 / 0.0054. QAT weights (UD-Q4_K_XL / NVFP4) measured vs their own QAT reference — not on this curve.</text>
+</svg>
