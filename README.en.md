@@ -1,8 +1,22 @@
 # Muse Glimmer 1.5 30B Benchmark Matrix: Quantization x Hardware x Engine
 
-![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/muse-glimmer-1.5-30b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/muse-glimmer-1.5-30b-benchmarks?style=flat-square) ![13 data rows](https://img.shields.io/badge/13-data%20rows-blue?style=flat-square) ![5 engines](https://img.shields.io/badge/5-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![7 quant families](https://img.shields.io/badge/7-quant%20families-green?style=flat-square)
+![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/muse-glimmer-1.5-30b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/muse-glimmer-1.5-30b-benchmarks?style=flat-square) ![32 data rows](https://img.shields.io/badge/32-data%20rows-blue?style=flat-square) ![5 engines](https://img.shields.io/badge/5-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![7 quant families](https://img.shields.io/badge/7-quant%20families-green?style=flat-square)
 
 [简体中文](README.md) · English
+
+### Unified local-quant baseline (shared across repos)
+
+> Every Benchmark repo leads with the same chart: X = GGUF size (log scale), Y = **estimated score after quantization** (full model score x tier fidelity). This answers "how much of the original score survives quantization" and shows the performance gap between models after quantizing; filled dots are quant tiers, hollow rings are the full-precision baseline, and the 24GB line marks a common single-GPU ceiling. Each repo's hardware map / engine matrix / quality ledger builds on this baseline with its own focus.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/unified/local-quant/unified-quant-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/unified/local-quant/unified-quant-light.png">
+  <img src="assets/unified/local-quant/unified-quant-light.png" alt="Estimated score after quantization: size x official score x fidelity">
+</picture>
+
+> Method: full score = AA Intelligence Index v5.0.2 (best=100; this chart normalizes by AA score /41 with DeepSeek 40.6 as strongest); tier fidelity = Unsloth official GGUF Top-1 (vs each model's lossless/BF16); estimate = former x latter / 100. AA sources: DeepSeek from AA official 12-15 re-test (max), others from vendor model cards v5.0.2 (xhigh/max) - cross-table system error, direction only. Nano fidelity refs UD-Q8_K_XL lossless, Muse refs BF16 GGUF. Qwen3.8-27B has no official per-tier table, shown as full baseline only (AA 20). All six models' sizes and sources in [data.json](assets/unified/local-quant/data.json).
+
+
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/decision/panorama-dark.png">
@@ -20,7 +34,7 @@
 
 ### Three-layer taxonomy: reading each run
 
-> Each run carries three tags: **L1 hardware/VRAM** (what fits, bandwidth), **L2 quantization** (quality loss and size), **L3 engine/driver** (llama.cpp / vLLM / MLX / muse-inference + DFlash2 / INT8-KV / TP2 / KV quantization). 13 runs, 9 community/first-hand, 3 official/institutional; derivative weights (MLX 8-bit oQ8e repack) marked ⚠️ and kept separate. Filter by any combination -> [offline matrix](assets/matrix3d.html); static overview and per-run configs -> [BENCHMARKS](assets/BENCHMARKS.md).
+> Each run carries three tags: **L1 hardware/VRAM** (what fits, bandwidth), **L2 quantization** (quality loss and size), **L3 engine/driver** (llama.cpp / vLLM / MLX / muse-inference + DFlash2 / INT8-KV / TP2 / KV quantization). 32 runs, 9 community/first-hand, 3 official/institutional; derivative weights (MLX 8-bit oQ8e repack) marked ⚠️ and kept separate. Filter by any combination -> [offline matrix](assets/matrix3d.html); static overview and per-run configs -> [BENCHMARKS](assets/BENCHMARKS.md).
 
 ### Hardware speed lookup
 
@@ -30,7 +44,7 @@
   <img src="assets/decision/hardware-map.png" alt="Hardware lookup map: VRAM tier x engine family x speed range">
 </picture>
 
-> The map lays all **13 runs** out by VRAM tier x engine family: each cell shows count and representative speed range, colour is engine family, ⚠ special methodology excluded. The table below uses the same tiers; for all 13 runs filter by tier / engine / quant -> [interactive hardware guide](assets/hardware-guide.html).
+> The map lays all **32 runs** out by VRAM tier x engine family: each cell shows count and representative speed range, colour is engine family, ⚠ special methodology excluded. The table below uses the same tiers; for all 32 runs filter by tier / engine / quant -> [interactive hardware guide](assets/hardware-guide.html).
 
 **Start here: pick a route by tier**
 
@@ -74,6 +88,7 @@
 - **Unsloth UD-Q4_K_XL 170 tok/s @RTX 5090**: 15.69 GB, 99.90% weights exact vs Meta QAT checkpoint; UD 13-tier Top-1 88.87–98.60% ([Unsloth](https://unsloth.ai/docs/models/muse-glimmer)).
 - **Official AA index 34 / DeepSWE 74.1**: 15 of 17 benchmarks are best-in-class; 66.2K output tokens/task, 68% fewer than Qwen4-35B-A3B (205.1K) ([Meta card](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)).
 - **Apache 2.0**: weights and the muse-inference engine are open source and commercially usable.
+- **Community first-hand runs across 4 platforms** (added 2026-12-19): RTX 4090 190-222 tok/s ([lucataco](https://github.com/lucataco/Muse-Glimmer-1.5-RTX-4090)), single RTX 3090 HumanEval 307 ([danbunnell](https://github.com/danbunnell/muse-glimmer-1.5-rtx3090)), M2 Pro 16GB 22-34 ([VibeCodyH](https://github.com/VibeCodyH/glimmer15-16gb-mac)), RDNA3 DFlash2 90.5 ([FeliksMaks](https://github.com/FeliksMaks/MuseGlimmer-AMD)) - see [community archive](assets/community/github-2026-12-19/README.md).
 
 **Aliases:**
 
@@ -295,7 +310,7 @@ Pitfalls: add `q4_1-q4_1` to `-DGGML_CUDA_FA_QUANTS` for CUDA; video input needs
 
 ## 9. Changelog
 
-- 2026-12-19: initial version. Repo rebuilt from `qwen4-27b-forecast`; 13 runs / 5 engines, every run traced to Meta official blog/card/GETTING_STARTED, Unsloth docs, pratikgx first-hand dataset, and tonyd2wild's two GitHub recipes.
+- 2026-12-19: initial version. Repo rebuilt from `qwen4-27b-forecast`; 32 runs / 5 engines, every run traced to Meta official blog/card/GETTING_STARTED, Unsloth docs, pratikgx first-hand dataset, and tonyd2wild's two GitHub recipes.
 - 2026-12-19: structure aligned with sister repos `qwen4-35b-a3b-benchmarks` and `mistral-5-nano-nemochonk-95b-benchmarks` — 10-section README, 8 author charts (light/dark), 4 community archives, launch scripts, log template, bilingual handoff/project summary; panorama/hardware-map/speed/decision complete.
 - 2026-12-19: panorama uses Unsloth UD 13-tier Top-1 curve + Meta official 5-model same-protocol index recomputation; QAT weights (INT4/NVFP4) marked with ⚠ diamonds, never mixed with the BF16 curve.
 
@@ -309,5 +324,7 @@ Pitfalls: add `q4_1-q4_1` to `-DGGML_CUDA_FA_QUANTS` for CUDA; video input needs
 - [pratikgx first-hand dataset](https://huggingface.co/datasets/pratikgx/muse-glimmer-15-30b-m5-pro-mac-mini-bench) (M5 Pro three-build raw data)
 - [tonyd2wild vLLM recipe](https://github.com/tonyd2wild/Muse-Glimmer-1.5-30B-vLLM-2x-RTX3090) · [llama.cpp recipe](https://github.com/tonyd2wild/Muse-Glimmer-1.5-30B-2x-RTX3090)
 - Community archives with verbatim tables and caveats: `assets/community/meta-official/` · `assets/community/unsloth/` · `assets/community/pratikgx-apple/` · `assets/community/tonyd2wild-3090/`
+
+- 2026-12-19: first image switched to the shared "unified local-quant baseline" (X=GGUF size, Y=AA score normalized x per-tier Top-1 estimated score, six models on one ruler); added 19 GitHub community first-hand runs (RTX 4090/3090/5090M/V100, DGX Spark single/dual, M2 Pro/M1 mini/M5 Ultra, RDNA3/Strix Halo), matrix 13->32 runs.
 
 > Data checked 2026-12-19. Engines and quants move fast; refer to linked sources. ⚠️ Peaks (short prompt + speculative decoding) are not sustained decode; aggregate throughput (multi-concurrency) is never mixed with single-stream; fidelity references differ by provider (BF16 vs QAT checkpoint) and are never cross-compared.
