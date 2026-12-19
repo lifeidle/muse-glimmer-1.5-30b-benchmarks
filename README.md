@@ -1,8 +1,21 @@
 # Muse Glimmer 1.5 30B 实测矩阵：量化 × 硬件 × 引擎
 
-![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/muse-glimmer-1.5-30b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/muse-glimmer-1.5-30b-benchmarks?style=flat-square) ![13 data rows](https://img.shields.io/badge/13-data%20rows-blue?style=flat-square) ![5 engines](https://img.shields.io/badge/5-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![7 quant families](https://img.shields.io/badge/7-quant%20families-green?style=flat-square)
+![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/muse-glimmer-1.5-30b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/muse-glimmer-1.5-30b-benchmarks?style=flat-square) ![32 data rows](https://img.shields.io/badge/32-data%20rows-blue?style=flat-square) ![5 engines](https://img.shields.io/badge/5-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![7 quant families](https://img.shields.io/badge/7-quant%20families-green?style=flat-square)
 
 [English](README.en.md) · 简体中文
+
+### 本地量化选型统一基线（三仓共用）
+
+> 所有 Benchmark 仓的首张图统一为这张：X=GGUF 体积（对数轴）、Y=**量化后推测跑分**（满血跑分 × 该档保真度）。这才回答"量化后大概能跑到原来多少分"，能直接看出各模型量化后的性能差异；实心圆是量化档、空心圈是满血基准，24GB 竖线是消费级单卡上限。各仓后面的硬件地图 / 引擎矩阵 / 质量台账是在这张基线之上按本仓侧重点展开。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/unified/local-quant/unified-quant-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/unified/local-quant/unified-quant-light.png">
+  <img src="assets/unified/local-quant/unified-quant-light.png" alt="量化后推测跑分：体积 × 官方跑分 × 保真度">
+</picture>
+
+> 算法：满血跑分取 AA Intelligence Index v5.0.2 综合分（最强=100；本图用 AA 综合分 /41 归一，DeepSeek 40.6 为最强），逐档保真度取 Unsloth 官方 GGUF 实测 Top-1（vs 各自 lossless/BF16），推测分=前者×后者/100。AA 综合分来源：DeepSeek 为 AA 官方 12-15 重测(max)，其余为厂商模型卡 v5.0.2 表(xhigh/max)，跨表有系统误差、只作方向参考。Nano 保真度参考是 UD-Q8_K_XL lossless、Muse 是 BF16 GGUF。Qwen3.8-27B 官方无逐档表，仅示满血基准点（AA 20）。六款模型体积与来源见 [data.json](assets/unified/local-quant/data.json)。
+
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/decision/panorama-dark.png">
@@ -20,7 +33,7 @@
 
 ### 三层分类：看懂每条实测
 
-> 每条实测同时打三个标签：**L1 硬件/显存**（装得下什么、带宽多少）、**L2 量化版本**（质量损失与体积）、**L3 引擎驱动**（llama.cpp / vLLM / MLX / muse-inference + DFlash2 / INT8-KV / TP2 / KV 量化等技术）。共 13 条、社区/一手 6 条、官方/机构 7 条；衍生权重（MLX 8-bit oQ8e 社区重打包）标 ⚠️ 并单列，不与官方 QAT 权重混排。按任意维度组合筛选 → [离线交互矩阵](assets/matrix3d.html)（无需联网）；静态分类总览图、逐条配置与来源 → [BENCHMARKS](assets/BENCHMARKS.md)。
+> 每条实测同时打三个标签：**L1 硬件/显存**（装得下什么、带宽多少）、**L2 量化版本**（质量损失与体积）、**L3 引擎驱动**（llama.cpp / vLLM / MLX / muse-inference + DFlash2 / INT8-KV / TP2 / KV 量化等技术）。共 32 条、社区/一手 25 条、官方/机构 7 条；衍生权重（MLX 8-bit oQ8e 社区重打包）标 ⚠️ 并单列，不与官方 QAT 权重混排。按任意维度组合筛选 → [离线交互矩阵](assets/matrix3d.html)（无需联网）；静态分类总览图、逐条配置与来源 → [BENCHMARKS](assets/BENCHMARKS.md)。
 
 ### 硬件速度速查
 
@@ -30,7 +43,7 @@
   <img src="assets/decision/hardware-map.png" alt="硬件速查地图：显存档位 × 引擎族 × 速度区间">
 </picture>
 
-> 上图把全部 **13 条实测**按 **显存档位 × 引擎族**铺开：每格是条数与代表速度区间，颜色是引擎族，⚠ 特殊口径不进区间。下方表格改用同一套档位重排；要看全部 13 条可按档位 / 引擎 / 量化筛选 → [交互式硬件速查](assets/hardware-guide.html)。
+> 上图把全部 **32 条实测**按 **显存档位 × 引擎族**铺开：每格是条数与代表速度区间，颜色是引擎族，⚠ 特殊口径不进区间。下方表格改用同一套档位重排；要看全部 32 条可按档位 / 引擎 / 量化筛选 → [交互式硬件速查](assets/hardware-guide.html)。
 
 **先看这张：按档位选路线**
 
@@ -74,6 +87,7 @@
 - **Unsloth UD-Q4_K_XL 170 tok/s @RTX 5090**：15.69 GB，99.90% 权重精确匹配 Meta QAT checkpoint；UD 13 档 Top-1 88.87–98.60%（[Unsloth](https://unsloth.ai/docs/models/muse-glimmer)）。
 - **官方 AA 智能指数 34 / DeepSWE 74.1**：17 项评测 15 项最优；每任务输出 66.2K token，比 Qwen4-35B-A3B（205.1K）省 68%（[Meta 模型卡](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)）。
 - **Apache 2.0**：权重与推理引擎 muse-inference 均开源，可商用。
+- **社区一手实测覆盖 4 类平台**（2026-12-19 收录）：RTX 4090 190–222 tok/s（[lucataco](https://github.com/lucataco/Muse-Glimmer-1.5-RTX-4090)）、单张 3090 HumanEval 307（[danbunnell](https://github.com/danbunnell/muse-glimmer-1.5-rtx3090)）、M2 Pro 16GB 22–34（[VibeCodyH](https://github.com/VibeCodyH/glimmer15-16gb-mac)）、RDNA3 DFlash2 90.5（[FeliksMaks](https://github.com/FeliksMaks/MuseGlimmer-AMD)）——详见 [社区档案](assets/community/github-2026-12-19/README.md)。
 
 **常见叫法 / Aliases**（便于搜索）：
 
@@ -322,5 +336,7 @@ A：Apache-2.0，权重与 muse-inference 引擎均可商用。
 - [pratikgx 一手数据集](https://huggingface.co/datasets/pratikgx/muse-glimmer-15-30b-m5-pro-mac-mini-bench)（M5 Pro 三构建原始数据）
 - [tonyd2wild vLLM 配方](https://github.com/tonyd2wild/Muse-Glimmer-1.5-30B-vLLM-2x-RTX3090) · [llama.cpp 配方](https://github.com/tonyd2wild/Muse-Glimmer-1.5-30B-2x-RTX3090)
 - 社区档案逐项照录与 caveat：`assets/community/meta-official/` · `assets/community/unsloth/` · `assets/community/pratikgx-apple/` · `assets/community/tonyd2wild-3090/`
+
+- 2026-12-19：首图改为三仓共用的「本地量化选型统一基线」（X=GGUF 体积、Y=AA 综合分归一 × 逐档 Top-1 推测跑分，六模型同尺）；新增 19 条 GitHub 社区一手实测（RTX 4090/3090/5090M/V100、DGX Spark 单/双卡、M2 Pro/M1 mini/M5 Ultra、RDNA3/Strix Halo），矩阵 13→32 条。
 
 > 数据核对时间：2026-12-19。引擎和量化档更新很快，引用数字请以链接原文为准。⚠️ 峰值（短提示 + 投机解码）不等于常规解码速度；聚合吞吐（多并发）不与单流混排；不同机构的保真度参考对象不同（BF16 vs QAT checkpoint），不可横比。
