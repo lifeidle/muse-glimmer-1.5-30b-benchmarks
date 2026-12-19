@@ -10,7 +10,7 @@
 
 ## 2. 当前仓库状态
 
-- 13 条实测 / 5 引擎（muse-inference、vLLM、llama.cpp、MLX、Unsloth）/ 7 量化族；截至 2026-12-19。
+- 32 条实测 / 5 引擎（muse-inference、vLLM、llama.cpp、MLX、Unsloth）/ 7 量化族；截至 2026-12-19。
 - README 中英各 10 节；BENCHMARKS 中英；8 张 author 图（明暗双版）；决策页 decision.html、matrix3d.html、hardware-guide.html；全景/硬件速查/速度/跨模型质量图（明暗 + 中英）。
 - 4 个社区档案：`community/meta-official/`、`community/unsloth/`、`community/pratikgx-apple/`、`community/tonyd2wild-3090/`。
 
@@ -19,7 +19,7 @@
 | 文件 | 职责 |
 |---|---|
 | `README.md` / `README.en.md` | 首页：全景图、硬件速查、TL;DR、8 图、10 节正文、来源 |
-| `assets/BENCHMARKS.md` / `.en.md` | 逐条实测矩阵（13 条）+ 一手表格照录 + 质量基线 |
+| `assets/BENCHMARKS.md` / `.en.md` | 逐条实测矩阵（32 条）+ 一手表格照录 + 质量基线 |
 | `assets/matrix3d/data.json` | 实测矩阵唯一数据源（meta + records） |
 | `assets/decision/data.json` | 全景对决器数据（baseModels + quants + panels） |
 | `assets/decision.html` / `matrix3d.html` / `hardware-guide.html` | 离线交互页（内嵌 data.json） |
