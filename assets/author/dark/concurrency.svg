@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="400" viewBox="0 0 860 400" role="img" aria-label="Concurrent requests — aggregate throughput (2x RTX 3090, llama.cpp, DFlash2)"><rect width="860" height="400" fill="#0d1117"/><text x="24" y="34" font-family="system-ui,sans-serif" font-size="18" font-weight="700" fill="#e6edf3">Concurrent requests — aggregate throughput (2x RTX 3090, llama.cpp, DFlash2)</text>
+<line x1="110" y1="330" x2="800" y2="330" stroke="#8b949e" stroke-width="1.5"/>
+<text x="44" y="210" font-family="system-ui,sans-serif" font-size="12" font-weight="400" fill="#8b949e" text-anchor="middle">tok/s</text>
+<line x1="110" y1="330.0" x2="800" y2="330.0" stroke="#30363d" stroke-width="1"/>
+<text x="98" y="334.0" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#8b949e" text-anchor="end">0</text>
+<line x1="110" y1="270.0" x2="800" y2="270.0" stroke="#30363d" stroke-width="1"/>
+<text x="98" y="274.0" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#8b949e" text-anchor="end">85</text>
+<line x1="110" y1="210.0" x2="800" y2="210.0" stroke="#30363d" stroke-width="1"/>
+<text x="98" y="214.0" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#8b949e" text-anchor="end">170</text>
+<line x1="110" y1="150.0" x2="800" y2="150.0" stroke="#30363d" stroke-width="1"/>
+<text x="98" y="154.0" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#8b949e" text-anchor="end">255</text>
+<line x1="110" y1="90.0" x2="800" y2="90.0" stroke="#30363d" stroke-width="1"/>
+<text x="98" y="94.0" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#8b949e" text-anchor="end">340</text>
+<rect x="194.0" y="178.23529411764707" width="56" height="151.76470588235293" rx="4" fill="#58a6ff"/>
+<text x="222.0" y="172.23529411764707" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#58a6ff" text-anchor="middle">215.0</text>
+<text x="225.0" y="354" font-family="system-ui,sans-serif" font-size="10" font-weight="400" fill="#e6edf3" text-anchor="middle">1 stream</text>
+<rect x="424.0" y="140.8235294117647" width="56" height="189.1764705882353" rx="4" fill="#58a6ff"/>
+<text x="452.0" y="134.8235294117647" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#58a6ff" text-anchor="middle">268.0</text>
+<text x="455.0" y="354" font-family="system-ui,sans-serif" font-size="10" font-weight="400" fill="#e6edf3" text-anchor="middle">2 streams</text>
+<rect x="654.0" y="104.11764705882354" width="56" height="225.88235294117646" rx="4" fill="#58a6ff"/>
+<text x="682.0" y="98.11764705882354" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#58a6ff" text-anchor="middle">320.0</text>
+<text x="685.0" y="354" font-family="system-ui,sans-serif" font-size="10" font-weight="400" fill="#e6edf3" text-anchor="middle">3 streams</text>
+<rect x="420" y="50" width="14" height="14" rx="3" fill="#58a6ff"/>
+<text x="440" y="62" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#e6edf3" text-anchor="start">aggregate tok/s</text>
+<text x="110" y="384" font-family="system-ui,sans-serif" font-size="10.5" font-weight="400" fill="#8b949e" text-anchor="start">Code workload: per-stream 215 / 154 / 134 tok/s as streams grow; aggregate is NOT a single-request speed. Source: tonyd2wild llama.cpp README.</text>
+</svg>
