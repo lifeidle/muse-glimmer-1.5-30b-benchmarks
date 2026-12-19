@@ -1,7 +1,7 @@
 # Qwen4-27B Forecast
 
 > Tracking the latest public clues and expected performance of Qwen4-27B · switching to benchmarks once weights drop
-> Stage: **watching** · Updated 2026-12-12 · [中文版](./README.md) · [Previous-gen archive](./archive/docs/qwen3.8-benchmark-archive.en.md)
+> Stage: **watching** · Updated 2026-12-19 · [中文版](./README.md) · [Previous-gen archive](./archive/docs/qwen3.8-benchmark-archive.en.md)
 
 ---
 
@@ -10,12 +10,15 @@
 ![News grid light](./archive/assets/qwen4-news-grid.svg#gh-light-mode-only)
 ![News grid dark](./archive/assets/qwen4-news-grid-dark.svg#gh-dark-mode-only)
 
-**Current assessment (Dec 4)**: code support is fully in place (transformers v5.26.0); **only the weights are missing**. Today's open release was 35B-A3B (MoE), not 27B — whether 27B stays dense or changes architecture remains unconfirmed.
+**Current assessment (Dec 19)**: code support is fully in place (transformers v5.26.0); **only the weights are missing**. On Dec 18 leaker shaun said **27B is still training, and whether it ships depends on RL progress**, and that 27B **does not use Engram** and denied a Loop architecture — consistent with the dense GDN+QSA architecture in the Dec 3 code. Still no official date. All items are leaker/clue grade, not official confirmation.
 
 <details><summary>Full news list with source links (click to expand)</summary>
 
 | Time | News | Grade | Source |
 |---|---|:---:|---|
+| **Dec 18** | Leaker shaun: Qwen4-27B **still in training**, release depends on reinforcement-learning progress; separately said 27B **does not use Engram** and denied Loop architecture; also teased a 300–400B coding-specialized open model (possibly `qwen4-coder-plus`, hinted in Qwen Code repo Oct 28) — not an official statement; architecture aligns with Dec 3 transformers code, no date | 🟡 | [Zhixing/Xiang calls via NetEase](https://www.163.com/dy/article/LEEI00LJ0556KHRQ.html) |
+| **Dec 10** | r/LocalLLaMA thread (405+ upvotes); community speculates Air sits below Flash / is an internal codename — **no official basis**, no numeric extrapolation | 🟡 | [MindPattern](https://mindpattern.ai/f/38225) |
+| **Dec 9** | QwenLM/open-computer-use PR #9 (v0.30.0, merged) first shows unannounced `qwen4-air`: OPCBench macOS 100 tasks, 57/100 paired, R2 score 80.47 (gpt-6.1-sol 84.74 / deepseek-v4.1-flash 71.72 same-run); internal testing since 0.29.0; no weights/params/announcement; PR #10/#11 no longer mention it | 🟢 | [PR #9](https://github.com/QwenLM/open-computer-use/pull/9) · [diff](https://github.com/QwenLM/open-computer-use/pull/9/files) |
 | **Dec 4, 13:30** | 35B-A3B specs: 256 experts / index 25 / 1/6 cost / 18GB runnable; first open model was 35B, not 27B | 🟢 | [Zhidongxi](https://news.qq.com/rain/a/20261204A0925T00) |
 | **Dec 4** | HF blog "Welcome Qwen 4" on-device; no 27B / params / license / dates | 🟢 | [HF Blog](https://huggingface.co/blog/qwen4) |
 | **Dec 4** | Transformers v5.26.0, Qwen4 stable, example `Qwen/Qwen4-27B` | 🟢 | [Releases](https://github.com/huggingface/transformers/releases) |
