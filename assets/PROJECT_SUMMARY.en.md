@@ -6,7 +6,7 @@ Muse Glimmer 1.5 (Meta Superintelligence Labs, released 2026-12-18, Apache 2.0) 
 
 ## What's here
 
-- 32 runs (7 official/institutional, 6 community first-hand) / 5 engines / 7 quant families; through 2026-12-19.
+- 50 runs (7 official/institutional, 6 community first-hand) / 5 engines / 7 quant families; through 2026-12-19.
 - README 10 sections bilingual; BENCHMARKS bilingual per-run matrix; 8 author charts (light/dark); 3 offline interactive pages (decision/matrix3d/hardware-guide); panorama/hardware-map/speed/cross-model charts (light/dark, zh/en).
 - 4 first-hand community archives: Meta official, Unsloth, pratikgx M5 Pro, tonyd2wild 2x3090.
 - Rebuilt from `qwen4-27b-forecast`; the original 27B forecast content was merged into `qwen4-27b-flash-air-forecast` under `qwen4-27b/`.
@@ -51,5 +51,5 @@ assets/
 
 ## Status and next steps
 
-- Status: initial version complete and structure aligned with sister repos; 32 runs all traced to first-hand sources.
+- Status: initial version complete and structure aligned with sister repos; 50 runs all traced to first-hand sources.
 - Next: add single-card RTX 5090/4090 community first-hand DFlash-2 runs; more providers' per-tier fidelity; re-run official tables after model updates.
