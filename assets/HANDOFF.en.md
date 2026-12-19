@@ -10,7 +10,7 @@
 
 ## 2. Current state
 
-- 13 runs / 5 engines (muse-inference, vLLM, llama.cpp, MLX, Unsloth) / 7 quant families; through 2026-12-19.
+- 32 runs / 5 engines (muse-inference, vLLM, llama.cpp, MLX, Unsloth) / 7 quant families; through 2026-12-19.
 - README 10 sections bilingual; BENCHMARKS bilingual; 8 author charts (light/dark); decision.html, matrix3d.html, hardware-guide.html; panorama/hardware-map/speed/cross-model charts (light/dark, zh/en).
 - 4 community archives: `community/meta-official/`, `community/unsloth/`, `community/pratikgx-apple/`, `community/tonyd2wild-3090/`.
 
