@@ -4,67 +4,67 @@
 <text x="24" y="58" font-size="12" fill="#656d76">单流代表值；官方 DFlash2 与社区实测口径不同，聚合吞吐不混排，严格对比见 BENCHMARKS</text>
 <rect x="24" y="82" width="14" height="11" rx="2" fill="#0969da"/>
 <text x="44" y="92" font-size="11.5" fill="#1f2328">llama.cpp / GGUF</text>
-<rect x="390" y="82" width="14" height="11" rx="2" fill="#8250df"/>
-<text x="410" y="92" font-size="11.5" fill="#1f2328">Apple MLX</text>
-<rect x="756" y="82" width="14" height="11" rx="2" fill="#cf222e"/>
-<text x="776" y="92" font-size="11.5" fill="#1f2328">服务 / 官方引擎</text>
+<rect x="390" y="82" width="14" height="11" rx="2" fill="#cf222e"/>
+<text x="410" y="92" font-size="11.5" fill="#1f2328">服务 / 官方引擎 (含 NPU / Intel)</text>
 <line x1="411.0" y1="136" x2="411.0" y2="920" stroke="#d8dee4" stroke-width="1"/>
 <text x="411.0" y="130" font-size="11" fill="#656d76" text-anchor="middle">0</text>
-<line x1="519.2" y1="136" x2="519.2" y2="920" stroke="#d8dee4" stroke-width="1"/>
-<text x="519.2" y="130" font-size="11" fill="#656d76" text-anchor="middle">100</text>
-<line x1="627.3" y1="136" x2="627.3" y2="920" stroke="#d8dee4" stroke-width="1"/>
-<text x="627.3" y="130" font-size="11" fill="#656d76" text-anchor="middle">200</text>
-<line x1="735.5" y1="136" x2="735.5" y2="920" stroke="#d8dee4" stroke-width="1"/>
-<text x="735.5" y="130" font-size="11" fill="#656d76" text-anchor="middle">300</text>
+<line x1="555.2" y1="136" x2="555.2" y2="920" stroke="#d8dee4" stroke-width="1"/>
+<text x="555.2" y="130" font-size="11" fill="#656d76" text-anchor="middle">100</text>
+<line x1="699.4" y1="136" x2="699.4" y2="920" stroke="#d8dee4" stroke-width="1"/>
+<text x="699.4" y="130" font-size="11" fill="#656d76" text-anchor="middle">200</text>
 <line x1="843.7" y1="136" x2="843.7" y2="920" stroke="#d8dee4" stroke-width="1"/>
-<text x="843.7" y="130" font-size="11" fill="#656d76" text-anchor="middle">400</text>
-<line x1="951.8" y1="136" x2="951.8" y2="920" stroke="#d8dee4" stroke-width="1"/>
-<text x="951.8" y="130" font-size="11" fill="#656d76" text-anchor="middle">500</text>
-<line x1="1060.0" y1="136" x2="1060.0" y2="920" stroke="#d8dee4" stroke-width="1"/>
-<text x="1060.0" y="130" font-size="11" fill="#656d76" text-anchor="middle">600</text>
+<text x="843.7" y="130" font-size="11" fill="#656d76" text-anchor="middle">300</text>
+<line x1="987.9" y1="136" x2="987.9" y2="920" stroke="#d8dee4" stroke-width="1"/>
+<text x="987.9" y="130" font-size="11" fill="#656d76" text-anchor="middle">400</text>
 <text x="736" y="936" font-size="12" fill="#656d76" text-anchor="middle">tok/s</text>
-<text x="387" y="172.5" font-size="12" fill="#1f2328" text-anchor="end">2x RTX 3090 code · vLLM INT4</text>
-<rect x="411" y="145.0" width="598.2" height="45.4" rx="4" fill="#cf222e" fill-opacity="0.9"/>
-<text x="1017.2" y="172.5" font-size="12" font-weight="700" fill="#cf222e">553</text>
-<text x="387" y="226.9" font-size="12" fill="#1f2328" text-anchor="end">2x RTX 3090 tool · vLLM INT4</text>
-<rect x="411" y="199.4" width="566.8" height="45.4" rx="4" fill="#cf222e" fill-opacity="0.9"/>
-<text x="985.8" y="226.9" font-size="12" font-weight="700" fill="#cf222e">524</text>
-<text x="387" y="281.3" font-size="12" fill="#1f2328" text-anchor="end">RTX 5090 INT4 @128tok (官方) · muse-inference</text>
-<rect x="411" y="253.9" width="294.0" height="45.4" rx="4" fill="#cf222e" fill-opacity="0.9"/>
-<text x="713.0" y="281.3" font-size="12" font-weight="700" fill="#cf222e">271.8</text>
-<text x="387" y="335.8" font-size="12" fill="#1f2328" text-anchor="end">RTX 5090 NVFP4 @128tok (官方) · muse-inference</text>
-<rect x="411" y="308.3" width="279.7" height="45.4" rx="4" fill="#cf222e" fill-opacity="0.9"/>
-<text x="698.7" y="335.8" font-size="12" font-weight="700" fill="#cf222e">258.6</text>
-<text x="387" y="390.2" font-size="12" fill="#1f2328" text-anchor="end">A100 @128tok (官方) · muse-inference</text>
-<rect x="411" y="362.7" width="236.7" height="45.4" rx="4" fill="#cf222e" fill-opacity="0.9"/>
-<text x="655.7" y="390.2" font-size="12" font-weight="700" fill="#cf222e">218.8</text>
-<text x="387" y="444.6" font-size="12" fill="#1f2328" text-anchor="end">2x RTX 3090 code · llama.cpp Q4_K</text>
-<rect x="411" y="417.1" width="232.6" height="45.4" rx="4" fill="#0969da" fill-opacity="0.9"/>
-<text x="651.6" y="444.6" font-size="12" font-weight="700" fill="#0969da">215</text>
-<text x="387" y="499.1" font-size="12" fill="#1f2328" text-anchor="end">2x RTX 3090 reasoning · llama.cpp Q4_K</text>
-<rect x="411" y="471.6" width="204.4" height="45.4" rx="4" fill="#0969da" fill-opacity="0.9"/>
-<text x="623.4" y="499.1" font-size="12" font-weight="700" fill="#0969da">189</text>
-<text x="387" y="553.5" font-size="12" fill="#1f2328" text-anchor="end">RTX 5090 (Unsloth) · UD-Q4_K_XL</text>
-<rect x="411" y="526.0" width="183.9" height="45.4" rx="4" fill="#0969da" fill-opacity="0.9"/>
-<text x="602.9" y="553.5" font-size="12" font-weight="700" fill="#0969da">170</text>
-<text x="387" y="607.9" font-size="12" fill="#1f2328" text-anchor="end">MI300X @128tok (官方) · muse-inference</text>
-<rect x="411" y="580.4" width="173.1" height="45.4" rx="4" fill="#cf222e" fill-opacity="0.9"/>
-<text x="592.1" y="607.9" font-size="12" font-weight="700" fill="#cf222e">160</text>
-<text x="387" y="662.3" font-size="12" fill="#1f2328" text-anchor="end">2x RTX 3090 prose · llama.cpp Q4_K</text>
-<rect x="411" y="634.9" width="95.2" height="45.4" rx="4" fill="#0969da" fill-opacity="0.9"/>
-<text x="514.2" y="662.3" font-size="12" font-weight="700" fill="#0969da">88</text>
-<text x="387" y="716.8" font-size="12" fill="#1f2328" text-anchor="end">M5 Max @128tok (官方) · muse-inference</text>
-<rect x="411" y="689.3" width="60.1" height="45.4" rx="4" fill="#cf222e" fill-opacity="0.9"/>
-<text x="479.1" y="716.8" font-size="12" font-weight="700" fill="#cf222e">55.6</text>
-<text x="387" y="771.2" font-size="12" fill="#1f2328" text-anchor="end">M5 Pro 64GB · llama.cpp Q4_K</text>
-<rect x="411" y="743.7" width="19.7" height="45.4" rx="4" fill="#0969da" fill-opacity="0.9"/>
-<text x="438.7" y="771.2" font-size="12" font-weight="700" fill="#0969da">18.23</text>
-<text x="387" y="825.6" font-size="12" fill="#1f2328" text-anchor="end">M5 Pro 64GB · MLX 4-bit</text>
-<rect x="411" y="798.1" width="16.2" height="45.4" rx="4" fill="#8250df" fill-opacity="0.9"/>
-<text x="435.2" y="825.6" font-size="12" font-weight="700" fill="#8250df">14.97</text>
-<text x="387" y="880.1" font-size="12" fill="#1f2328" text-anchor="end">M5 Pro 64GB · MLX 8-bit</text>
-<rect x="411" y="852.6" width="10.6" height="45.4" rx="4" fill="#8250df" fill-opacity="0.9"/>
-<text x="429.6" y="880.1" font-size="12" font-weight="700" fill="#8250df">9.83</text>
-<text x="24" y="948" font-size="11" fill="#656d76">注：官方 271.8/258.6 为 128 token 输入 + DFlash2 单请求峰值；2x RTX 3090 为双卡 TP2，非单卡。数据截至 2026-12-19，来源见 BENCHMARKS。</text>
+<text x="387" y="168.7" font-size="12" fill="#1f2328" text-anchor="end">RTX 5090 CUDA 原生 code · muse-inference</text>
+<rect x="411" y="145.0" width="617.3" height="38.6" rx="4" fill="#cf222e" fill-opacity="0.9"/>
+<text x="1036.3" y="168.7" font-size="12" font-weight="700" fill="#cf222e">428</text>
+<text x="387" y="216.3" font-size="12" fill="#1f2328" text-anchor="end">RTX 5090 NVFP4 满1M reasoning · muse-inference</text>
+<rect x="411" y="192.6" width="542.3" height="38.6" rx="4" fill="#cf222e" fill-opacity="0.9"/>
+<text x="961.3" y="216.3" font-size="12" font-weight="700" fill="#cf222e">376</text>
+<text x="387" y="263.9" font-size="12" fill="#1f2328" text-anchor="end">4x RTX 3090 BF16 1M R1 · vLLM INT4</text>
+<rect x="411" y="240.2" width="516.3" height="38.6" rx="4" fill="#cf222e" fill-opacity="0.9"/>
+<text x="935.3" y="263.9" font-size="12" font-weight="700" fill="#cf222e">358</text>
+<text x="387" y="311.5" font-size="12" fill="#1f2328" text-anchor="end">2x RTX 3090 code · vLLM INT4</text>
+<rect x="411" y="287.9" width="497.6" height="38.6" rx="4" fill="#cf222e" fill-opacity="0.9"/>
+<text x="916.6" y="311.5" font-size="12" font-weight="700" fill="#cf222e">345</text>
+<text x="387" y="359.2" font-size="12" fill="#1f2328" text-anchor="end">V100 16GB 满血 DFlash · vLLM INT4</text>
+<rect x="411" y="335.5" width="477.4" height="38.6" rx="4" fill="#cf222e" fill-opacity="0.9"/>
+<text x="896.4" y="359.2" font-size="12" font-weight="700" fill="#cf222e">331</text>
+<text x="387" y="406.8" font-size="12" fill="#1f2328" text-anchor="end">RTX 5090 INT4 @128tok (官方) · muse-inference</text>
+<rect x="411" y="383.1" width="392.0" height="38.6" rx="4" fill="#cf222e" fill-opacity="0.9"/>
+<text x="811.0" y="406.8" font-size="12" font-weight="700" fill="#cf222e">271.8</text>
+<text x="387" y="454.4" font-size="12" fill="#1f2328" text-anchor="end">Ascend 950 NPU MXFP8+DFlash · SGLang</text>
+<rect x="411" y="430.8" width="373.2" height="38.6" rx="4" fill="#cf222e" fill-opacity="0.9"/>
+<text x="792.2" y="454.4" font-size="12" font-weight="700" fill="#cf222e">258.8</text>
+<text x="387" y="502.0" font-size="12" fill="#1f2328" text-anchor="end">RTX 5090 NVFP4 @128tok (官方) · muse-inference</text>
+<rect x="411" y="478.4" width="373.0" height="38.6" rx="4" fill="#cf222e" fill-opacity="0.9"/>
+<text x="792.0" y="502.0" font-size="12" font-weight="700" fill="#cf222e">258.6</text>
+<text x="387" y="549.7" font-size="12" fill="#1f2328" text-anchor="end">A100 @128tok (官方) · muse-inference</text>
+<rect x="411" y="526.0" width="315.6" height="38.6" rx="4" fill="#cf222e" fill-opacity="0.9"/>
+<text x="734.6" y="549.7" font-size="12" font-weight="700" fill="#cf222e">218.8</text>
+<text x="387" y="597.3" font-size="12" fill="#1f2328" text-anchor="end">RTX PRO 6000 单流 · llama.cpp Q4_K</text>
+<rect x="411" y="573.6" width="247.9" height="38.6" rx="4" fill="#0969da" fill-opacity="0.9"/>
+<text x="666.9" y="597.3" font-size="12" font-weight="700" fill="#0969da">171.9</text>
+<text x="387" y="644.9" font-size="12" fill="#1f2328" text-anchor="end">RTX 5090 (Unsloth) · UD-Q4_K_XL</text>
+<rect x="411" y="621.2" width="245.2" height="38.6" rx="4" fill="#0969da" fill-opacity="0.9"/>
+<text x="664.2" y="644.9" font-size="12" font-weight="700" fill="#0969da">170</text>
+<text x="387" y="692.5" font-size="12" fill="#1f2328" text-anchor="end">MI300X @128tok (官方) · muse-inference</text>
+<rect x="411" y="668.9" width="230.8" height="38.6" rx="4" fill="#cf222e" fill-opacity="0.9"/>
+<text x="649.8" y="692.5" font-size="12" font-weight="700" fill="#cf222e">160</text>
+<text x="387" y="740.2" font-size="12" fill="#1f2328" text-anchor="end">Intel Arc B65 DFlash · vLLM INT4</text>
+<rect x="411" y="716.5" width="123.7" height="38.6" rx="4" fill="#cf222e" fill-opacity="0.9"/>
+<text x="542.7" y="740.2" font-size="12" font-weight="700" fill="#cf222e">85.8</text>
+<text x="387" y="787.8" font-size="12" fill="#1f2328" text-anchor="end">M5 Ultra Helion @32K · muse-inference</text>
+<rect x="411" y="764.1" width="96.9" height="38.6" rx="4" fill="#cf222e" fill-opacity="0.9"/>
+<text x="515.9" y="787.8" font-size="12" font-weight="700" fill="#cf222e">67.2</text>
+<text x="387" y="835.4" font-size="12" fill="#1f2328" text-anchor="end">M5 Max @128tok (官方) · muse-inference</text>
+<rect x="411" y="811.8" width="80.2" height="38.6" rx="4" fill="#cf222e" fill-opacity="0.9"/>
+<text x="499.2" y="835.4" font-size="12" font-weight="700" fill="#cf222e">55.6</text>
+<text x="387" y="883.0" font-size="12" fill="#1f2328" text-anchor="end">M5 Pro 64GB · llama.cpp Q4_K</text>
+<rect x="411" y="859.4" width="26.3" height="38.6" rx="4" fill="#0969da" fill-opacity="0.9"/>
+<text x="445.3" y="883.0" font-size="12" font-weight="700" fill="#0969da">18.23</text>
+<text x="24" y="948" font-size="11" fill="#656d76">注：均为单流代表值（含推理/code/prose 不同场景，非同基准）；官方 271.8/258.6 为 128 token 输入 + DFlash2 峰值；多卡/聚合吞吐不进此图。数据截至 2026-12-19，来源见 BENCHMARKS。</text>
 <text x="1096" y="976" font-size="11" fill="#656d76" text-anchor="end">https://github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks</text>
 </svg>
