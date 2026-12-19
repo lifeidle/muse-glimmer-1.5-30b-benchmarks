@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="400" viewBox="0 0 860 400" role="img" aria-label="Prompt processing by length — Meta official RTX 5090 (NVFP4 vs INT4)"><rect width="860" height="400" fill="#0d1117"/><text x="24" y="34" font-family="system-ui,sans-serif" font-size="18" font-weight="700" fill="#e6edf3">Prompt processing by length — Meta official RTX 5090 (NVFP4 vs INT4)</text>
+<line x1="110" y1="330" x2="800" y2="330" stroke="#8b949e" stroke-width="1.5"/>
+<text x="44" y="210" font-family="system-ui,sans-serif" font-size="12" font-weight="400" fill="#8b949e" text-anchor="middle">tok/s</text>
+<line x1="110" y1="330.0" x2="800" y2="330.0" stroke="#30363d" stroke-width="1"/>
+<text x="98" y="334.0" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#8b949e" text-anchor="end">0</text>
+<line x1="110" y1="270.0" x2="800" y2="270.0" stroke="#30363d" stroke-width="1"/>
+<text x="98" y="274.0" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#8b949e" text-anchor="end">3500</text>
+<line x1="110" y1="210.0" x2="800" y2="210.0" stroke="#30363d" stroke-width="1"/>
+<text x="98" y="214.0" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#8b949e" text-anchor="end">7000</text>
+<line x1="110" y1="150.0" x2="800" y2="150.0" stroke="#30363d" stroke-width="1"/>
+<text x="98" y="154.0" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#8b949e" text-anchor="end">10500</text>
+<line x1="110" y1="90.0" x2="800" y2="90.0" stroke="#30363d" stroke-width="1"/>
+<text x="98" y="94.0" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#8b949e" text-anchor="end">14000</text>
+<rect x="129.16666666666666" y="261.42857142857144" width="32.333333333333336" height="68.57142857142857" rx="4" fill="#bc8cff"/>
+<text x="145.33333333333331" y="255.42857142857144" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#bc8cff" text-anchor="middle">4000.0</text>
+<rect x="167.5" y="237.42857142857144" width="32.333333333333336" height="92.57142857142857" rx="4" fill="#d29922"/>
+<text x="183.66666666666666" y="231.42857142857144" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#d29922" text-anchor="middle">5400.0</text>
+<text x="167.5" y="354" font-family="system-ui,sans-serif" font-size="10" font-weight="400" fill="#e6edf3" text-anchor="middle">128</text>
+<rect x="244.16666666666666" y="151.71428571428572" width="32.333333333333336" height="178.28571428571428" rx="4" fill="#bc8cff"/>
+<text x="260.3333333333333" y="145.71428571428572" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#bc8cff" text-anchor="middle">10400.0</text>
+<rect x="282.5" y="184.28571428571428" width="32.333333333333336" height="145.71428571428572" rx="4" fill="#d29922"/>
+<text x="298.6666666666667" y="178.28571428571428" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#d29922" text-anchor="middle">8500.0</text>
+<text x="282.5" y="354" font-family="system-ui,sans-serif" font-size="10" font-weight="400" fill="#e6edf3" text-anchor="middle">512</text>
+<rect x="359.1666666666667" y="108.85714285714286" width="32.333333333333336" height="221.14285714285714" rx="4" fill="#bc8cff"/>
+<text x="375.33333333333337" y="102.85714285714286" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#bc8cff" text-anchor="middle">12900.0</text>
+<rect x="397.5" y="163.71428571428572" width="32.333333333333336" height="166.28571428571428" rx="4" fill="#d29922"/>
+<text x="413.6666666666667" y="157.71428571428572" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#d29922" text-anchor="middle">9700.0</text>
+<text x="397.5" y="354" font-family="system-ui,sans-serif" font-size="10" font-weight="400" fill="#e6edf3" text-anchor="middle">2K</text>
+<rect x="474.1666666666667" y="131.14285714285714" width="32.333333333333336" height="198.85714285714286" rx="4" fill="#bc8cff"/>
+<text x="490.33333333333337" y="125.14285714285714" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#bc8cff" text-anchor="middle">11600.0</text>
+<rect x="512.5" y="179.14285714285714" width="32.333333333333336" height="150.85714285714286" rx="4" fill="#d29922"/>
+<text x="528.6666666666666" y="173.14285714285714" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#d29922" text-anchor="middle">8800.0</text>
+<text x="512.5" y="354" font-family="system-ui,sans-serif" font-size="10" font-weight="400" fill="#e6edf3" text-anchor="middle">8K</text>
+<rect x="589.1666666666666" y="158.57142857142858" width="32.333333333333336" height="171.42857142857142" rx="4" fill="#bc8cff"/>
+<text x="605.3333333333333" y="152.57142857142858" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#bc8cff" text-anchor="middle">10000.0</text>
+<rect x="627.5" y="196.28571428571428" width="32.333333333333336" height="133.71428571428572" rx="4" fill="#d29922"/>
+<text x="643.6666666666666" y="190.28571428571428" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#d29922" text-anchor="middle">7800.0</text>
+<text x="627.5" y="354" font-family="system-ui,sans-serif" font-size="10" font-weight="400" fill="#e6edf3" text-anchor="middle">32K</text>
+<rect x="704.1666666666666" y="213.42857142857144" width="32.333333333333336" height="116.57142857142857" rx="4" fill="#bc8cff"/>
+<text x="720.3333333333333" y="207.42857142857144" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#bc8cff" text-anchor="middle">6800.0</text>
+<rect x="742.5" y="237.42857142857144" width="32.333333333333336" height="92.57142857142857" rx="4" fill="#d29922"/>
+<text x="758.6666666666666" y="231.42857142857144" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#d29922" text-anchor="middle">5400.0</text>
+<text x="742.5" y="354" font-family="system-ui,sans-serif" font-size="10" font-weight="400" fill="#e6edf3" text-anchor="middle">128K</text>
+<rect x="420" y="50" width="13" height="13" rx="3" fill="#bc8cff"/>
+<text x="439" y="62" font-family="system-ui,sans-serif" font-size="10" font-weight="400" fill="#e6edf3" text-anchor="start">NVFP4 prefill</text>
+<rect x="533" y="50" width="13" height="13" rx="3" fill="#d29922"/>
+<text x="552" y="62" font-family="system-ui,sans-serif" font-size="10" font-weight="400" fill="#e6edf3" text-anchor="start">INT4 prefill</text>
+<text x="110" y="384" font-family="system-ui,sans-serif" font-size="10.5" font-weight="400" fill="#8b949e" text-anchor="start">Batch=1, official blog table. Peak at 2K input; degrades gracefully to 128K. Decode also uses DFlash2.</text>
+</svg>
