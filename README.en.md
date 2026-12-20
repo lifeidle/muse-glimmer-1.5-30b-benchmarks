@@ -8,7 +8,9 @@
 
 ### 1. Pick a model: estimated score after quantization (shared first image)
 
-> X = GGUF size (log scale), Y = **estimated score after quantization** = full score x tier fidelity. Filled dots are quant tiers, hollow rings the full-precision baseline, the vertical line the 24GB single-GPU ceiling. **Start here to pick a model**: see at a glance what fits your card and how much score survives quantization.
+> X = GGUF size, Y = estimated score after quantization (full score x tier fidelity). Filled = quant tier, hollow = full-precision baseline, dashed = 24GB single-GPU line.
+
+**[▶ Interactive selector](assets/unified/local-quant/interactive.html)**: six-model comparison -> click through to this model's per-tier, per-provider fidelity; filter by provider / bit width / size / fidelity. Static image below is the offline fallback:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/unified/local-quant/unified-quant-dark.png">
@@ -16,7 +18,7 @@
   <img src="assets/unified/local-quant/unified-quant-light.png" alt="Estimated score after quantization: GGUF size x full score x fidelity">
 </picture>
 
-> Method in one line: full score = geometric mean of 6 AA v5.0.2 common sub-scores normalized per-item (best=100); fidelity = Unsloth official per-tier Top-1 (vs each model's lossless/BF16); estimate = product / 100. `est` is a directional estimate, not a measured score; per-item sources and caveats in [data.json](assets/unified/local-quant/data.json).
+> Estimate = full score x tier fidelity; est is directional, not measured. Method in [data.json](assets/unified/local-quant/data.json).
 
 ### 2. Choose the engine & quant tier: match your VRAM
 
@@ -319,5 +321,6 @@ Pitfalls: add `q4_1-q4_1` to `-DGGML_CUDA_FA_QUANTS` for CUDA; video input needs
 
 - 2026-12-19: first image switched to the shared "unified local-quant baseline" (X=GGUF size, Y=AA score normalized x per-tier Top-1 estimated score, six models on one ruler); added 19 GitHub community first-hand runs (RTX 4090/3090/5090M/V100, DGX Spark single/dual, M2 Pro/M1 mini/M5 Ultra, RDNA3/Strix Halo), matrix 13->32 runs.
 - 2026-12-19 (late): second multi-keyword sweep of GitHub repos/issues/PRs + Hugging Face, adding 18 first-hand runs — **first-time coverage of Intel Arc (B65/B70) and Ascend 950 NPU platforms**, plus RTX PRO 6000/5000, RTX 5090 NVFP4 at full 1M, single V100 16GB full-VRAM, 2x/4x 3090 Full BF16, M5 Ultra Helion; first image synced to sister repos' latest method (geometric mean of 6 AA sub-scores); top section streamlined into a "one image, one caption" three-step selection flow, dropping the redundant selection panorama. Matrix 32->50 runs.
+- 2026-12-20: Added interactive first chart `assets/unified/local-quant/interactive.html` (one shared engine, per-repo embedded data) - view 1 six-model comparison, click this repo's model to reach view 2 per-tier per-provider fidelity with provider/bit/size/fidelity filters and a sortable pick table; cross-provider compares relative-to-full retention only. Homepage first-chart prose trimmed again; static image kept as offline fallback.
 
 > Data checked 2026-12-19. Engines and quants move fast; refer to linked sources. ⚠️ Peaks (short prompt + speculative decoding) are not sustained decode; aggregate throughput (multi-concurrency) is never mixed with single-stream; fidelity references differ by provider (BF16 vs QAT checkpoint) and are never cross-compared.
