@@ -18,7 +18,7 @@
 
 | 文件 | 职责 |
 |---|---|
-| `README.md` / `README.en.md` | 首页：全景图、硬件速查、TL;DR、8 图、10 节正文、来源 |
+| `README.md` / `README.md` | 首页：全景图、硬件速查、TL;DR、8 图、10 节正文、来源 |
 | `assets/BENCHMARKS.md` / `.en.md` | 逐条实测矩阵（65 条）+ 一手表格照录 + 质量基线 |
 | `assets/matrix3d/data.json` | 实测矩阵唯一数据源（meta + records） |
 | `assets/decision/data.json` | 全景对决器数据（baseModels + quants + panels） |
