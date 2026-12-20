@@ -1,6 +1,6 @@
 # Muse Glimmer 1.5 30B 实测矩阵：量化 × 硬件 × 引擎
 
-![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/muse-glimmer-1.5-30b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/muse-glimmer-1.5-30b-benchmarks?style=flat-square) ![65 data rows](https://img.shields.io/badge/71-data%20rows-blue?style=flat-square) ![5 engines](https://img.shields.io/badge/8-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![7 quant families](https://img.shields.io/badge/11-quant%20families-green?style=flat-square)
+![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/muse-glimmer-1.5-30b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/muse-glimmer-1.5-30b-benchmarks?style=flat-square) ![65 data rows](https://img.shields.io/badge/75-data%20rows-blue?style=flat-square) ![5 engines](https://img.shields.io/badge/10-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![7 quant families](https://img.shields.io/badge/12-quant%20families-green?style=flat-square)
 
 [English](README.md) · 简体中文
 
@@ -22,7 +22,7 @@
 
 ### ② 定引擎和量化档：按你的显存对号入座
 
-> 全部 71 条实测按**显存档位 × 引擎族**铺开，每格是条数与代表速度区间，颜色是引擎族，⚠ 特殊口径（双卡聚合、衍生权重）不进区间。**这张定引擎和量化档**；按档位 / 引擎 / 量化筛选 → [交互式硬件速查](assets/hardware-guide.html)。
+> 全部 75 条实测按**显存档位 × 引擎族**铺开，每格是条数与代表速度区间，颜色是引擎族，⚠ 特殊口径（双卡聚合、衍生权重）不进区间。**这张定引擎和量化档**；按档位 / 引擎 / 量化筛选 → [交互式硬件速查](assets/hardware-guide.html)。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/decision/hardware-map-dark.png">
@@ -32,7 +32,7 @@
 
 ### ③ 看懂每条实测（三层标签）
 
-> 每条实测打三个标签：**L1 硬件/显存**（装得下什么、带宽多少）× **L2 量化版本**（质量损失与体积）× **L3 引擎驱动**（llama.cpp / vLLM / MLX / muse-inference + DFlash2 / INT8-KV / TP2 / KV 量化）。共 71 条、社区/一手 64 条、官方/机构 7 条；衍生权重（MLX 8-bit oQ8e 重打包）标 ⚠ 并单列，不与官方 QAT 权重混排。组合筛选 → [离线交互矩阵](assets/matrix3d.html)（无需联网）；逐条配置与来源 → [BENCHMARKS](assets/BENCHMARKS.md)。
+> 每条实测打三个标签：**L1 硬件/显存**（装得下什么、带宽多少）× **L2 量化版本**（质量损失与体积）× **L3 引擎驱动**（llama.cpp / vLLM / MLX / muse-inference + DFlash2 / INT8-KV / TP2 / KV 量化）。共 75 条、社区/一手 68 条、官方/机构 7 条；衍生权重（MLX 8-bit oQ8e 重打包）标 ⚠ 并单列，不与官方 QAT 权重混排。组合筛选 → [离线交互矩阵](assets/matrix3d.html)（无需联网）；逐条配置与来源 → [BENCHMARKS](assets/BENCHMARKS.md)。
 
 **🔗 在线四维选型（可直接用）→ [量化选型矩阵 4D](https://models.specul.com/benchmark/matrix4d.html)**：点选基准任务，再按模型 / 显存档位 / 量化族 / 位宽 / 发布方口径逐层收窄。跨口径拼接只判方向，不当实测分引用。
 
@@ -52,7 +52,7 @@
 | **新平台** | Intel Arc B70 / 昇腾 950 NPU / Google TPU v6e-1 | 98 DFlash（Arc B70）/ 258.8 MXFP8+DFlash（NPU）/ 64.7（TPU） | 均为社区一手；内核/引擎各不同，方向参考 |
 | **服务器参考** | A100 / MI300X（官方） | 218.8 / 160.0 tok/s @128 | MI300X 为 AMD 桌面代理；AA 指数 34 |
 
-**完整明细（全部 71 条，按档位分组、档位内按代表速度降序）**
+**完整明细（全部 75 条，按档位分组、档位内按代表速度降序）**
 
 > 每条都带来源链接；⚠ 表示衍生权重或内核优化对照，聚合吞吐在「质量/条件」里注明、不进单流速度。点来源可读原文与完整配置。
 
@@ -65,10 +65,11 @@
 | RTX 5060 Ti 16GB（1×，50/52 层在卡） | TheInfamousJrod tuned（冷 embedding offload） | NVFP4 / INT4 QAT | 131K（NVFP4 GGUF） | 54.9 R1 / 44.3 C1（50 层）；全 52 层 32.3 | 1,427 | 88.5 W；62.0 tok/s/100W | — | L1:16GB·NVIDIA / L2:NVFP4·4-bit / L3:llama.cpp | [TheInfamousJrod](https://github.com/TheInfamousJrod/muse-glimmer-1.5-30b-sm86-sm120-tuning) |
 | Tesla V100-SXM2 16GB（1×，sm_70） | VoltaXceed-Dense v0.1.0（原生 CUDA） | VTQ_T4 4.125bpw / FITQ-128 3.73bpw | 32K（INT8 KV） | 纯 AR 34.79–38.01；DFlash structured 331.11 / code 233.86 / prose 113.17 | 1,470.8 @4K / 1,175.6 @32K | 100% 显存内、0% offload；≤58°C 主动冷却 best-of-3；韩/英双语测 | 14.87 / 15.51 GiB（<16GB） | L1:16GB·NVIDIA / L2:fractional_q4·3-bit / L3:vLLM | [wjsghk7664 VoltaXceed-Dens…](https://github.com/wjsghk7664/VoltaXceed-Dense) |
 
-#### 24GB（11 条）
+#### 24GB（12 条）
 
 | 硬件 | 引擎 | 量化 | 上下文 | 解码 tok/s | Prefill | 质量 / 条件 | 显存 | 三层标签 | 来源 |
 |---|---|---|---|---|---|---|---|---|---|
+| NVIDIA RTX 3090 24GB（3×3090 主机中的单卡） | llama.cpp b13413（--spec-draft-n-max 16） | Unsloth UD-IQ4_XS + DFlash-2 drafter（KV q8_0） | 128K（KV q8_0） | short_code 576 tok/s（low effort）/ 667（off）；HumanEval 聚合墙钟 515 / 574 | 6,814 @98K | HumanEval 12/164（+7.3pp vs Qwen4 同 reasoning low）；3-run 平均，原始 TSV 在仓内 | — | L1:24GB·NVIDIA / L2:UD-IQ·4-bit / L3:llama.cpp | [sayomiyori/glimmer15-lab](https://github.com/sayomiyori/glimmer15-lab) |
 | RTX 3090 24GB（300W） | llama-server（fused MLP kernels，512K Full Patch） | EXL3 4.0 bpw（Meta INT4 目标 + 校准 DFlash-2 + 6-bit 视觉卸载） | 512K（18.7 GiB）/ 1M（20.4 GiB） | code 307 tok/s HumanEval / 286 GSM8K；prose 102–126（266 sustained）；1M 下 17.8 @908K | 2,626 @56K / 1,148 @352K；1M 档 2,953 @32K / 970 @500K | ⚠ HumanEval 39/40、GSM8K 40/40；1M 下 3/3 针 @500K & 908K | 18.7 GiB 峰值（512K，~4.8 free）/ 20.4 GiB（1M） | L1:24GB·NVIDIA / L2:UD-Q·4-bit / L3:llama.cpp | [danbunnell](https://github.com/danbunnell/muse-glimmer-1.5-rtx3090) |
 | RTX 3090 24GB（13700K） | glimmer-turbo patched llama.cpp（compact INT4 kernels） | Meta INT4 QAT + q8_0 KV（紧凑 INT4 kernels + lossless draft trees） | 262,144（q8_0 KV；524,288 亦可 fit） | 长上下文 C++ 41 → 156 → 272 tok/s（stock → 一档 → turbo）；agent 会话 1.7–2.1× | — | ⚠ 同输出（lossless draft trees）；server VRAM 17,882 MiB vs stock 19,150 | 17.882 GiB（turbo） | L1:24GB·NVIDIA / L2:INT4-QAT·4-bit / L3:llama.cpp | [NevermindNilas](https://github.com/NevermindNilas/glimmer-turbo) |
 | RTX 4090 24GB（400W，~2.4GB 桌面占用） | llama.cpp CUDA sm_89（fused Q4_1 MMA FlashAttention + PR #35154 + AVX2 Top-K） | Meta QAD INT4 Q4_K GGUF（~18.0 GiB 含视觉） | 655,360 tokens 统一 KV 池，1–4 并发 | 单流 code 190–222 tok/s；100K 后续 146.6；400K 后续 78–118；4 流聚合 486–534（133–140/流） | 4×50K 并发首槽 2,740 tok/s | DFlash2 开启；长上下文针召回已验证；vs stock +10–13% 4 流 / +38% 长上下文 | 22,396 MiB @524K（比 stock −530 MiB） | L1:24GB·NVIDIA / L2:INT4-QAT·4-bit / L3:llama.cpp | [lucataco](https://github.com/lucataco/Muse-Glimmer-1.5-RTX-4090) |
@@ -98,7 +99,7 @@
 | Apple M2 Pro 32GB（~200 GB/s 统一内存，MLX 原生 NVFP4） | MLX 原生零拷贝 NVFP4 引擎 + Metal 融合内核（P2 实验） | Meta NVFP4 官方权重（MLX 零拷贝）+ DFlash-2（P2,B=4,V=4） | 短上下文 essay / math 20 题（20/20） | 基线 10.42 → P2 12.70–12.91（+21.9–23.9%）；math 17.29–21.23（接受 86.8%） | — | math 子集 20/20；P2 + DFlash-2 2 轮 257.4 s vs 基线 393.4 s（1.53×）；同钟 A/B 交错 | 16.11–18.06 GB 峰值 | L1:32GB·Apple / L2:NVFP4·4-bit / L3:MLX | [McStudBacon/mac-llm-limits](https://github.com/McStudBacon/mac-llm-limits) |
 | Tenstorrent Blackhole p150a 32GB GDDR6（单卡） | TTNN v7（Blackhole，自定义 DRAM-streaming 内核 + FastAttnPrep/FastConcatGate） | BFP4-GPTQ 目标 + BF16 DFlash-2；或 INT4 目标+INT4 drafter | 512K（k8v4 环形 KV） | BFP4-GPTQ 40.21 code / 32.71 prose；INT4 40.95/40.50；Path A 21.84–21.98；16K 48.12–57.97；64K 36.44–39.69 | warm：2,493.9–2,854.3 @16K / 2,416.5–2,509.5 @64K | 512K DFlash-2 41.37 tok/s；BFP4-GPTQ accept 2.00/15；INT4 3.12–4.00/15；greedy | 32 GB GDDR6（单卡，100% 驻留） | L1:32GB·Tenstorrent / L2:BFP4-GPTQ·4-bit / L3:TTNN | [duycaoxyz/muse-glimmer-1.5…](https://github.com/duycaoxyz/muse-glimmer-1.5-p150a) |
 
-#### 48GB+（14 条）
+#### 48GB+（16 条）
 
 | 硬件 | 引擎 | 量化 | 上下文 | 解码 tok/s | Prefill | 质量 / 条件 | 显存 | 三层标签 | 来源 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -111,13 +112,15 @@
 | 2× Tesla V100-SXM2 32GB（NVLink2，TP2） | llama.cpp e922afc6e + Volta 补丁 | UD-Q4_K_XL | 128K | code 191.1（峰 212.8）/ reasoning 104.3 / 32K 254.0 / 128K 224.3 | — | C2/C4 聚合 172.1 / 174.9；Hard IQ 峰值 323.8 | — | L1:48GB+·NVIDIA / L2:UD-Q·4-bit / L3:llama.cpp | [kukukalaz llama-volta-glim…](https://github.com/kukukalaz/llama-volta-glimmer) |
 | RTX PRO 6000 Blackwell 96GB（Colab G4） | llama.cpp 76559a2 / vLLM 0.35.0 | INT4 Q4_K / Q8_0 / BF16 | 32K（vLLM BF16） | 171.86 Q4_K+DFlash（峰值 207.4）；BF16 25.2 | 560–2,849（按长度/引擎） | peak 聚合 726.14 @C32（非单流）；32K BF16 36.66 @C4 | 21.9 GB（INT4）/ 86.1 GB（BF16 32K） | L1:48GB+·NVIDIA / L2:Q4_K·4-bit / L3:llama.cpp·vLLM | [thehenrylabsdev](https://github.com/thehenrylabsdev/muse-glimmer-1.5-benchmark) |
 | AMD Strix Halo（gfx1151，128GB） | snailbrainx llama.cpp patches（prefill 优化） | Q4_K + DFlash-2 | 2K–28.8K | lists 155.1 / code 64.1 / prose 34.7；长上下文 39.1–50.3 | 673 @2K / 654 @8K / 628 @16K / 596 @28.8K | prefill 2.01–2.41× vs upstream；12,819 tok 多轮 67.5 vs 12.6 | — | L1:48GB+·AMD / L2:Q4_K·4-bit / L3:llama.cpp | [snailbrainx](https://github.com/snailbrainx/muse-glimmer-1.5-strix-halo) |
+| NVIDIA RTX PRO 6000 Blackwell Max-Q 96GB | TensorFold CUDA（NVFP4 W4A4 + DFlash-2） | TensorFold NVFP4 W4A4（自定 pack）+ DFlash-2 | 短文 / 2 并发 / 长文 | 一般生成 6 题中位 145.86 tok/s（旧 llama.cpp Q4_K 75.73，1.93×） | — | ⚠ 英日翻译 24 件 33.976 s → 22.942 s；⚠ 自定 NVFP4 W4A4 权重，与官方量化不混比 | 96GB | L1:48GB+·NVIDIA / L2:NVFP4·4-bit / L3:TensorFold | [rluisr/Muse-Glimmer-1.5-30…](https://github.com/rluisr/Muse-Glimmer-1.5-30B-tensorfold-receipe) |
+| 2× AMD Radeon RX 7900 XTX 24GB（gfx1100，ROCm 10.0，TP2） | llama.cpp fork（TP2 + HIP P2P + RDNA3 验证内核） | Muse-Glimmer 1.5 30B INT4（三文件 19.23GB）+ 自适应 DFlash | 256K（视觉开启） | C++ 130.37（固定）/ 韩文 prose 46.95（固定 39.30，+19.4%）；192-token 校验 43.36→49.35（+13.8%）；128K 英文 57.91 / C++ 124.92 | ~1,328（固定）/ 1,323（自适应） | 吞吐测量，未评测质量；prose 输出在 300–368 token 后分歧 | 三文件 19.23GB + KV | L1:48GB+·AMD / L2:其他·4-bit / L3:llama.cpp | [ushotmireal/muse-glimmer-r…](https://github.com/ushotmireal/muse-glimmer-rdna3) |
 | NVIDIA CMP 170HX 80GB（GA100 sm80，175W） | vLLM 0.35 dev（BF16 KV，chunked prefill 8192） | W8A8 INT8 / LiberShift W8A8（Recipe） | 8K prefill / 1K in-512 out | Recipe 40.1 @C1（BF16 20.9 / W8A8 31.3）；C4 147.6；C16 459.3 | 3,992 @8K（Recipe） | prefill 受 175W 功耗限制；BF16 tensor core；GSM8K 等质量见 README | — | L1:48GB+·NVIDIA / L2:INT4-QAT·混合 / L3:vLLM | [kprinssu](https://github.com/kprinssu/muse-glimmer-170hx) |
 | Intel Arc Pro B70（1×） | B-Line GPU 1.4.0（xe-serve 系） | INT4 | 32K | 23.7–25.3 | 1,370–1,410 @4K / 1,302 @32K | PR 一手实测；1×B70 | — | L1:48GB+·Intel / L2:INT4-QAT·4-bit / L3:vLLM | [nxtlvlyt/b-line PR #52](https://github.com/nxtlvlyt/b-line/pull/52) |
 | 2× Intel Arc Pro B70（SYCL/Level-Zero） | muse-glimmer-intel-serve（oracle-first） | BF16 + Q8 DFlash-2 assistant | 2,048 | 18.37 纯 BF16；DFlash code 98 / list 157 / story 22 | 2,442 @2,048 | 12 项测试全过；BF16 为 2×B70；Q8 drafter | — | L1:48GB+·Intel / L2:BF16·FP / L3:muse-inference | [mjsabby](https://github.com/mjsabby/muse-glimmer-intel-serve) |
 | 1× / 2× DGX Spark GB10（TP1/TP2） | PlusTen-AI GB10 专用内核 | NVFP4（W4A4，GB10 专用核） | 8K | TP2 code 80.4 / JSON 84.3；TP1 code 47.2（1 agent） | — | TP2 4 并发 JSON 310.9 聚合（非单流） | — | L1:48GB+·NVIDIA / L2:NVFP4·4-bit / L3:vLLM | [PlusTen-AI](https://github.com/PlusTen-AI/Muse-Glimmer-1.5-TP1-2) |
 | NVIDIA Blackwell RTX PRO 6000 96GB / RTX 5090 32GB / 24GB / 16GB | NVIDIA Hyperflare（Rust helios）native Blackwell kernels | EXL3 3.0–5.0 bpw + DFlash-2 QAT W4A16_NVFP4 | 1M（≥32GB）/ 256K（24GB）/ 128K（16GB） | —（README 给配置档位与收据，未在首页列速度） | — | ⚠ 每个数字带 receipt；4.0bpw 32GB 档 256K ctx / 8 并发；16GB 档 3.0bpw 128K | 16GB 档 KV 13.793 GiB（<14.5 GiB gate） | L1:48GB+·NVIDIA / L2:UD-Q·3-bit / L3:vLLM | [aktor-lab](https://github.com/aktor-lab/Muse-Glimmer-1.5-30B-Hyperflare) |
 
-#### 统一内存（18 条）
+#### 统一内存（19 条）
 
 | 硬件 | 引擎 | 量化 | 上下文 | 解码 tok/s | Prefill | 质量 / 条件 | 显存 | 三层标签 | 来源 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -130,6 +133,7 @@
 | AMD RDNA3（gfx1100 / 8060S iGPU，Windows Vulkan + ROCm HIP） | llama.cpp Vulkan patches（prefill +25%）+ DFlash2 n_max 12 | Q4_K GGUF（15.686 GB） | pp512/2048 | plain tg128 41.0 tok/s；DFlash2 warm 90.5（n_max 12）；8060S iGPU 14.4 | pp512 854.7（+24.5%）/ pp2048 830.5–843.4；8060S 360.5 | ⚠ ROCm HIP：pp512 979.7 / pp2048 994.2、tg128 38.5、DFlash2 92.8（n_max 11） | — | L1:统一内存·AMD / L2:Q4_K·4-bit / L3:llama.cpp | [FeliksMaks](https://github.com/FeliksMaks/MuseGlimmer-AMD) |
 | NVIDIA DGX Spark GB10（121.6GiB，arm64，~273 GB/s） | SGLang day-0 PR #59492 + cuDNN FP4 + DFlash-2（Docker） | Meta NVFP4 QAT + DFlash-2 | 1M+ | SGLang 单请求 38–40 tok/s；4 并发 117–138；llama.cpp INT4 备选 ~13 plain | FP4 FFN prefill 是 llama.cpp 2×；8K prompt 缓存复用 0.27 s | 工具调用/视觉/agent loop 实测；输出不变 | 273 GB/s 带宽上限；plain decode ~13 tok/s | L1:统一内存·NVIDIA / L2:NVFP4·4-bit / L3:vLLM | [dedene](https://github.com/dedene/Muse-Glimmer-1.5-30B-DGX-Spark) |
 | 2× NVIDIA DGX Spark GB10（121GiB 统一，TP2 over RoCE） | llama.cpp TP2（layer split） | Meta INT4 Q4_K（~14.59 GiB）+ DFlash-2 | 256K；单卡 1M | TP2+DFlash2 code 68.9–146.0 / reasoning 76.4–93.1 / prose 35.8–38.4 tok/s；TP1 code 34.7 | 2,010→1,801 tok/s（TP2）；8K 1,956、16K 1,943、32K 1,876 | 每卡权重 7.65 GiB；8K 8 并发 64.1 tok/s | 7.65 GiB/卡 + 1.9 GB drafter | L1:统一内存·NVIDIA / L2:INT4-QAT·4-bit / L3:llama.cpp | [floriandewes](https://github.com/floriandewes/Muse-Glimmer-1.5-30B-2DGX-Sparks) |
+| Apple M5 Max 128GB（自研 Metal 4 单模型服务器） | 自研 Metal 4 引擎（不链接 llama.cpp/ggml） | GGUF UD-Q4_K_XL / Q8_0 / UD-IQ2_XXS + DFlash drafter Q8_0 | 多档 prefill（660–960 tok/s） | 带 DFlash drafter 38–156（代码）；无 drafter 17–30（Q8_0 17 / UD-Q4_K_XL 30 / IQ2_XXS 27） | 660–960 tok/s | M5 Max 2026-12-19 chat API 实测（reasoning_effort=low）；三档 GGUF；无质量评测 | 模型文件 + ~8GB（drafter+视觉） | L1:统一内存·Apple / L2:UD-Q·4-bit / L3:Metal 4 | [timtaranov/muse-glimmer-1.…](https://github.com/timtaranov/muse-glimmer-1.5-30B-metal) |
 | AMD Strix Halo（gfx1151，128GB 统一内存） | Gufo + GGML ROCm extension | Q4_K GGUF + Gufo extension | — | code 15.2 → 87.3、math 15.2 → 88.8、prose 15.2 → 26.0 tok/s（DFlash2 前后） | 748 tok/s prompt | ⚠ Gufo 引擎扩展 | — | L1:统一内存·AMD / L2:Q4_K·4-bit / L3:llama.cpp | [franzmoca](https://github.com/franzmoca/muse-glimmer-gufo-extension) |
 | Apple M2 Pro 16GB（200 GB/s，Metal 工作集 12,124 MiB） | oMLX + oQe WLS MLX + MLX DFlash-2 drafter（bit-exact QAT） | oQe WLS MLX（imatrix-weighted 2/3-bit）+ Meta QAT DFlash-2 | 32K 混合 Q4_1/F16 SWA KV | tool call 34.0、reasoning 29.7、math 27.4、Python code 22.1 tok/s；官方 Q4_K GGUF 在此卡仅 0.08 t/s（swap） | 80.1 tok/s @5K cold prefill | ⚠ tool/math/code 功能测试 PASS；oQe 10.8G PPL 8.40 vs Q8_0 7.77；零 OOM、零 sudo | 默认 12,124 MiB Metal 工作集内 | L1:统一内存·Apple / L2:UD-IQ·2-bit / L3:MLX | [VibeCodyH](https://github.com/VibeCodyH/glimmer15-16gb-mac) |
 | Apple M4 Max（mlx-vlm，oQ5e 5-bit 混精） | mlx-vlm（Neywa-Labs build，支持 Muse Glimmer 1.5 图像位置） | mogra-ai oQ5e（~5-bit mixed-precision） | 167–912 prompt tokens（smoke） | text 19.74 / image 19.24 / JSON 18.88 tok/s（generation_tps） | text 175.0 / image 140.6 / JSON 108.6 prompt_tps | smoke：text/image/JSON 输出通过；oQ6e 对照 text 7.04（重跑 JSON）；结果在 results/ | 峰值 24.2–24.8 GB | L1:统一内存·Apple / L2:oQe·5-bit / L3:MLX | [bhargavms/muse-glimmer-mlx](https://github.com/bhargavms/muse-glimmer-mlx) |
@@ -171,7 +175,7 @@
 - **Unsloth UD-Q4_K_XL 170 tok/s @RTX 5090**：15.69 GB，99.90% 权重精确匹配 Meta QAT checkpoint；UD 13 档 Top-1 88.87–98.60%（[Unsloth](https://unsloth.ai/docs/models/muse-glimmer)）。
 - **官方 AA 智能指数 34 / DeepSWE 74.1**：17 项评测 15 项最优；每任务输出 66.2K token，比 Qwen4-35B-A3B（205.1K）省 68%（[Meta 模型卡](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)）。
 - **Apache 2.0**：权重与推理引擎 muse-inference 均开源，可商用。
-- **社区一手实测覆盖 7 类平台**（71 条，四轮收录）：NVIDIA / Apple / AMD / Intel / 昇腾 NPU / Google TPU / 服务器卡。代表值：RTX 5090 NVFP4 满 1M 341–376（[mxfp0](https://github.com/mxfp0/Muse-Glimmer-1.5-30B-NVFP4-RTX-5090)）、RTX 5090 CUDA 原生 428（[filliptm](https://github.com/filliptm/muse-glimmer-cuda)）、V100 16GB 满血 DFlash 331（[VoltaXceed](https://github.com/wjsghk7664/VoltaXceed-Dense)）、Intel Arc B70 DFlash 98（[mjsabby](https://github.com/mjsabby/muse-glimmer-intel-serve)）、昇腾 950 NPU 258.8（[SGLang](https://github.com/sgl-project/sglang/issues/59629)）、Google TPU v6e-1 64.7（[trillengine](https://github.com/novagwamrtx-hub/trillengine)）、M5 Ultra Helion 67.2（[executorch](https://github.com/pytorch/executorch/issues/27085)）——详见 [第一轮](assets/community/github-2026-12-19/README.md) / [第二轮](assets/community/github-2026-12-19b/README.md) / [第三轮](assets/community/github-2026-12-20/README.md) 社区档案。
+- **社区一手实测覆盖 7 类平台**（75 条，五轮收录）：NVIDIA / Apple / AMD / Intel / 昇腾 NPU / Google TPU / 服务器卡。代表值：RTX 5090 NVFP4 满 1M 341–376（[mxfp0](https://github.com/mxfp0/Muse-Glimmer-1.5-30B-NVFP4-RTX-5090)）、RTX 5090 CUDA 原生 428（[filliptm](https://github.com/filliptm/muse-glimmer-cuda)）、V100 16GB 满血 DFlash 331（[VoltaXceed](https://github.com/wjsghk7664/VoltaXceed-Dense)）、Intel Arc B70 DFlash 98（[mjsabby](https://github.com/mjsabby/muse-glimmer-intel-serve)）、昇腾 950 NPU 258.8（[SGLang](https://github.com/sgl-project/sglang/issues/59629)）、Google TPU v6e-1 64.7（[trillengine](https://github.com/novagwamrtx-hub/trillengine)）、M5 Ultra Helion 67.2（[executorch](https://github.com/pytorch/executorch/issues/27085)）——详见 [第一轮](assets/community/github-2026-12-19/README.md) / [第二轮](assets/community/github-2026-12-19b/README.md) / [第三轮](assets/community/github-2026-12-20/README.md) 社区档案。
 
 **常见叫法 / Aliases**（便于搜索）：
 
@@ -185,7 +189,7 @@
 
 ### 关键图表：作者与社区实测
 
-各档精度代价见第 2 节；跨模型质量对比见上方全景图与 [选型对决器](assets/decision.html)。以下 8 张图与姊妹仓的图表排布一致，数据来自本仓收录的 71 条一手实测（Meta 官方 / Unsloth / pratikgx / tonyd2wild 及 14 个社区仓，逐条见 [完整明细](#完整明细全部-65-条按档位分组档位内按代表速度降序)）。
+各档精度代价见第 2 节；跨模型质量对比见上方全景图与 [选型对决器](assets/decision.html)。以下 8 张图与姊妹仓的图表排布一致，数据来自本仓收录的 75 条一手实测（Meta 官方 / Unsloth / pratikgx / tonyd2wild 及 14 个社区仓，逐条见 [完整明细](#完整明细全部-65-条按档位分组档位内按代表速度降序)）。
 
 **1) 并发吞吐 vs 单请求速度**
 
@@ -421,7 +425,7 @@ A：Apache-2.0，权重与 muse-inference 引擎均可商用。
 - [Unsloth 官方文档](https://unsloth.ai/docs/models/muse-glimmer)（UD v3.1 13 档 Top-1/KLD、INT4 QAT 分析、drafter 精度）
 - [pratikgx 一手数据集](https://huggingface.co/datasets/pratikgx/muse-glimmer-15-30b-m5-pro-mac-mini-bench)（M5 Pro 三构建原始数据）
 - [tonyd2wild vLLM 配方](https://github.com/tonyd2wild/Muse-Glimmer-1.5-30B-vLLM-2x-RTX3090) · [llama.cpp 配方](https://github.com/tonyd2wild/Muse-Glimmer-1.5-30B-2x-RTX3090)
-- 社区档案逐项照录与 caveat：`assets/community/meta-official/` · `assets/community/unsloth/` · `assets/community/pratikgx-apple/` · `assets/community/tonyd2wild-3090/` · `assets/community/github-2026-12-19/` · `assets/community/github-2026-12-19b/` · `assets/community/github-2026-12-20b/`
+- 社区档案逐项照录与 caveat：`assets/community/meta-official/` · `assets/community/unsloth/` · `assets/community/pratikgx-apple/` · `assets/community/tonyd2wild-3090/` · `assets/community/github-2026-12-19/` · `assets/community/github-2026-12-19b/` · `assets/community/github-2026-12-20b/` · `assets/community/github-2026-12-20c/`
 
 - 2026-12-19：首图改为三仓共用的「本地量化选型统一基线」（X=GGUF 体积、Y=AA 综合分归一 × 逐档 Top-1 推测跑分，六模型同尺）；新增 19 条 GitHub 社区一手实测（RTX 4090/3090/5090M/V100、DGX Spark 单/双卡、M2 Pro/M1 mini/M5 Ultra、RDNA3/Strix Halo），矩阵 13→32 条。
 - 2026-12-19（深夜）：二轮多关键词深挖 GitHub repo/issue/PR + Hugging Face，新增 18 条一手实测——**首次覆盖 Intel Arc（B65/B70）与昇腾 Ascend 950 NPU 平台**，并补 RTX PRO 6000/5000、5090 NVFP4 满 1M、V100 16GB 单卡满血、2×/4×3090 Full BF16、M5 Ultra Helion 等新配置；首图算法同步姊妹仓最新口径（AA 六项分项几何平均）；首屏精简为「一图一说明」三步选型、移除与首图重复的选型全景图。矩阵 32→50 条。
@@ -429,5 +433,7 @@ A：Apache-2.0，权重与 muse-inference 引擎均可商用。
 - 2026-12-20：新增交互式首图 `assets/unified/local-quant/interactive.html`（三仓共用一套、各自内嵌本仓数据）——视图①六模型量化对比，点本仓主模型圆点进视图②逐档逐机构保真度选档，可按机构/位宽/体积/保真度筛选、选档表可排序；不同机构只比相对满血保持率。首页首图区文字再精简，静态图降为离线兜底。
 
 - 2026-12-20（四轮）：新增 6 条一手实测（66–71）——RTX PRO 6000 Blackwell 96GB SGLang Wave 11 NVFP4 KV（low 422.9 / high 342.7，64K 预填 13,788）、Apple M5 Max Splax（coding 146.8–161.3、structured 184.1）、DGX Spark SAGE-REXL3 4.38bpw（160.23 tok/s）、Apple M2 Pro 32GB MLX NVFP4 + DFlash-2（10.42→12.70）、Tenstorrent Blackhole p150a TTNN（code 40.21 / 16K 57.97）、Apple M4 Max oQ5e（19.74 gen tps）。矩阵 65→71 条；引擎 5→8（Splax / REXL3 / TTNN）、量化族 7→11、新增 Tenstorrent 平台。
+
+- 2026-12-20（五轮）：再补 4 条社区一手实测（72–75）——RTX 3090 llama.cpp b13413 UD-IQ4_XS + DFlash-2（short_code 576 low / 667 off；98K 预填 6,814）、RTX PRO 6000 Max-Q 96GB TensorFold NVFP4 W4A4 + DFlash-2（中位 75.73→145.86，1.93×；⚠ 自定 pack）、M5 Max 128GB Metal 4 GGUF 服务器（预填 660–960；drafter 下 38–156 代码）、2×RX 7900 XTX INT4 TP2 fork（C++ 130.37 / 韩文 prose 39.30→46.95；128K 57.91/124.92）。矩阵 71→75；引擎 8→10（TensorFold / Metal 4）；量化族 11→12。
 
 > 数据核对时间：2026-12-20。引擎和量化档更新很快，引用数字请以链接原文为准。⚠️ 峰值（短提示 + 投机解码）不等于常规解码速度；聚合吞吐（多并发）不与单流混排；不同机构的保真度参考对象不同（BF16 vs QAT checkpoint），不可横比。
