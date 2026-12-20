@@ -1,6 +1,6 @@
 # Muse Glimmer 1.5 30B 实测矩阵：量化 × 硬件 × 引擎
 
-![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/muse-glimmer-1.5-30b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/muse-glimmer-1.5-30b-benchmarks?style=flat-square) ![50 data rows](https://img.shields.io/badge/50-data%20rows-blue?style=flat-square) ![5 engines](https://img.shields.io/badge/5-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![7 quant families](https://img.shields.io/badge/7-quant%20families-green?style=flat-square)
+![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/muse-glimmer-1.5-30b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/muse-glimmer-1.5-30b-benchmarks?style=flat-square) ![65 data rows](https://img.shields.io/badge/65-data%20rows-blue?style=flat-square) ![5 engines](https://img.shields.io/badge/5-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![7 quant families](https://img.shields.io/badge/7-quant%20families-green?style=flat-square)
 
 [English](README.en.md) · 简体中文
 
@@ -22,7 +22,7 @@
 
 ### ② 定引擎和量化档：按你的显存对号入座
 
-> 全部 50 条实测按**显存档位 × 引擎族**铺开，每格是条数与代表速度区间，颜色是引擎族，⚠ 特殊口径（双卡聚合、衍生权重）不进区间。**这张定引擎和量化档**；按档位 / 引擎 / 量化筛选 → [交互式硬件速查](assets/hardware-guide.html)。
+> 全部 65 条实测按**显存档位 × 引擎族**铺开，每格是条数与代表速度区间，颜色是引擎族，⚠ 特殊口径（双卡聚合、衍生权重）不进区间。**这张定引擎和量化档**；按档位 / 引擎 / 量化筛选 → [交互式硬件速查](assets/hardware-guide.html)。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/decision/hardware-map-dark.png">
@@ -32,7 +32,7 @@
 
 ### ③ 看懂每条实测（三层标签）
 
-> 每条实测打三个标签：**L1 硬件/显存**（装得下什么、带宽多少）× **L2 量化版本**（质量损失与体积）× **L3 引擎驱动**（llama.cpp / vLLM / MLX / muse-inference + DFlash2 / INT8-KV / TP2 / KV 量化）。共 50 条、社区/一手 43 条、官方/机构 7 条；衍生权重（MLX 8-bit oQ8e 重打包）标 ⚠ 并单列，不与官方 QAT 权重混排。组合筛选 → [离线交互矩阵](assets/matrix3d.html)（无需联网）；逐条配置与来源 → [BENCHMARKS](assets/BENCHMARKS.md)。
+> 每条实测打三个标签：**L1 硬件/显存**（装得下什么、带宽多少）× **L2 量化版本**（质量损失与体积）× **L3 引擎驱动**（llama.cpp / vLLM / MLX / muse-inference + DFlash2 / INT8-KV / TP2 / KV 量化）。共 65 条、社区/一手 58 条、官方/机构 7 条；衍生权重（MLX 8-bit oQ8e 重打包）标 ⚠ 并单列，不与官方 QAT 权重混排。组合筛选 → [离线交互矩阵](assets/matrix3d.html)（无需联网）；逐条配置与来源 → [BENCHMARKS](assets/BENCHMARKS.md)。
 
 **🔗 在线四维选型（可直接用）→ [量化选型矩阵 4D](https://models.specul.com/benchmark/matrix4d.html)**：点选基准任务，再按模型 / 显存档位 / 量化族 / 位宽 / 发布方口径逐层收窄。跨口径拼接只判方向，不当实测分引用。
 
@@ -82,7 +82,7 @@
 - **Unsloth UD-Q4_K_XL 170 tok/s @RTX 5090**：15.69 GB，99.90% 权重精确匹配 Meta QAT checkpoint；UD 13 档 Top-1 88.87–98.60%（[Unsloth](https://unsloth.ai/docs/models/muse-glimmer)）。
 - **官方 AA 智能指数 34 / DeepSWE 74.1**：17 项评测 15 项最优；每任务输出 66.2K token，比 Qwen4-35B-A3B（205.1K）省 68%（[Meta 模型卡](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)）。
 - **Apache 2.0**：权重与推理引擎 muse-inference 均开源，可商用。
-- **社区一手实测覆盖 6 类平台**（50 条，2026-12-19 两轮收录）：NVIDIA / Apple / AMD / Intel Arc / 昇腾 NPU / 服务器卡。代表值：RTX 5090 NVFP4 满 1M 341–376 tok/s（[mxfp0](https://github.com/mxfp0/Muse-Glimmer-1.5-30B-NVFP4-RTX-5090)）、RTX PRO 6000 单流 171.9（[thehenrylabsdev](https://github.com/thehenrylabsdev/muse-glimmer-1.5-benchmark)）、V100 16GB 单卡满血 DFlash 331（[VoltaXceed](https://github.com/wjsghk7664/VoltaXceed-Dense)）、Intel Arc B65 DFlash 85.8（[xe-serve](https://github.com/SergiioB/xe-serve/issues/209)）、昇腾 950 NPU MXFP8+DFlash 258.8（[SGLang](https://github.com/sgl-project/sglang/issues/59629)）、M2 Pro 16GB 22–34（[VibeCodyH](https://github.com/VibeCodyH/glimmer15-16gb-mac)）——详见 [第一轮](assets/community/github-2026-12-19/README.md) / [第二轮](assets/community/github-2026-12-19b/README.md) 社区档案。
+- **社区一手实测覆盖 7 类平台**（65 条，2026-12-19 两轮收录）：NVIDIA / Apple / AMD / Intel Arc / 昇腾 NPU / 服务器卡。代表值：RTX 5090 NVFP4 满 1M 341–376 tok/s（[mxfp0](https://github.com/mxfp0/Muse-Glimmer-1.5-30B-NVFP4-RTX-5090)）、RTX PRO 6000 单流 171.9（[thehenrylabsdev](https://github.com/thehenrylabsdev/muse-glimmer-1.5-benchmark)）、V100 16GB 单卡满血 DFlash 331（[VoltaXceed](https://github.com/wjsghk7664/VoltaXceed-Dense)）、Intel Arc B65 DFlash 85.8（[xe-serve](https://github.com/SergiioB/xe-serve/issues/209)）、昇腾 950 NPU MXFP8+DFlash 258.8（[SGLang](https://github.com/sgl-project/sglang/issues/59629)）、M2 Pro 16GB 22–34（[VibeCodyH](https://github.com/VibeCodyH/glimmer15-16gb-mac)）——详见 [第一轮](assets/community/github-2026-12-19/README.md) / [第二轮](assets/community/github-2026-12-19b/README.md) 社区档案。
 
 **常见叫法 / Aliases**（便于搜索）：
 
@@ -317,7 +317,7 @@ A：Apache-2.0，权重与 muse-inference 引擎均可商用。
 
 ## 9. 更新记录 / Changelog
 
-- 2026-12-19：初版。仓由 `qwen4-27b-forecast` 改名重建；12 条实测 / 5 引擎，全部逐条溯源到 Meta 官方博客/模型卡/GETTING_STARTED、Unsloth 官方文档、pratikgx 一手数据集、tonyd2wild 两套 GitHub 配方。
+- 2026-12-19：初版。13 条实测 / 5 引擎，全部逐条溯源到 Meta 官方博客/模型卡/GETTING_STARTED、Unsloth 官方文档、pratikgx 一手数据集、tonyd2wild 两套 GitHub 配方。
 - 2026-12-19：结构与姊妹仓 `qwen4-35b-a3b-benchmarks`、`mistral-5-nano-nemochonk-95b-benchmarks` 对齐——10 节 README、8 张 author 图（明暗）、4 个社区档案、启动脚本、实测模板、双语交接/项目总结；全景/硬件速查/速度/对决器齐全。
 - 2026-12-19：全景图用 Unsloth UD 13 档 Top-1 曲线 + Meta 官方 5 模型同协议表复算 index；QAT 权重（INT4/NVFP4）用菱形标 ⚠ 不与 BF16 曲线混比。
 
@@ -334,6 +334,7 @@ A：Apache-2.0，权重与 muse-inference 引擎均可商用。
 
 - 2026-12-19：首图改为三仓共用的「本地量化选型统一基线」（X=GGUF 体积、Y=AA 综合分归一 × 逐档 Top-1 推测跑分，六模型同尺）；新增 19 条 GitHub 社区一手实测（RTX 4090/3090/5090M/V100、DGX Spark 单/双卡、M2 Pro/M1 mini/M5 Ultra、RDNA3/Strix Halo），矩阵 13→32 条。
 - 2026-12-19（深夜）：二轮多关键词深挖 GitHub repo/issue/PR + Hugging Face，新增 18 条一手实测——**首次覆盖 Intel Arc（B65/B70）与昇腾 Ascend 950 NPU 平台**，并补 RTX PRO 6000/5000、5090 NVFP4 满 1M、V100 16GB 单卡满血、2×/4×3090 Full BF16、M5 Ultra Helion 等新配置；首图算法同步姊妹仓最新口径（AA 六项分项几何平均）；首屏精简为「一图一说明」三步选型、移除与首图重复的选型全景图。矩阵 32→50 条。
+- 2026-12-20：三轮 `pushed:>=12-19` 补扫，新增 15 条一手实测——**首次覆盖 Google TPU v6e-1**，并补 Intel Arc B70 SYCL、CMP 170HX、AMD 8060S/Strix Halo、Windows glimmer-turbo、Mac oMLX/Pulsar、DGX Spark 多会话、2×3090 NVFP4 等；仓库 About（description/topics/homepage）全面改为 Muse Glimmer 1.5 模型与搜索关键词，清除原 27B 遗留。矩阵 50→65 条。
 - 2026-12-20：新增交互式首图 `assets/unified/local-quant/interactive.html`（三仓共用一套、各自内嵌本仓数据）——视图①六模型量化对比，点本仓主模型圆点进视图②逐档逐机构保真度选档，可按机构/位宽/体积/保真度筛选、选档表可排序；不同机构只比相对满血保持率。首页首图区文字再精简，静态图降为离线兜底。
 
 > 数据核对时间：2026-12-19。引擎和量化档更新很快，引用数字请以链接原文为准。⚠️ 峰值（短提示 + 投机解码）不等于常规解码速度；聚合吞吐（多并发）不与单流混排；不同机构的保真度参考对象不同（BF16 vs QAT checkpoint），不可横比。
