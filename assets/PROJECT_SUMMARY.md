@@ -24,7 +24,7 @@ Muse Glimmer 1.5（Meta Superintelligence Labs，2026-12-18 发布，Apache 2.0�
 ## 文件地图
 
 ```
-README.md / README.en.md            首页（10 节）
+README.md / README.md            首页（10 节）
 assets/
   BENCHMARKS.md / .en.md            逐条矩阵 + 一手表格
   HANDOFF.md / .en.md               AI 交接
