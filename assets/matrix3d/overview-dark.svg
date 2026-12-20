@@ -147,5 +147,5 @@
 <text x="48" y="580" font-size="12" font-weight="700" fill="#e6edf3">怎么读</text>
 <text x="48" y="600" font-size="11" fill="#9198a1">同层内可横比（如 24GB 档各引擎、4-bit 各量化）；跨层看组合：换量化是质量/体积权衡，换引擎是速度权衡，换技术是同配置内榨取。</text>
 <text x="48" y="618" font-size="11" fill="#d29922">★=作者自测 · 衍生=非原版权重（不与官方权重混排）· 数字来自不同提示词/KV/并发，跨行不可直接相减。</text>
-<text x="1088" y="652" font-size="10" fill="#9198a1" text-anchor="end">github.com/lifeidle/qwen4-35b-a3b-benchmarks</text>
+<text x="1088" y="652" font-size="10" fill="#9198a1" text-anchor="end">github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks</text>
 </svg>
