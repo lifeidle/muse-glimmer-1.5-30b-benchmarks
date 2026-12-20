@@ -9,7 +9,7 @@ Muse Glimmer 1.5（Meta Superintelligence Labs，2026-12-18 发布，Apache 2.0�
 - 13 条实测（7 条官方/机构、6 条社区一手）/ 5 引擎 / 7 量化族；截至 2026-12-19。
 - README 中英各 10 节；BENCHMARKS 中英逐条矩阵；8 张作者图（明暗）；three 张离线交互页（decision/matrix3d/hardware-guide）；全景/硬件速查/速度/跨模型质量图（明暗 + 中英）。
 - 4 个社区一手档案：Meta 官方、Unsloth、pratikgx M5 Pro、tonyd2wild 2×3090。
-- 由 `qwen4-27b-forecast` 改名重建；原 27B forecast 内容已合并进 `qwen4-27b-flash-air-forecast` 仓的 `qwen4-27b/` 子目录。
+- Muse Glimmer 1.5 30B 实测仓，2026-12-19 建立，全部内容围绕该模型。
 
 ## 关键结论
 
