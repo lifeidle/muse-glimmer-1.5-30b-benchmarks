@@ -152,5 +152,5 @@
 <text x="829" y="589.0" font-size="11.5" fill="#1f2328">Qwen3.8-27B · 23.5</text>
 <text x="78" y="618" font-size="10.5" fill="#656d76">公式：6 项 AA v5.0.2 共同分项(auto/gdp/fc/tb/tbs/hle)逐项归一化后几何平均 × 档位保真度。几何平均惩罚短板。</text>
 <text x="78" y="636" font-size="10.5" fill="#656d76">Qwen3.8-27B 无逐档保真度表，仅示满血基准点（index 23.4，TB-Science=0.5 拉低）。est 是方向性估算，非实测；口径见 data.json。</text>
-<text x="1120" y="652" font-size="10.5" fill="#656d76" text-anchor="end">github.com/lifeidle/*-benchmarks</text>
+<text x="1120" y="652" font-size="10.5" fill="#656d76" text-anchor="end">github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks</text>
 </svg>
