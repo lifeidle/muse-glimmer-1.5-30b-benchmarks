@@ -10,16 +10,17 @@
 
 ## 2. Current state
 
-- 65 runs / 5 engines (muse-inference, vLLM, llama.cpp, MLX, Unsloth) / 7 quant families; through 2026-12-19.
+- 75 runs / 10 engines (muse-inference, vLLM, llama.cpp, MLX, SGLang, Splax, REXL3, TTNN, TensorFold, Metal 4) / 12 quant families; through 2026-12-20.
 - README 10 sections bilingual; BENCHMARKS bilingual; 8 author charts (light/dark); decision.html, matrix3d.html, hardware-guide.html; panorama/hardware-map/speed/cross-model charts (light/dark, zh/en).
-- 4 community archives: `community/meta-official/`, `community/unsloth/`, `community/pratikgx-apple/`, `community/tonyd2wild-3090/`.
+- Community archives: `community/meta-official/`, `unsloth/`, `pratikgx-apple/`, `tonyd2wild-3090/` + 5 GitHub sweep archives (github-2026-12-19 / 19b / 20 / 20b / 20c).
+- Homepage layout (since 2026-12-20): top "three images" (unified quant chart / hardware map / full speed chart, no prose before them) -> tier route table -> single compact small-font detail table (one table, tier column, no horizontal scroll) -> TL;DR and body.
 
 ## 3. File responsibilities
 
 | File | Role |
 |---|---|
-| `README.md` / `README.md` | Homepage: panorama, speed lookup, TL;DR, 8 charts, 10 sections, sources |
-| `assets/BENCHMARKS.md` / `.en.md` | Per-run matrix (13) + verbatim first-hand tables + quality baseline |
+| `README.md` / `README.zh.md` | Homepage: three images, tier table, single detail table, TL;DR, 8 charts, 10 sections, sources |
+| `assets/BENCHMARKS.md` / `.en.md` | Per-run matrix (75) + verbatim first-hand tables + quality baseline |
 | `assets/matrix3d/data.json` | Single source of truth for runs (meta + records) |
 | `assets/decision/data.json` | Panorama decision data (baseModels + quants + panels) |
 | `assets/decision.html` / `matrix3d.html` / `hardware-guide.html` | Offline interactive pages (embedded data.json) |
@@ -47,7 +48,9 @@
 python .workbuddy/tools/gen_data.py            # initial generation of both data.json only
 python .workbuddy/tools/gen_author_charts.py    # 8 author charts
 python .workbuddy/tools/gen_panorama_svg.py     # panorama
-python .workbuddy/tools/gen_speed_chart.py      # speed chart
+python .workbuddy/tools/gen_speed_chart.py      # full speed chart (71 single-stream rows from data.json; zh/en x light/dark; 1220x2128)
+python .workbuddy/tools/gen_readme_detail.py    # README single compact table (data.json, <sub> + zero-width break points)
+python .workbuddy/tools/gen_unified_quant_chart.py # unified first chart (zh; EN via gen_unified_en.py)
 python .workbuddy/tools/gen_hardware_map.py     # hardware map (reads data.json)
 python .workbuddy/tools/gen_matrix3d_overview.py# taxonomy overview (reads data.json)
 python .workbuddy/tools/gen_cross_model_quality.py
@@ -61,7 +64,9 @@ python .workbuddy/tools/svg_to_png.py           # all SVG -> PNG via Edge headle
 Gotchas:
 - **Never** run `gen_matrix3d.py` (Qwen4 leftover, overwrites manually corrected data.json).
 - After changing `meta.quantFamilies`, re-run `gen_matrix3d_overview.py` + `gen_matrix3d_html.py` + `svg_to_png.py`.
-- `svg_to_png.py` uses Edge headless, ~2 min; run in background.
+- `svg_to_png.py` uses Edge headless, ~2 min; run in background. Speed-chart PNGs are large; after rendering convert to 256-colour palette PNG (~320 KB).
+- Unified first chart watermark = full repo name (`github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks`), never the `*-benchmarks` wildcard.
+- README detail table must stay single-table + `<sub>` + zero-width break points (`gen_readme_detail.py`); otherwise 7 columns trigger a horizontal scrollbar on GitHub.
 
 ## 7. GitHub operations
 
