@@ -4,7 +4,7 @@
 
 > 口径：所有数字均来自 Meta 官方模型卡/博客、Unsloth 官方文档、pratikgx 一手数据集、tonyd2wild 及 2026-12-19 发现的 GitHub 社区一手实测仓，按来源原样记录，**不跨来源混算**。tok/s 越大越好；质量列保留原报告的准确率 / KLD / Top-1 口径。
 > 不同来源的提示词长度、KV 精度、思考档位、批处理大小都可能不同，比较时请看「条件」列。
-> 想按硬件档位 / 引擎 / 量化筛选并点图看全部 71 条 → [交互式硬件速查](hardware-guide.html)；首页静态图见 [硬件速查地图](decision/hardware-map.png)。
+> 想按硬件档位 / 引擎 / 量化筛选并点图看全部 75 条 → [交互式硬件速查](hardware-guide.html)；首页静态图见 [硬件速查地图](decision/hardware-map.png)。
 
 > 每条实测同时打三个标签：**L1 硬件/显存 × L2 量化版本 × L3 引擎驱动技术**。静态总览如下；按任意维度组合筛选请用 [离线交互矩阵](matrix3d.html)。
 
@@ -32,7 +32,7 @@
 
 **Unsloth UD v3.1 逐档保真度（vs BF16 GGUF，695K tokens / 10 任务域）**：UD-IQ2_XXS 10.74GB/88.87%/KLD 0.1085 → UD-Q4_K_XL 15.69GB（QAT 直转，99.90% 权重精确，不在此曲线）→ UD-Q6_K_XL 26.25GB/98.33%/0.0066 → Q8_0 29.61GB/98.60%/0.0054。详见 `community/unsloth/README.md`。
 
-## 1. 矩阵总览（71 条）
+## 1. 矩阵总览（75 条）
 
 | # | 硬件 | 引擎 | 量化 | 上下文 | Decode tok/s | Prefill | 质量/备注 | 显存 | 三层标签 | 来源 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -107,6 +107,10 @@
 | 69 | Apple M2 Pro 32GB（~200 GB/s 统一内存，MLX 原生 NVFP4） | MLX 原生零拷贝 NVFP4 引擎 + Metal 融合内核（P2 实验） | Meta NVFP4 官方权重（MLX 零拷贝）+ DFlash-2（P2,B=4,V=4） | 短上下文 essay / math 20 题（20/20） | 基线 10.42 → P2 12.70–12.91（+21.9–23.9%）；math 17.29–21.23（接受 86.8%） | — | math 子集 20/20；P2 + DFlash-2 2 轮 257.4 s vs 基线 393.4 s（1.53×）；同钟 A/B 交错 | 16.11–18.06 GB 峰值 | L1:32GB·Apple / L2:NVFP4·4-bit / L3:MLX | [McStudBacon/mac-llm-limi](https://github.com/McStudBacon/mac-llm-limits) |
 | 70 | Tenstorrent Blackhole p150a 32GB GDDR6（单卡） | TTNN v7（Blackhole，自定义 DRAM-streaming 内核 + FastAttnPrep/FastConcatGate） | BFP4-GPTQ 目标 + BF16 DFlash-2；或 INT4 目标+INT4 drafter | 512K（k8v4 环形 KV） | BFP4-GPTQ 40.21 code / 32.71 prose；INT4 40.95/40.50；Path A 21.84–21.98；16K 48.12–57.97；64K 36.44–39.69 | warm：2,493.9–2,854.3 @16K / 2,416.5–2,509.5 @64K | 512K DFlash-2 41.37 tok/s；BFP4-GPTQ accept 2.00/15；INT4 3.12–4.00/15；greedy | 32 GB GDDR6（单卡，100% 驻留） | L1:32GB·Tenstorrent / L2:BFP4-GPTQ·4-bit / L3:TTNN | [duycaoxyz/muse-glimmer-1](https://github.com/duycaoxyz/muse-glimmer-1.5-p150a) |
 | 71 | Apple M4 Max（mlx-vlm，oQ5e 5-bit 混精） | mlx-vlm（Neywa-Labs build，支持 Muse Glimmer 1.5 图像位置） | mogra-ai oQ5e（~5-bit mixed-precision） | 167–912 prompt tokens（smoke） | text 19.74 / image 19.24 / JSON 18.88 tok/s（generation_tps） | text 175.0 / image 140.6 / JSON 108.6 prompt_tps | smoke：text/image/JSON 输出通过；oQ6e 对照 text 7.04（重跑 JSON）；结果在 results/ | 峰值 24.2–24.8 GB | L1:统一内存·Apple / L2:oQe·5-bit / L3:MLX | [bhargavms/muse-glimmer-m](https://github.com/bhargavms/muse-glimmer-mlx) |
+| 72 | NVIDIA RTX 3090 24GB（3×3090 主机中的单卡） | llama.cpp b13413（--spec-draft-n-max 16） | Unsloth UD-IQ4_XS + DFlash-2 drafter（KV q8_0） | 128K（KV q8_0） | short_code 576 tok/s（low effort）/ 667（off）；HumanEval 聚合墙钟 515 / 574 | 6,814 @98K | HumanEval 12/164（+7.3pp vs Qwen4 同 reasoning low）；3-run 平均，原始 TSV 在仓内 | — | L1:24GB·NVIDIA / L2:UD-IQ·4-bit / L3:llama.cpp | [sayomiyori/glimmer15-lab](https://github.com/sayomiyori/glimmer15-lab) |
+| 73 | NVIDIA RTX PRO 6000 Blackwell Max-Q 96GB | TensorFold CUDA（NVFP4 W4A4 + DFlash-2） | TensorFold NVFP4 W4A4（自定 pack）+ DFlash-2 | 短文 / 2 并发 / 长文 | 一般生成 6 题中位 145.86 tok/s（旧 llama.cpp Q4_K 75.73，1.93×） | — | 英日翻译 24 件 33.976 s → 22.942 s；⚠ 自定 NVFP4 W4A4 权重，与官方量化不混比 | 96GB | ⚠️衍生 · L1:48GB+·NVIDIA / L2:NVFP4·4-bit / L3:TensorFold | [rluisr/Muse-Glimmer-1.5-](https://github.com/rluisr/Muse-Glimmer-1.5-30B-tensorfold-receipe) |
+| 74 | Apple M5 Max 128GB（自研 Metal 4 单模型服务器） | 自研 Metal 4 引擎（不链接 llama.cpp/ggml） | GGUF UD-Q4_K_XL / Q8_0 / UD-IQ2_XXS + DFlash drafter Q8_0 | 多档 prefill（660–960 tok/s） | 带 DFlash drafter 38–156（代码）；无 drafter 17–30（Q8_0 17 / UD-Q4_K_XL 30 / IQ2_XXS 27） | 660–960 tok/s | M5 Max 2026-12-19 chat API 实测（reasoning_effort=low）；三档 GGUF；无质量评测 | 模型文件 + ~8GB（drafter+视觉） | L1:统一内存·Apple / L2:UD-Q·4-bit / L3:Metal 4 | [timtaranov/muse-glimmer-](https://github.com/timtaranov/muse-glimmer-1.5-30B-metal) |
+| 75 | 2× AMD Radeon RX 7900 XTX 24GB（gfx1100，ROCm 10.0，TP2） | llama.cpp fork（TP2 + HIP P2P + RDNA3 验证内核） | Muse-Glimmer 1.5 30B INT4（三文件 19.23GB）+ 自适应 DFlash | 256K（视觉开启） | C++ 130.37（固定）/ 韩文 prose 46.95（固定 39.30，+19.4%）；192-token 校验 43.36→49.35（+13.8%）；128K 英文 57.91 / C++ 124.92 | ~1,328（固定）/ 1,323（自适应） | 吞吐测量，未评测质量；prose 输出在 300–368 token 后分歧 | 三文件 19.23GB + KV | L1:48GB+·AMD / L2:其他·4-bit / L3:llama.cpp | [ushotmireal/muse-glimmer](https://github.com/ushotmireal/muse-glimmer-rdna3) |
 ## 2. 量化质量基线
 
 Meta 官方模型卡：AA Intelligence Index v5.0.2 — Muse Glimmer 1.5 **34** / Qwen4-35B 25 / Qwen3.8-27B 20 / Inkling 2 Mini 20 / Muse 1.0 6。DeepSWE v1.1 74.1；Terminal-Bench 4.1 34.9；AutomationBench 65.0；每任务输出 66.2K token。
