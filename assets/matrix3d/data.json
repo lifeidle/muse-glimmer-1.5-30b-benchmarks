@@ -39,7 +39,8 @@
       "EXL3",
       "oQe",
       "fractional_q4",
-      "BFP4-GPTQ"
+      "BFP4-GPTQ",
+      "其他"
     ],
     "bitWidths": [
       "4-bit",
@@ -58,7 +59,9 @@
       "SGLang",
       "Splax",
       "REXL3",
-      "TTNN"
+      "TTNN",
+      "TensorFold",
+      "Metal 4"
     ],
     "techniques": [
       "DFlash2",
@@ -2515,6 +2518,144 @@
       "prefillEn": "text 175.0 / image 140.6 / JSON 108.6 prompt_tps",
       "qualityEn": "smoke：text/image/JSON 输出通过；oQ6e 对照 text 7.04（重跑 JSON）；结果在 results/",
       "memoryEn": "峰值 24.2–24.8 GB"
+    },
+    {
+      "hardware": "NVIDIA RTX 3090 24GB（3×3090 主机中的单卡）",
+      "hwTier": "24GB",
+      "platform": "NVIDIA",
+      "quantText": "Unsloth UD-IQ4_XS + DFlash-2 drafter（KV q8_0）",
+      "quantFamily": "UD-IQ",
+      "bits": "4-bit",
+      "engines": [
+        "llama.cpp"
+      ],
+      "engineText": "llama.cpp b13413（--spec-draft-n-max 16）",
+      "techniques": [
+        "DFlash2",
+        "KV量化"
+      ],
+      "context": "128K（KV q8_0）",
+      "decode": "short_code 576 tok/s（low effort）/ 667（off）；HumanEval 聚合墙钟 515 / 574",
+      "prefill": "6,814 @98K",
+      "quality": "HumanEval 12/164（+7.3pp vs Qwen4 同 reasoning low）；3-run 平均，原始 TSV 在仓内",
+      "memory": "—",
+      "source": "sayomiyori/glimmer15-lab 一手 README（2026-12-19/20）",
+      "sourceUrl": "https://github.com/sayomiyori/glimmer15-lab",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh",
+      "id": "72",
+      "hardwareEn": "NVIDIA RTX 3090 24GB（3×3090 主机中的单卡）",
+      "engineTextEn": "llama.cpp b13413（--spec-draft-n-max 16）",
+      "quantTextEn": "Unsloth UD-IQ4_XS + DFlash-2 drafter（KV q8_0）",
+      "contextEn": "128K（KV q8_0）",
+      "decodeEn": "short_code 576 tok/s（low effort）/ 667（off）；HumanEval 聚合墙钟 515 / 574",
+      "prefillEn": "6,814 @98K",
+      "qualityEn": "HumanEval 12/164（+7.3pp vs Qwen4 同 reasoning low）；3-run 平均，原始 TSV 在仓内",
+      "memoryEn": "—"
+    },
+    {
+      "hardware": "NVIDIA RTX PRO 6000 Blackwell Max-Q 96GB",
+      "hwTier": "48GB+",
+      "platform": "NVIDIA",
+      "quantText": "TensorFold NVFP4 W4A4（自定 pack）+ DFlash-2",
+      "quantFamily": "NVFP4",
+      "bits": "4-bit",
+      "engines": [
+        "TensorFold"
+      ],
+      "engineText": "TensorFold CUDA（NVFP4 W4A4 + DFlash-2）",
+      "techniques": [
+        "DFlash2"
+      ],
+      "context": "短文 / 2 并发 / 长文",
+      "decode": "一般生成 6 题中位 145.86 tok/s（旧 llama.cpp Q4_K 75.73，1.93×）",
+      "prefill": "—",
+      "quality": "英日翻译 24 件 33.976 s → 22.942 s；⚠ 自定 NVFP4 W4A4 权重，与官方量化不混比",
+      "memory": "96GB",
+      "source": "rluisr/Muse-Glimmer-1.5-30B-tensorfold-receipe 一手 README（2026-12-19）",
+      "sourceUrl": "https://github.com/rluisr/Muse-Glimmer-1.5-30B-tensorfold-receipe",
+      "sourceKind": "community",
+      "derivative": true,
+      "lang": "zh",
+      "id": "73",
+      "hardwareEn": "NVIDIA RTX PRO 6000 Blackwell Max-Q 96GB",
+      "engineTextEn": "TensorFold CUDA（NVFP4 W4A4 + DFlash-2）",
+      "quantTextEn": "TensorFold NVFP4 W4A4（自定 pack）+ DFlash-2",
+      "contextEn": "短文 / 2 并发 / 长文",
+      "decodeEn": "一般生成 6 题中位 145.86 tok/s（旧 llama.cpp Q4_K 75.73，1.93×）",
+      "prefillEn": "—",
+      "qualityEn": "英日翻译 24 件 33.976 s → 22.942 s；⚠ 自定 NVFP4 W4A4 权重，与官方量化不混比",
+      "memoryEn": "96GB"
+    },
+    {
+      "hardware": "Apple M5 Max 128GB（自研 Metal 4 单模型服务器）",
+      "hwTier": "统一内存",
+      "platform": "Apple",
+      "quantText": "GGUF UD-Q4_K_XL / Q8_0 / UD-IQ2_XXS + DFlash drafter Q8_0",
+      "quantFamily": "UD-Q",
+      "bits": "4-bit",
+      "engines": [
+        "Metal 4"
+      ],
+      "engineText": "自研 Metal 4 引擎（不链接 llama.cpp/ggml）",
+      "techniques": [
+        "DFlash2"
+      ],
+      "context": "多档 prefill（660–960 tok/s）",
+      "decode": "带 DFlash drafter 38–156（代码）；无 drafter 17–30（Q8_0 17 / UD-Q4_K_XL 30 / IQ2_XXS 27）",
+      "prefill": "660–960 tok/s",
+      "quality": "M5 Max 2026-12-19 chat API 实测（reasoning_effort=low）；三档 GGUF；无质量评测",
+      "memory": "模型文件 + ~8GB（drafter+视觉）",
+      "source": "timtaranov/muse-glimmer-1.5-30B-metal 一手 README（2026-12-19）",
+      "sourceUrl": "https://github.com/timtaranov/muse-glimmer-1.5-30B-metal",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh",
+      "id": "74",
+      "hardwareEn": "Apple M5 Max 128GB（自研 Metal 4 单模型服务器）",
+      "engineTextEn": "自研 Metal 4 引擎（不链接 llama.cpp/ggml）",
+      "quantTextEn": "GGUF UD-Q4_K_XL / Q8_0 / UD-IQ2_XXS + DFlash drafter Q8_0",
+      "contextEn": "多档 prefill（660–960 tok/s）",
+      "decodeEn": "带 DFlash drafter 38–156（代码）；无 drafter 17–30（Q8_0 17 / UD-Q4_K_XL 30 / IQ2_XXS 27）",
+      "prefillEn": "660–960 tok/s",
+      "qualityEn": "M5 Max 2026-12-19 chat API 实测（reasoning_effort=low）；三档 GGUF；无质量评测",
+      "memoryEn": "模型文件 + ~8GB（drafter+视觉）"
+    },
+    {
+      "hardware": "2× AMD Radeon RX 7900 XTX 24GB（gfx1100，ROCm 10.0，TP2）",
+      "hwTier": "48GB+",
+      "platform": "AMD",
+      "quantText": "Muse-Glimmer 1.5 30B INT4（三文件 19.23GB）+ 自适应 DFlash",
+      "quantFamily": "其他",
+      "bits": "4-bit",
+      "engines": [
+        "llama.cpp"
+      ],
+      "engineText": "llama.cpp fork（TP2 + HIP P2P + RDNA3 验证内核）",
+      "techniques": [
+        "DFlash2",
+        "TP2"
+      ],
+      "context": "256K（视觉开启）",
+      "decode": "C++ 130.37（固定）/ 韩文 prose 46.95（固定 39.30，+19.4%）；192-token 校验 43.36→49.35（+13.8%）；128K 英文 57.91 / C++ 124.92",
+      "prefill": "~1,328（固定）/ 1,323（自适应）",
+      "quality": "吞吐测量，未评测质量；prose 输出在 300–368 token 后分歧",
+      "memory": "三文件 19.23GB + KV",
+      "source": "ushotmireal/muse-glimmer-rdna3 一手 README（2026-12-19）",
+      "sourceUrl": "https://github.com/ushotmireal/muse-glimmer-rdna3",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh",
+      "id": "75",
+      "hardwareEn": "2× AMD Radeon RX 7900 XTX 24GB（gfx1100，ROCm 10.0，TP2）",
+      "engineTextEn": "llama.cpp fork（TP2 + HIP P2P + RDNA3 验证内核）",
+      "quantTextEn": "Muse-Glimmer 1.5 30B INT4（三文件 19.23GB）+ 自适应 DFlash",
+      "contextEn": "256K（视觉开启）",
+      "decodeEn": "C++ 130.37（固定）/ 韩文 prose 46.95（固定 39.30，+19.4%）；192-token 校验 43.36→49.35（+13.8%）；128K 英文 57.91 / C++ 124.92",
+      "prefillEn": "~1,328（固定）/ 1,323（自适应）",
+      "qualityEn": "吞吐测量，未评测质量；prose 输出在 300–368 token 后分歧",
+      "memoryEn": "三文件 19.23GB + KV"
     }
   ]
 }
