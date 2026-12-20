@@ -10,16 +10,17 @@
 
 ## 2. 当前仓库状态
 
-- 65 条实测 / 6 引擎（muse-inference、vLLM、llama.cpp、MLX、Unsloth）/ 7 量化族；截至 2026-12-19。
+- 75 条实测 / 10 引擎（muse-inference、vLLM、llama.cpp、MLX、SGLang、Splax、REXL3、TTNN、TensorFold、Metal 4）/ 12 量化族；截至 2026-12-20。
 - README 中英各 10 节；BENCHMARKS 中英；8 张 author 图（明暗双版）；决策页 decision.html、matrix3d.html、hardware-guide.html；全景/硬件速查/速度/跨模型质量图（明暗 + 中英）。
-- 4 个社区档案：`community/meta-official/`、`community/unsloth/`、`community/pratikgx-apple/`、`community/tonyd2wild-3090/`。
+- 社区档案：`community/` 下 meta-official、unsloth、pratikgx-apple、tonyd2wild-3090 + 5 轮 GitHub 社区档案（github-2026-12-19 / 19b / 20 / 20b / 20c）。
+- 首页结构（2026-12-20 起）：顶部「三图速览」（统一首图 / 硬件地图 / 全量速度图，图前不放解释）→ 档位路线表 → 75 条合并小字明细表（单表、档位列归类、无横向滚动）→ TL;DR 与正文。
 
 ## 3. 文件职责
 
 | 文件 | 职责 |
 |---|---|
-| `README.md` / `README.md` | 首页：全景图、硬件速查、TL;DR、8 图、10 节正文、来源 |
-| `assets/BENCHMARKS.md` / `.en.md` | 逐条实测矩阵（65 条）+ 一手表格照录 + 质量基线 |
+| `README.md` / `README.zh.md` | 首页：三图速览（统一首图 / 硬件地图 / 全量速度图）、档位表、单表明细、TL;DR、8 图、10 节正文、来源 |
+| `assets/BENCHMARKS.md` / `.en.md` | 逐条实测矩阵（75 条）+ 一手表格照录 + 质量基线 |
 | `assets/matrix3d/data.json` | 实测矩阵唯一数据源（meta + records） |
 | `assets/decision/data.json` | 全景对决器数据（baseModels + quants + panels） |
 | `assets/decision.html` / `matrix3d.html` / `hardware-guide.html` | 离线交互页（内嵌 data.json） |
@@ -47,7 +48,9 @@
 python .workbuddy/tools/gen_data.py            # 生成 matrix3d/data.json + decision/data.json（初始建仓用，之后手工维护 data.json）
 python .workbuddy/tools/gen_author_charts.py    # 8 张 author 图（明暗）
 python .workbuddy/tools/gen_panorama_svg.py     # 全景图（明暗）
-python .workbuddy/tools/gen_speed_chart.py      # 速度图（明暗 × 中英）
+python .workbuddy/tools/gen_speed_chart.py      # 全量速度图（71 条单流，读 data.json；明暗 × 中英；1220×2128）
+python .workbuddy/tools/gen_readme_detail.py    # README 单表明细（读 data.json，<sub> 小字 + 零宽断点）
+python .workbuddy/tools/gen_unified_quant_chart.py # 统一首图（中；英文版用 gen_unified_en.py 翻译）
 python .workbuddy/tools/gen_hardware_map.py     # 硬件速查地图（读 data.json）
 python .workbuddy/tools/gen_matrix3d_overview.py# 三层分类总览（读 data.json）
 python .workbuddy/tools/gen_cross_model_quality.py # 跨模型质量图
@@ -61,7 +64,9 @@ python .workbuddy/tools/svg_to_png.py           # 全部 SVG -> PNG（Edge headl
 坑：
 - **不要**跑 `gen_matrix3d.py`（Qwen4 仓遗留，会覆盖手工修正的 data.json）。
 - 改 `meta.quantFamilies` 后必须重跑 `gen_matrix3d_overview.py` + `gen_matrix3d_html.py` + `svg_to_png.py`（前两者依赖该字段生成图例/筛选器）。
-- `svg_to_png.py` 用 Edge headless，约 2 分钟；用 `run_in_background` 跑。
+- `svg_to_png.py` 用 Edge headless，约 2 分钟；用 `run_in_background` 跑。速度图 PNG 体积大，渲染后可转 256 色索引 PNG（约 320 KB）。
+- 统一首图水印 = 仓库全名（`github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks`），不要再用 `*-benchmarks` 通配。
+- README 明细表必须保持单表 + `<sub>` + 零宽断点（`gen_readme_detail.py` 自动生成），否则 7 列会在 GitHub 出现横向滚动条。
 
 ## 7. GitHub 操作方式
 
