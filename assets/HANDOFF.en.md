@@ -1,6 +1,6 @@
 # AI Handoff — muse-glimmer-1.5-30b-benchmarks
 
-> Rebuilt from `qwen4-27b-forecast` (2026-12-19). Structure matches sister repos `qwen4-35b-a3b-benchmarks` and `mistral-5-nano-nemochonk-95b-benchmarks` — only the subject model differs. **Every number must trace to a first-hand source; no numeric extrapolation for unreleased models.**
+> Muse Glimmer 1.5 30B benchmark repo (established 2026-12-19). Structure matches sister repos `qwen4-35b-a3b-benchmarks` and `mistral-5-nano-nemochonk-95b-benchmarks` — only the subject model differs. **Every number must trace to a first-hand source; no numeric extrapolation for unreleased models.**
 
 ## 1. Scope
 
@@ -10,7 +10,7 @@
 
 ## 2. Current state
 
-- 50 runs / 5 engines (muse-inference, vLLM, llama.cpp, MLX, Unsloth) / 7 quant families; through 2026-12-19.
+- 65 runs / 5 engines (muse-inference, vLLM, llama.cpp, MLX, Unsloth) / 7 quant families; through 2026-12-19.
 - README 10 sections bilingual; BENCHMARKS bilingual; 8 author charts (light/dark); decision.html, matrix3d.html, hardware-guide.html; panorama/hardware-map/speed/cross-model charts (light/dark, zh/en).
 - 4 community archives: `community/meta-official/`, `community/unsloth/`, `community/pratikgx-apple/`, `community/tonyd2wild-3090/`.
 
