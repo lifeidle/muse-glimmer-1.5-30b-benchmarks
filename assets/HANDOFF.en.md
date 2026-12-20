@@ -18,7 +18,7 @@
 
 | File | Role |
 |---|---|
-| `README.md` / `README.en.md` | Homepage: panorama, speed lookup, TL;DR, 8 charts, 10 sections, sources |
+| `README.md` / `README.md` | Homepage: panorama, speed lookup, TL;DR, 8 charts, 10 sections, sources |
 | `assets/BENCHMARKS.md` / `.en.md` | Per-run matrix (13) + verbatim first-hand tables + quality baseline |
 | `assets/matrix3d/data.json` | Single source of truth for runs (meta + records) |
 | `assets/decision/data.json` | Panorama decision data (baseModels + quants + panels) |
