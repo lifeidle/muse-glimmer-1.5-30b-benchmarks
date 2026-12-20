@@ -24,7 +24,7 @@ Muse Glimmer 1.5 (Meta Superintelligence Labs, released 2026-12-18, Apache 2.0) 
 ## File map
 
 ```
-README.md / README.en.md            homepage (10 sections)
+README.md / README.md            homepage (10 sections)
 assets/
   BENCHMARKS.md / .en.md            per-run matrix + first-hand tables
   HANDOFF.md / .en.md               AI handoff
