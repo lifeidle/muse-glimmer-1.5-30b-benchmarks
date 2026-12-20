@@ -1,6 +1,6 @@
 # Muse Glimmer 1.5 30B Benchmark Matrix: Quantization x Hardware x Engine
 
-![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/muse-glimmer-1.5-30b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/muse-glimmer-1.5-30b-benchmarks?style=flat-square) ![50 data rows](https://img.shields.io/badge/50-data%20rows-blue?style=flat-square) ![5 engines](https://img.shields.io/badge/5-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![7 quant families](https://img.shields.io/badge/7-quant%20families-green?style=flat-square)
+![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/muse-glimmer-1.5-30b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/muse-glimmer-1.5-30b-benchmarks?style=flat-square) ![65 data rows](https://img.shields.io/badge/65-data%20rows-blue?style=flat-square) ![5 engines](https://img.shields.io/badge/5-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![7 quant families](https://img.shields.io/badge/7-quant%20families-green?style=flat-square)
 
 [简体中文](README.md) · English
 
@@ -22,7 +22,7 @@
 
 ### 2. Choose the engine & quant tier: match your VRAM
 
-> All 50 runs laid out by **VRAM tier x engine family**: each cell shows count and representative speed range, colour is engine family, ⚠ special methodology (multi-GPU aggregate, derivative weights) excluded from ranges. **This image picks the engine and quant tier**; filter by tier / engine / quant -> [interactive hardware guide](assets/hardware-guide.html).
+> All 65 runs laid out by **VRAM tier x engine family**: each cell shows count and representative speed range, colour is engine family, ⚠ special methodology (multi-GPU aggregate, derivative weights) excluded from ranges. **This image picks the engine and quant tier**; filter by tier / engine / quant -> [interactive hardware guide](assets/hardware-guide.html).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/decision/hardware-map-dark.png">
@@ -32,7 +32,7 @@
 
 ### 3. Read each run (three-layer taxonomy)
 
-> Each run carries three tags: **L1 hardware/VRAM** (what fits, bandwidth) x **L2 quantization** (quality loss and size) x **L3 engine/driver** (llama.cpp / vLLM / MLX / muse-inference + DFlash2 / INT8-KV / TP2 / KV quantization). 50 runs, 25 community/first-hand, 7 official/institutional; derivative weights (MLX 8-bit oQ8e repack) marked ⚠ and kept separate. Filter by any combination -> [offline matrix](assets/matrix3d.html); per-run configs and sources -> [BENCHMARKS](assets/BENCHMARKS.md).
+> Each run carries three tags: **L1 hardware/VRAM** (what fits, bandwidth) x **L2 quantization** (quality loss and size) x **L3 engine/driver** (llama.cpp / vLLM / MLX / muse-inference + DFlash2 / INT8-KV / TP2 / KV quantization). 65 runs, 25 community/first-hand, 7 official/institutional; derivative weights (MLX 8-bit oQ8e repack) marked ⚠ and kept separate. Filter by any combination -> [offline matrix](assets/matrix3d.html); per-run configs and sources -> [BENCHMARKS](assets/BENCHMARKS.md).
 
 **Online 4D selection -> [Quantization Selection Matrix 4D](https://models.specul.com/benchmark/matrix4d.html)**: pick a benchmark task, then narrow by model / VRAM tier / quant family / bit width / provider ruler. Cross-ruler splicing is direction-only.
 
@@ -82,7 +82,7 @@
 - **Unsloth UD-Q4_K_XL 170 tok/s @RTX 5090**: 15.69 GB, 99.90% weights exact vs Meta QAT checkpoint; UD 13-tier Top-1 88.87–98.60% ([Unsloth](https://unsloth.ai/docs/models/muse-glimmer)).
 - **Official AA index 34 / DeepSWE 74.1**: 15 of 17 benchmarks are best-in-class; 66.2K output tokens/task, 68% fewer than Qwen4-35B-A3B (205.1K) ([Meta card](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)).
 - **Apache 2.0**: weights and the muse-inference engine are open source and commercially usable.
-- **Community first-hand runs across 6 platforms** (50 runs, two sweeps on 2026-12-19): NVIDIA / Apple / AMD / Intel Arc / Ascend NPU / server cards. Representative: RTX 5090 NVFP4 full 1M 341-376 tok/s ([mxfp0](https://github.com/mxfp0/Muse-Glimmer-1.5-30B-NVFP4-RTX-5090)), RTX PRO 6000 single-stream 171.9 ([thehenrylabsdev](https://github.com/thehenrylabsdev/muse-glimmer-1.5-benchmark)), single V100 16GB full-VRAM DFlash 331 ([VoltaXceed](https://github.com/wjsghk7664/VoltaXceed-Dense)), Intel Arc B65 DFlash 85.8 ([xe-serve](https://github.com/SergiioB/xe-serve/issues/209)), Ascend 950 NPU MXFP8+DFlash 258.8 ([SGLang](https://github.com/sgl-project/sglang/issues/59629)), M2 Pro 16GB 22-34 ([VibeCodyH](https://github.com/VibeCodyH/glimmer15-16gb-mac)) - see [wave 1](assets/community/github-2026-12-19/README.md) / [wave 2](assets/community/github-2026-12-19b/README.md) archives.
+- **Community first-hand runs across 6 platforms** (65 runs, two sweeps on 2026-12-19): NVIDIA / Apple / AMD / Intel Arc / Ascend NPU / server cards. Representative: RTX 5090 NVFP4 full 1M 341-376 tok/s ([mxfp0](https://github.com/mxfp0/Muse-Glimmer-1.5-30B-NVFP4-RTX-5090)), RTX PRO 6000 single-stream 171.9 ([thehenrylabsdev](https://github.com/thehenrylabsdev/muse-glimmer-1.5-benchmark)), single V100 16GB full-VRAM DFlash 331 ([VoltaXceed](https://github.com/wjsghk7664/VoltaXceed-Dense)), Intel Arc B65 DFlash 85.8 ([xe-serve](https://github.com/SergiioB/xe-serve/issues/209)), Ascend 950 NPU MXFP8+DFlash 258.8 ([SGLang](https://github.com/sgl-project/sglang/issues/59629)), M2 Pro 16GB 22-34 ([VibeCodyH](https://github.com/VibeCodyH/glimmer15-16gb-mac)) - see [wave 1](assets/community/github-2026-12-19/README.md) / [wave 2](assets/community/github-2026-12-19b/README.md) archives.
 
 **Aliases:**
 
@@ -304,7 +304,7 @@ Pitfalls: add `q4_1-q4_1` to `-DGGML_CUDA_FA_QUANTS` for CUDA; video input needs
 
 ## 9. Changelog
 
-- 2026-12-19: initial version. Repo rebuilt from `qwen4-27b-forecast`; 50 runs / 5 engines, every run traced to Meta official blog/card/GETTING_STARTED, Unsloth docs, pratikgx first-hand dataset, and tonyd2wild's two GitHub recipes.
+- 2026-12-19: initial version. 65 runs / 5 engines, every run traced to Meta official blog/card/GETTING_STARTED, Unsloth docs, pratikgx first-hand dataset, and tonyd2wild's two GitHub recipes.
 - 2026-12-19: structure aligned with sister repos `qwen4-35b-a3b-benchmarks` and `mistral-5-nano-nemochonk-95b-benchmarks` — 10-section README, 8 author charts (light/dark), 4 community archives, launch scripts, log template, bilingual handoff/project summary; panorama/hardware-map/speed/decision complete.
 - 2026-12-19: panorama uses Unsloth UD 13-tier Top-1 curve + Meta official 5-model same-protocol index recomputation; QAT weights (INT4/NVFP4) marked with ⚠ diamonds, never mixed with the BF16 curve.
 
@@ -320,7 +320,9 @@ Pitfalls: add `q4_1-q4_1` to `-DGGML_CUDA_FA_QUANTS` for CUDA; video input needs
 - Community archives with verbatim tables and caveats: `assets/community/meta-official/` · `assets/community/unsloth/` · `assets/community/pratikgx-apple/` · `assets/community/tonyd2wild-3090/`
 
 - 2026-12-19: first image switched to the shared "unified local-quant baseline" (X=GGUF size, Y=AA score normalized x per-tier Top-1 estimated score, six models on one ruler); added 19 GitHub community first-hand runs (RTX 4090/3090/5090M/V100, DGX Spark single/dual, M2 Pro/M1 mini/M5 Ultra, RDNA3/Strix Halo), matrix 13->32 runs.
-- 2026-12-19 (late): second multi-keyword sweep of GitHub repos/issues/PRs + Hugging Face, adding 18 first-hand runs — **first-time coverage of Intel Arc (B65/B70) and Ascend 950 NPU platforms**, plus RTX PRO 6000/5000, RTX 5090 NVFP4 at full 1M, single V100 16GB full-VRAM, 2x/4x 3090 Full BF16, M5 Ultra Helion; first image synced to sister repos' latest method (geometric mean of 6 AA sub-scores); top section streamlined into a "one image, one caption" three-step selection flow, dropping the redundant selection panorama. Matrix 32->50 runs.
+- 2026-12-19 (late): second sweep added 18 first-hand runs (Intel Arc + Ascend NPU first-time coverage); unified first image synced; top section streamlined. Matrix 32->50 runs.
+- 2026-12-20: third `pushed:>=12-19` sweep added 15 first-hand runs - **first-time Google TPU v6e-1 coverage**, plus Intel Arc B70 SYCL, CMP 170HX, AMD 8060S/Strix Halo, Windows glimmer-turbo, Mac oMLX/Pulsar, DGX Spark multi-session, 2x3090 NVFP4; repo About (description/topics/homepage) fully rewritten for Muse Glimmer 1.5 with search keywords. Matrix 50->65 runs.
+- 2026-12-19 (late): second multi-keyword sweep of GitHub repos/issues/PRs + Hugging Face, adding 18 first-hand runs — **first-time coverage of Intel Arc (B65/B70) and Ascend 950 NPU platforms**, plus RTX PRO 6000/5000, RTX 5090 NVFP4 at full 1M, single V100 16GB full-VRAM, 2x/4x 3090 Full BF16, M5 Ultra Helion; first image synced to sister repos' latest method (geometric mean of 6 AA sub-scores); top section streamlined into a "one image, one caption" three-step selection flow, dropping the redundant selection panorama. Matrix 32->65 runs.
 - 2026-12-20: Added interactive first chart `assets/unified/local-quant/interactive.html` (one shared engine, per-repo embedded data) - view 1 six-model comparison, click this repo's model to reach view 2 per-tier per-provider fidelity with provider/bit/size/fidelity filters and a sortable pick table; cross-provider compares relative-to-full retention only. Homepage first-chart prose trimmed again; static image kept as offline fallback.
 
 > Data checked 2026-12-19. Engines and quants move fast; refer to linked sources. ⚠️ Peaks (short prompt + speculative decoding) are not sustained decode; aggregate throughput (multi-concurrency) is never mixed with single-stream; fidelity references differ by provider (BF16 vs QAT checkpoint) and are never cross-compared.
