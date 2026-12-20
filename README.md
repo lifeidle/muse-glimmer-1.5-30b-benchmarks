@@ -8,7 +8,9 @@
 
 ### ① 选模型：量化后还能跑多少分（三仓统一首图）
 
-> 横轴 GGUF 体积（对数），纵轴**量化后推测跑分**＝满血分 × 该档保真度。实心圆是量化档、空心圈是满血基准，竖线是 24GB 单卡上限。**先看这张定模型**：谁能装进你的卡、量化后还剩多少分，一眼看清。
+> 横轴 GGUF 体积、纵轴量化后推测跑分（满血分 × 逐档保真度）；实心圆=量化档、空心圈=满血基准、竖线=24GB 单卡线。
+
+**[▶ 交互选型](assets/unified/local-quant/interactive.html)**：六模型对比 → 点开本模型逐档逐机构保真度，按机构 / 位宽 / 体积 / 保真度筛选选档。下方静态图作离线兜底：
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/unified/local-quant/unified-quant-dark.png">
@@ -16,7 +18,7 @@
   <img src="assets/unified/local-quant/unified-quant-light.png" alt="量化后推测跑分：GGUF 体积 × 满血分 × 逐档保真度">
 </picture>
 
-> 算法一句话：满血分取 AA v5.0.2 六项共同分项归一化后几何平均（最强=100），保真度取 Unsloth 官方逐档 Top-1（vs 各自 lossless/BF16），推测分＝两者相乘÷100。est 是方向性估算、不是实测跑分；逐项来源与口径见 [data.json](assets/unified/local-quant/data.json)。
+> 推测分＝满血分 × 逐档保真度，est 为方向性估算非实测；口径见 [data.json](assets/unified/local-quant/data.json)。
 
 ### ② 定引擎和量化档：按你的显存对号入座
 
@@ -332,5 +334,6 @@ A：Apache-2.0，权重与 muse-inference 引擎均可商用。
 
 - 2026-12-19：首图改为三仓共用的「本地量化选型统一基线」（X=GGUF 体积、Y=AA 综合分归一 × 逐档 Top-1 推测跑分，六模型同尺）；新增 19 条 GitHub 社区一手实测（RTX 4090/3090/5090M/V100、DGX Spark 单/双卡、M2 Pro/M1 mini/M5 Ultra、RDNA3/Strix Halo），矩阵 13→32 条。
 - 2026-12-19（深夜）：二轮多关键词深挖 GitHub repo/issue/PR + Hugging Face，新增 18 条一手实测——**首次覆盖 Intel Arc（B65/B70）与昇腾 Ascend 950 NPU 平台**，并补 RTX PRO 6000/5000、5090 NVFP4 满 1M、V100 16GB 单卡满血、2×/4×3090 Full BF16、M5 Ultra Helion 等新配置；首图算法同步姊妹仓最新口径（AA 六项分项几何平均）；首屏精简为「一图一说明」三步选型、移除与首图重复的选型全景图。矩阵 32→50 条。
+- 2026-12-20：新增交互式首图 `assets/unified/local-quant/interactive.html`（三仓共用一套、各自内嵌本仓数据）——视图①六模型量化对比，点本仓主模型圆点进视图②逐档逐机构保真度选档，可按机构/位宽/体积/保真度筛选、选档表可排序；不同机构只比相对满血保持率。首页首图区文字再精简，静态图降为离线兜底。
 
 > 数据核对时间：2026-12-19。引擎和量化档更新很快，引用数字请以链接原文为准。⚠️ 峰值（短提示 + 投机解码）不等于常规解码速度；聚合吞吐（多并发）不与单流混排；不同机构的保真度参考对象不同（BF16 vs QAT checkpoint），不可横比。
