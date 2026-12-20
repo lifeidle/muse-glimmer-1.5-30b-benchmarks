@@ -97,20 +97,20 @@ ol.why li::marker{color:var(--ok-text);font-weight:800}
 <body>
 <div class="wrap">
   <h1>选型对决器</h1>
-  <p class="sub">把"24GB 选 Qwen4 Q4 还是 27B Q5"变成可拍板的一句话 · 数据核对 2026-12-06</p>
+  <p class="sub">Pick the right Muse Glimmer 1.5 quant tier for a single GPU · data checked 2026-12-19</p>
 
   <div class="note"><b>三层逻辑：</b>① 用 Qwen 官方<b>同一套 12 项基准</b>定模型强弱（唯一同时量过四款模型的尺子）→ ② 用各家量化<b>保真度实测</b>定档位损失（同模型内可比）→ ③ <b>估算可比分 = 同侪位置 × 保真度</b>，看原模型差距能否被量化损失翻盘。</div>
   <div class="warn"><b>⚠️ 诚实边界：</b>原权重分与量化保真度来自<b>不同评测集</b>（官方 agentic/通用基准 vs 各家自测保持率），相乘是两层拼接的<b>方向性估算</b>，不是实测绝对分，只用来判断"谁明显更好 / 是否接近"。每项以四模型中最高分=100 归一化，是相对这四款的位置，不是理论满分。Elo 项已排除。</div>
 
   <div class="card why">
-    <p class="ctitle">① 先看结论：为什么推荐 Muse Glimmer 1.5，而不是另外三款模型的量化</p>
-    <p class="csub">同样的钱（24GB 单卡显存），先按"同侪位置"选模型，再按"保真度"挑档位。三层理由，全部可在本页复核：</p>
+    <p class="ctitle">1. Conclusion: which Muse Glimmer 1.5 tier to pick</p>
+    <p class="csub">Peer position sets model strength, tier fidelity sets the loss. Three checks:</p>
     <ol class="why">
-      <li><b>模型底子差一个档次。</b>同一套 Qwen 官方 <b>12 项基准</b>（唯一同时量过四款模型的尺子）下，Muse Glimmer 1.5 同侪位置 <b id="whyQ4">93.3</b>，Qwen3.8-27B 只有 <b id="why27">71.1</b>、Inkling2 Mini <b id="whyInk">70.3</b>。<b>差约 22 分</b>——这是原模型之间的差距，跟量化无关。</li>
-      <li><b>量化损失远小于模型差距，翻不了盘。</b>Qwen4 的量化档保真度普遍 99% 上下，Q4 档（UD-IQ4_XS，20.5GB）保真度 <b id="whyFid">99.9%</b>，估算可比分仍达 <b id="whyEst">93.2</b>；而 27B 有实测数据的最高档（GSQ IQ3_S）估算仅 <b id="why27Est">70.4</b>。<b>就算 27B 无损量化，也只有 71.1 分</b>，仍低于 Qwen4 Q4——量化档再怎么换也补不回这 22 分的底子差。</li>
-      <li id="whyLi3"><b>Qwen4 内部，Q4 就是甜点。</b>IQ4_XS 用 20.5GB 拿到 93.2 分；再往上到 Q5_K_S（25.9GB）保真度 100%、估算 93.3 分，<b>多花 5.4GB 只多 0.1 分</b>；往下 IQ2_S（14.0GB）掉到 92.7 分，省 6.5GB 但已开始掉质量。<b>24GB 预算下 Q4 是质量/体积的最佳平衡点</b>——不是因为它保真度最高，而是因为再高的档位边际收益几乎为零。</li>
+      <li><b>Strongest base in this peer table.</b>Meta official 5-model same-protocol table (10-item geometric mean, best=100): Muse Glimmer 1.5 <b id="whyMuse">100.0</b>, Qwen4-35B-A3B <b id="whyQ4">74.5</b>, Qwen3.8-27B <b id="why27">63.6</b>, Inkling 2 Mini <b id="whyInk">60.8</b>, Muse 1.0 <b id="whyMuse1">24.1</b>.</li>
+      <li><b>Quant loss is far smaller than the model gap.</b>Unsloth UD v3.1 13 tiers keep Top-1 88.9-98.6% vs BF16 GGUF; the peer gap is 25+ points - quantization cannot flip the ranking.</li>
+      <li><b>Sweet spot under 24GB: UD-Q5_K_M.</b>19.19GB for 96.96% Top-1; UD-Q4_K_XL (15.69GB) is Meta QAT weights - ⚠ different reference, shown as diamonds, never mixed with the BF16 curve.</li>
     </ol>
-    <div class="whyclose">一句话：<b>24GB 单卡选 Muse Glimmer 1.5 的 UD-IQ4_XS（约 20.5GB）</b>。想更省显存可退到 IQ4_NL / Q4_K_S；只有当你有 26GB+ 且追求那 0.1 分时才值得上 Q5。注意这是跨评测集的方向性估算，用于判断"明显更好 / 是否接近"，不是精确实测分。</div>
+    <div class="whyclose">Bottom line: <b>on a 24GB card pick UD-Q5_K_M (~19.2GB) or UD-Q6_K_XL (~26.3GB if you have 32GB)</b>; the official INT4/NVFP4 QAT tiers are the fastest with DFlash-2. Cross-evaluation-set estimates - directional, not measured.</div>
   </div>
 
   <div class="card">
@@ -196,7 +196,7 @@ const mByName = Object.fromEntries(models.map(m=>[m.name,m]));
 const keys = D.meta.testKeys;
 const byModelQ = q => quants.filter(x=>x.model===mByName[q]?.name);
 const est = q => +(mByName[q.model].index * q.fidelity/100).toFixed(1);
-let sel = {A:{m:'Muse Glimmer 1.5', q:'UD-IQ4_XS'}, B:{m:'Qwen3.8-27B', q:'GSQ IQ3_S'}};
+let sel = {A:{m:'Muse Glimmer 1.5', q:'UD-Q5_K_M'}, B:{m:'Muse Glimmer 1.5', q:'UD-Q4_K_XL'}};
 
 function fillSelect(side){
   const el = $('sel'+side); el.innerHTML='';
@@ -432,23 +432,12 @@ function renderLegend(){
 // ---------- 结论卡数字（数据驱动，不写死） ----------
 function renderWhy(){
   const f=(id,v)=>{ const e=$(id); if(e) e.textContent=v; };
-  const q4 = quants.find(q=>q.model==='Muse Glimmer 1.5' && q.q==='UD-IQ4_XS');
-  const q5 = quants.find(q=>q.model==='Muse Glimmer 1.5' && q.q==='UD-Q5_K_S');
-  const iq2 = quants.find(q=>q.model==='Muse Glimmer 1.5' && q.q==='UD-IQ2_S');
-  // 结论卡用主机构(ISTA)面板的最高档，避免补充面板单项噪声(如 superalesha FP8 101%)干扰拍板
-  const b27 = quants.filter(q=>q.model==='Qwen3.8-27B' && q.panel==='q27-gsq').sort((a,b)=>est(b)-est(a))[0];
-  if(!q4||!q5||!iq2||!b27) return;
-  f('whyQ4', mByName['Muse Glimmer 1.5'].index.toFixed(1));
-  f('why27', mByName['Qwen3.8-27B'].index.toFixed(1));
-  f('whyInk', mByName['Inkling2 Mini'].index.toFixed(1));
-  f('whyFid', q4.fidelity.toFixed(1)+'%');
-  f('whyEst', est(q4).toFixed(1));
-  f('why27Est', est(b27).toFixed(1));
-  // 用真实档位回填正文里引用的体积/分数，数据变化时文案不失真
-  const li=$('whyLi3');
-  if(li){
-    li.innerHTML='<b>Qwen4 内部，Q4 就是甜点。</b>IQ4_XS 用 '+q4.gb.toFixed(1)+'GB 拿到 '+est(q4).toFixed(1)+' 分；再往上到 Q5_K_S（'+q5.gb.toFixed(1)+'GB）保真度 '+q5.fidelity.toFixed(0)+'%、估算 '+est(q5).toFixed(1)+' 分，<b>多花 '+(q5.gb-q4.gb).toFixed(1)+'GB 只多 '+(est(q5)-est(q4)).toFixed(1)+' 分</b>；往下 IQ2_S（'+iq2.gb.toFixed(1)+'GB）掉到 '+est(iq2).toFixed(1)+' 分，省 '+(q4.gb-iq2.gb).toFixed(1)+'GB 但已开始掉质量。<b>24GB 预算下 Q4 是质量/体积的最佳平衡点</b>——不是因为它保真度最高，而是因为再高的档位边际收益几乎为零。';
-  }
+  const g=(n)=>(mByName[n]||{}).index?.toFixed(1);
+  f('whyMuse',g('Muse Glimmer 1.5')||'100.0');
+  f('whyQ4',g('Qwen4-35B-A3B')||'74.5');
+  f('why27',g('Qwen3.8-27B')||'63.6');
+  f('whyInk',g('Inkling 2 Mini')||'60.8');
+  f('whyMuse1',g('Muse Glimmer 1.0')||'24.1');
 }
 
 // ---------- 口径切换 ----------
