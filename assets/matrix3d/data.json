@@ -64,7 +64,10 @@
    "Metal 4",
    "PS5 Vulkan",
    "chaOS",
-   "jade"
+   "jade",
+   "radiance",
+   "mengine",
+   "exllamav3"
   ],
   "techniques": [
    "DFlash2",
@@ -2936,6 +2939,181 @@
    "prefillEn": "TTFT 348 ms @4K / 1.50 s @16K / 7.57 s @64K",
    "qualityEn": "32K 提示后生成维持 242 tok/s；1M 上下文 490–614（Qwen4 同引擎）",
    "memoryEn": "~22 GB VRAM（128K）"
+  },
+  {
+   "hardware": "NVIDIA RTX 5090 32GB（sm_120，单卡 vLLM）",
+   "hwTier": "32GB",
+   "platform": "NVIDIA",
+   "quantText": "官方 NVFP4（W4A16/W4A4 混合）+ DFlash-2（K=15）",
+   "quantFamily": "NVFP4",
+   "bits": "4-bit",
+   "engines": [
+    "vLLM"
+   ],
+   "engineText": "vLLM 0.35 + 自研 SM120 FP8→FP16 注意力 / 单遍 ablation",
+   "techniques": [
+    "DFlash2",
+    "KV量化"
+   ],
+   "context": "1M VRAM + ~6.3M RAM 冷 KV",
+   "decode": "c=1 233.9–254.4（Math 389 / Vision 393）；c=8 聚合 897.7",
+   "prefill": "16,216 @10.3K / 10,902 @162.9K / 6,047 @509.4K；417K 冷重载 0.685–0.804 s",
+   "quality": "PPL 2.8216（Top-1 94.79% vs W4A16，5/5 EXACT needle）；内核 513.9 TFLOPs（2.52× FlashInfer）",
+   "memory": "1,208,255 VRAM KV + 40 GiB RAM KV",
+   "source": "jakubjasionka GitHub 一手 README（2026-12-21）",
+   "sourceUrl": "https://github.com/jakubjasionka/muse-glimmer-1.5-30b-rtx5090-vllm",
+   "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh",
+   "id": "84",
+   "hardwareEn": "NVIDIA RTX 5090 32GB（sm_120，单卡 vLLM）",
+   "engineTextEn": "vLLM 0.35 + 自研 SM120 FP8→FP16 注意力 / 单遍 ablation",
+   "quantTextEn": "官方 NVFP4（W4A16/W4A4 混合）+ DFlash-2（K=15）",
+   "contextEn": "1M VRAM + ~6.3M RAM 冷 KV",
+   "decodeEn": "c=1 233.9–254.4（Math 389 / Vision 393）；c=8 聚合 897.7",
+   "prefillEn": "16,216 @10.3K / 10,902 @162.9K / 6,047 @509.4K；417K 冷重载 0.685–0.804 s",
+   "qualityEn": "PPL 2.8216（Top-1 94.79% vs W4A16，5/5 EXACT needle）；内核 513.9 TFLOPs（2.52× FlashInfer）",
+   "memoryEn": "1,208,255 VRAM KV + 40 GiB RAM KV"
+  },
+  {
+   "hardware": "AMD Radeon AI PRO R9700 32GB（gfx1201，radiance 2.11.0）",
+   "hwTier": "32GB",
+   "platform": "AMD",
+   "quantText": "GGUF Q4（权重 16.1 GiB + 5.3 GiB cache，token_embd/vision 在 RAM）",
+   "quantFamily": "Q4_K",
+   "bits": "4-bit",
+   "engines": [
+    "radiance"
+   ],
+   "engineText": "radiance 2.11.0（RDNA4 调优构建）",
+   "techniques": [
+    "DFlash2",
+    "前缀缓存"
+   ],
+   "context": "200K 会话 / 800K 缓存",
+   "decode": "代码 190 / 文件编辑 390 / 工具环 94 / 散文 93；BetterBench 160；4 流聚合 271",
+   "prefill": "2,560–2,970（47K 提示 18.4 s）",
+   "quality": "91 题端到端 346 s（stock 402）；63K 深度单步 46 ms；5 级棋类 159/159 隐藏测试",
+   "memory": "16.1 GiB 权重 + 5.3 GiB cache；~2.5 GiB RAM",
+   "source": "Spizzerp GitHub 一手 README（2026-12-21）",
+   "sourceUrl": "https://github.com/Spizzerp/muse-glimmer-1.5-r9700-radiance",
+   "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh",
+   "id": "85",
+   "hardwareEn": "AMD Radeon AI PRO R9700 32GB（gfx1201，radiance 2.11.0）",
+   "engineTextEn": "radiance 2.11.0（RDNA4 调优构建）",
+   "quantTextEn": "GGUF Q4（权重 16.1 GiB + 5.3 GiB cache，token_embd/vision 在 RAM）",
+   "contextEn": "200K 会话 / 800K 缓存",
+   "decodeEn": "代码 190 / 文件编辑 390 / 工具环 94 / 散文 93；BetterBench 160；4 流聚合 271",
+   "prefillEn": "2,560–2,970（47K 提示 18.4 s）",
+   "qualityEn": "91 题端到端 346 s（stock 402）；63K 深度单步 46 ms；5 级棋类 159/159 隐藏测试",
+   "memoryEn": "16.1 GiB 权重 + 5.3 GiB cache；~2.5 GiB RAM"
+  },
+  {
+   "hardware": "NVIDIA L40S 48GB（sm_89，单卡 vLLM）",
+   "hwTier": "48GB+",
+   "platform": "服务器卡",
+   "quantText": "官方 NVFP4 + 官方 DFlash assistant（8-bit KV）",
+   "quantFamily": "NVFP4",
+   "bits": "4-bit",
+   "engines": [
+    "vLLM"
+   ],
+   "engineText": "vLLM 0.35（sparkDash 基准，1M 上下文）",
+   "techniques": [
+    "DFlash2",
+    "KV量化"
+   ],
+   "context": "1,048,576（4 slots）",
+   "decode": "散文 107.05（4 流聚合 350.67）；计数 354.11（4 流聚合 977.34）",
+   "prefill": "4K TTFT 1.39 s / 256K TTFT 123.81 s",
+   "quality": "sparkDash 六类 97.1%（QA 98.0 / 推理 98.5 / GSM8K Platinum 100）；1M 检索 3/3",
+   "memory": "8-bit KV",
+   "source": "gionatamettifogo GitHub 一手 README（2026-12-21）",
+   "sourceUrl": "https://github.com/gionatamettifogo/Muse-Glimmer-1.5-30B-NVFP4-NVIDIA-L40S-vLLM",
+   "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh",
+   "id": "86",
+   "hardwareEn": "NVIDIA L40S 48GB（sm_89，单卡 vLLM）",
+   "engineTextEn": "vLLM 0.35（sparkDash 基准，1M 上下文）",
+   "quantTextEn": "官方 NVFP4 + 官方 DFlash assistant（8-bit KV）",
+   "contextEn": "1,048,576（4 slots）",
+   "decodeEn": "散文 107.05（4 流聚合 350.67）；计数 354.11（4 流聚合 977.34）",
+   "prefillEn": "4K TTFT 1.39 s / 256K TTFT 123.81 s",
+   "qualityEn": "sparkDash 六类 97.1%（QA 98.0 / 推理 98.5 / GSM8K Platinum 100）；1M 检索 3/3",
+   "memoryEn": "8-bit KV"
+  },
+  {
+   "hardware": "NVIDIA RTX 5090 32GB（sm_120a，mengine）",
+   "hwTier": "32GB",
+   "platform": "NVIDIA",
+   "quantText": "⚠ NVFP4 + Abliterated v2（18 rank-1 o_proj 权重编辑）+ DFlash-2 + Lookup-Skip",
+   "quantFamily": "NVFP4",
+   "bits": "4-bit",
+   "engines": [
+    "mengine"
+   ],
+   "engineText": "mengine v1.1（自研 C++20/CUDA，2D TMA W4A4）",
+   "techniques": [
+    "DFlash2",
+    "前缀缓存"
+   ],
+   "context": "128K（NVFP4 KV，3.74 KB/tok）",
+   "decode": "tg256 766–917（no-spec 97）；coding-turn1 482–651；retrieval 1,179",
+   "prefill": "pp512 13,589 / pp4096 16,358 / pp32768 12,562",
+   "quality": "JBB-50 拒绝 0/50；KL 0.01272（ans）；⚠ 默认去审查 v2 权重",
+   "memory": "CUDA VMM demand-paged KV",
+   "source": "satellitedown GitHub 一手 README（2026-12-21）",
+   "sourceUrl": "https://github.com/satellitedown/mengine",
+   "sourceKind": "community",
+   "derivative": true,
+   "lang": "zh",
+   "id": "87",
+   "hardwareEn": "NVIDIA RTX 5090 32GB（sm_120a，mengine）",
+   "engineTextEn": "mengine v1.1（自研 C++20/CUDA，2D TMA W4A4）",
+   "quantTextEn": "⚠ NVFP4 + Abliterated v2（18 rank-1 o_proj 权重编辑）+ DFlash-2 + Lookup-Skip",
+   "contextEn": "128K（NVFP4 KV，3.74 KB/tok）",
+   "decodeEn": "tg256 766–917（no-spec 97）；coding-turn1 482–651；retrieval 1,179",
+   "prefillEn": "pp512 13,589 / pp4096 16,358 / pp32768 12,562",
+   "qualityEn": "JBB-50 拒绝 0/50；KL 0.01272（ans）；⚠ 默认去审查 v2 权重",
+   "memoryEn": "CUDA VMM demand-paged KV"
+  },
+  {
+   "hardware": "AMD RX 9070 XT 16GB（RDNA4，gfx1201，EXL3 RDNA4 配方）",
+   "hwTier": "16GB",
+   "platform": "AMD",
+   "quantText": "EXL3 3.0 bpw / 3.5 bpw + DFlash2 + 自适应 MTP",
+   "quantFamily": "EXL3",
+   "bits": "3-bit",
+   "engines": [
+    "exllamav3"
+   ],
+   "engineText": "ExLlamaV3 + RDNA4 Wave32 / Zen5 补丁",
+   "techniques": [
+    "DFlash2",
+    "MTP"
+   ],
+   "context": "256K（3.0bpw）/ 128K（3.5bpw）",
+   "decode": "3.0bpw code 128.2（2 流 207.5）；3.5bpw code 126.8（2 流 197.9）",
+   "prefill": "1,223–2,133（3.0bpw）/ 1,465–2,023（3.5bpw）",
+   "quality": "视觉与工具调用开启；16 GB RAM 可跑；较 stock ExLlamaV3 解码最高 4.82×",
+   "memory": "16 GB RAM 机器；模型 3.0/3.5 bpw",
+   "source": "parth-thakre GitHub 一手 README（2026-12-21）",
+   "sourceUrl": "https://github.com/parth-thakre/exl3-rdna4-recipes",
+   "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh",
+   "id": "88",
+   "hardwareEn": "AMD RX 9070 XT 16GB（RDNA4，gfx1201，EXL3 RDNA4 配方）",
+   "engineTextEn": "ExLlamaV3 + RDNA4 Wave32 / Zen5 补丁",
+   "quantTextEn": "EXL3 3.0 bpw / 3.5 bpw + DFlash2 + 自适应 MTP",
+   "contextEn": "256K（3.0bpw）/ 128K（3.5bpw）",
+   "decodeEn": "3.0bpw code 128.2（2 流 207.5）；3.5bpw code 126.8（2 流 197.9）",
+   "prefillEn": "1,223–2,133（3.0bpw）/ 1,465–2,023（3.5bpw）",
+   "qualityEn": "视觉与工具调用开启；16 GB RAM 可跑；较 stock ExLlamaV3 解码最高 4.82×",
+   "memoryEn": "16 GB RAM 机器；模型 3.0/3.5 bpw"
   }
  ]
 }
