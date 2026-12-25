@@ -2,7 +2,7 @@
 <rect width="1240" height="1084" fill="#ffffff"/>
 <text x="24" y="38" font-size="25" font-weight="700" fill="#1f2328">硬件速查地图：显存档位 × 引擎 × 实测速度（Muse Glimmer 1.5）</text>
 <text x="24" y="67" font-size="12.8" fill="#656d76">每格 = 该档位 × 引擎族的实测条数 / 代表单流解码速度区间（tok/s）· 颜色按引擎族 · ⚠ 为特殊口径，不进区间</text>
-<text x="24" y="90" font-size="12" fill="#656d76">105 条实测 / 6 档位 / 5 引擎族 · 数据源 matrix3d/data.json（2026-12-20）</text>
+<text x="24" y="90" font-size="12" fill="#656d76">116 条实测 / 6 档位 / 5 引擎族 · 数据源 matrix3d/data.json（2026-12-20）</text>
 <rect x="24" y="110" width="15" height="12" rx="3" fill="#0969da"/>
 <text x="45" y="121" font-size="12.5" fill="#1f2328">llama.cpp / GGUF 系</text>
 <rect x="208.37500000000003" y="110" width="15" height="12" rx="3" fill="#cf222e"/>
@@ -51,7 +51,7 @@
 <text x="1200" y="224" font-size="14" fill="#9a6700" text-anchor="end">⚠</text>
 <rect x="24" y="333" width="112" height="125" rx="8" fill="#f0f3f6"/>
 <text x="38" y="385" font-size="18" font-weight="700" fill="#1f2328">24GB</text>
-<text x="38" y="412" font-size="13" fill="#656d76">n = 20</text>
+<text x="38" y="412" font-size="13" fill="#656d76">n = 23</text>
 <rect x="150" y="333" width="206" height="125" rx="8" fill="#0969da" fill-opacity="0.11" stroke="#0969da" stroke-opacity="0.55"/>
 <text x="253.0" y="388" font-size="23" font-weight="700" fill="#0969da" text-anchor="middle">41–576</text>
 <text x="253.0" y="413" font-size="12.5" fill="#656d76" text-anchor="middle">n=9</text>
@@ -63,10 +63,10 @@
 <text x="467.0" y="434" font-size="11.5" fill="#656d76" text-anchor="middle">NVFP4 4b / INT4-QAT 4b</text>
 <rect x="376" y="444" width="49.3" height="5" rx="2.5" fill="#cf222e" fill-opacity="0.85"/>
 <rect x="578" y="333" width="206" height="125" rx="8" fill="#8250df" fill-opacity="0.11" stroke="#8250df" stroke-opacity="0.55"/>
-<text x="681.0" y="388" font-size="23" font-weight="700" fill="#8250df" text-anchor="middle">100–512</text>
-<text x="681.0" y="413" font-size="12.5" fill="#656d76" text-anchor="middle">n=6</text>
+<text x="681.0" y="388" font-size="23" font-weight="700" fill="#8250df" text-anchor="middle">100–603</text>
+<text x="681.0" y="413" font-size="12.5" fill="#656d76" text-anchor="middle">n=9</text>
 <text x="681.0" y="434" font-size="11.5" fill="#656d76" text-anchor="middle">NVFP4 4b / 其他 2b / INT4-QA…</text>
-<rect x="590" y="444" width="133.1" height="5" rx="2.5" fill="#8250df" fill-opacity="0.85"/>
+<rect x="590" y="444" width="156.8" height="5" rx="2.5" fill="#8250df" fill-opacity="0.85"/>
 <rect x="792" y="333" width="206" height="125" rx="8" fill="#f0f3f6" fill-opacity="0.55"/>
 <text x="895.0" y="398" font-size="22" fill="#656d76" text-anchor="middle">—</text>
 <rect x="1006" y="333" width="206" height="125" rx="8" fill="#9a6700" fill-opacity="0.11" stroke="#9a6700" stroke-opacity="0.55" stroke-dasharray="5 4"/>
@@ -77,7 +77,7 @@
 <text x="1200" y="358" font-size="14" fill="#9a6700" text-anchor="end">⚠</text>
 <rect x="24" y="467" width="112" height="125" rx="8" fill="#f0f3f6"/>
 <text x="38" y="519" font-size="18" font-weight="700" fill="#1f2328">32GB / 多卡</text>
-<text x="38" y="546" font-size="13" fill="#656d76">n = 43</text>
+<text x="38" y="546" font-size="13" fill="#656d76">n = 48</text>
 <rect x="150" y="467" width="206" height="125" rx="8" fill="#0969da" fill-opacity="0.11" stroke="#0969da" stroke-opacity="0.55" stroke-dasharray="5 4"/>
 <text x="253.0" y="522" font-size="23" font-weight="700" fill="#0969da" text-anchor="middle">39.1–192</text>
 <text x="253.0" y="547" font-size="12.5" fill="#656d76" text-anchor="middle">n=7</text>
@@ -86,13 +86,13 @@
 <text x="344" y="492" font-size="14" fill="#9a6700" text-anchor="end">⚠</text>
 <rect x="364" y="467" width="206" height="125" rx="8" fill="#cf222e" fill-opacity="0.11" stroke="#cf222e" stroke-opacity="0.55" stroke-dasharray="5 4"/>
 <text x="467.0" y="522" font-size="23" font-weight="700" fill="#cf222e" text-anchor="middle">23.7–423</text>
-<text x="467.0" y="547" font-size="12.5" fill="#656d76" text-anchor="middle">n=20</text>
+<text x="467.0" y="547" font-size="12.5" fill="#656d76" text-anchor="middle">n=22</text>
 <text x="467.0" y="568" font-size="11.5" fill="#656d76" text-anchor="middle">NVFP4 4b / INT4-QAT 4b / Q4…</text>
 <rect x="376" y="578" width="110.0" height="5" rx="2.5" fill="#cf222e" fill-opacity="0.85"/>
 <text x="558" y="492" font-size="14" fill="#9a6700" text-anchor="end">⚠</text>
 <rect x="578" y="467" width="206" height="125" rx="8" fill="#8250df" fill-opacity="0.11" stroke="#8250df" stroke-opacity="0.55" stroke-dasharray="5 4"/>
 <text x="681.0" y="522" font-size="23" font-weight="700" fill="#8250df" text-anchor="middle">10.4–929</text>
-<text x="681.0" y="547" font-size="12.5" fill="#656d76" text-anchor="middle">n=10</text>
+<text x="681.0" y="547" font-size="12.5" fill="#656d76" text-anchor="middle">n=13</text>
 <text x="681.0" y="568" font-size="11.5" fill="#656d76" text-anchor="middle">NVFP4 4b / BFP4-GPTQ 4b / Q…</text>
 <rect x="590" y="578" width="182.0" height="5" rx="2.5" fill="#8250df" fill-opacity="0.85"/>
 <text x="772" y="492" font-size="14" fill="#9a6700" text-anchor="end">⚠</text>
@@ -106,7 +106,7 @@
 <text x="1109.0" y="532" font-size="22" fill="#656d76" text-anchor="middle">—</text>
 <rect x="24" y="601" width="112" height="125" rx="8" fill="#f0f3f6"/>
 <text x="38" y="653" font-size="18" font-weight="700" fill="#1f2328">统一内存</text>
-<text x="38" y="680" font-size="13" fill="#656d76">n = 23</text>
+<text x="38" y="680" font-size="13" fill="#656d76">n = 25</text>
 <rect x="150" y="601" width="206" height="125" rx="8" fill="#0969da" fill-opacity="0.11" stroke="#0969da" stroke-opacity="0.55"/>
 <text x="253.0" y="656" font-size="23" font-weight="700" fill="#0969da" text-anchor="middle">18.2–156</text>
 <text x="253.0" y="681" font-size="12.5" fill="#656d76" text-anchor="middle">n=3</text>
@@ -119,13 +119,13 @@
 <rect x="376" y="712" width="19.9" height="5" rx="2.5" fill="#cf222e" fill-opacity="0.85"/>
 <rect x="578" y="601" width="206" height="125" rx="8" fill="#8250df" fill-opacity="0.11" stroke="#8250df" stroke-opacity="0.55" stroke-dasharray="5 4"/>
 <text x="681.0" y="656" font-size="23" font-weight="700" fill="#8250df" text-anchor="middle">15–275</text>
-<text x="681.0" y="681" font-size="12.5" fill="#656d76" text-anchor="middle">n=11</text>
+<text x="681.0" y="681" font-size="12.5" fill="#656d76" text-anchor="middle">n=12</text>
 <text x="681.0" y="702" font-size="11.5" fill="#656d76" text-anchor="middle">INT4-QAT 4b / Q4_K 4b / oQe…</text>
 <rect x="590" y="712" width="71.5" height="5" rx="2.5" fill="#8250df" fill-opacity="0.85"/>
 <text x="772" y="626" font-size="14" fill="#9a6700" text-anchor="end">⚠</text>
 <rect x="792" y="601" width="206" height="125" rx="8" fill="#1a7f37" fill-opacity="0.11" stroke="#1a7f37" stroke-opacity="0.55"/>
-<text x="895.0" y="656" font-size="23" font-weight="700" fill="#1a7f37" text-anchor="middle">55.6–67.2</text>
-<text x="895.0" y="681" font-size="12.5" fill="#656d76" text-anchor="middle">n=2</text>
+<text x="895.0" y="656" font-size="23" font-weight="700" fill="#1a7f37" text-anchor="middle">41.9–67.2</text>
+<text x="895.0" y="681" font-size="12.5" fill="#656d76" text-anchor="middle">n=3</text>
 <text x="895.0" y="702" font-size="11.5" fill="#656d76" text-anchor="middle">INT4-QAT 4b</text>
 <rect x="804" y="712" width="17.5" height="5" rx="2.5" fill="#1a7f37" fill-opacity="0.85"/>
 <rect x="1006" y="601" width="206" height="125" rx="8" fill="#9a6700" fill-opacity="0.11" stroke="#9a6700" stroke-opacity="0.55" stroke-dasharray="5 4"/>
@@ -158,7 +158,7 @@
 <text x="1109.0" y="800" font-size="22" fill="#656d76" text-anchor="middle">—</text>
 <rect x="24" y="869" width="112" height="125" rx="8" fill="#f0f3f6"/>
 <text x="38" y="921" font-size="18" font-weight="700" fill="#1f2328">≤12GB</text>
-<text x="38" y="948" font-size="13" fill="#656d76">n = 1</text>
+<text x="38" y="948" font-size="13" fill="#656d76">n = 2</text>
 <rect x="150" y="869" width="206" height="125" rx="8" fill="#0969da" fill-opacity="0.11" stroke="#0969da" stroke-opacity="0.55"/>
 <text x="253.0" y="924" font-size="23" font-weight="700" fill="#0969da" text-anchor="middle">44.6</text>
 <text x="253.0" y="949" font-size="12.5" fill="#656d76" text-anchor="middle">n=1</text>
@@ -166,8 +166,11 @@
 <rect x="162" y="980" width="11.6" height="5" rx="2.5" fill="#0969da" fill-opacity="0.85"/>
 <rect x="364" y="869" width="206" height="125" rx="8" fill="#f0f3f6" fill-opacity="0.55"/>
 <text x="467.0" y="934" font-size="22" fill="#656d76" text-anchor="middle">—</text>
-<rect x="578" y="869" width="206" height="125" rx="8" fill="#f0f3f6" fill-opacity="0.55"/>
-<text x="681.0" y="934" font-size="22" fill="#656d76" text-anchor="middle">—</text>
+<rect x="578" y="869" width="206" height="125" rx="8" fill="#8250df" fill-opacity="0.11" stroke="#8250df" stroke-opacity="0.55"/>
+<text x="681.0" y="924" font-size="23" font-weight="700" fill="#8250df" text-anchor="middle">51.3</text>
+<text x="681.0" y="949" font-size="12.5" fill="#656d76" text-anchor="middle">n=1</text>
+<text x="681.0" y="970" font-size="11.5" fill="#656d76" text-anchor="middle">其他 2b</text>
+<rect x="590" y="980" width="13.3" height="5" rx="2.5" fill="#8250df" fill-opacity="0.85"/>
 <rect x="792" y="869" width="206" height="125" rx="8" fill="#f0f3f6" fill-opacity="0.55"/>
 <text x="895.0" y="934" font-size="22" fill="#656d76" text-anchor="middle">—</text>
 <rect x="1006" y="869" width="206" height="125" rx="8" fill="#f0f3f6" fill-opacity="0.55"/>
