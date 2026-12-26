@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 1094" width="100%" role="img" aria-label="Quantization quality comparison">
+<rect width="1220" height="1094" fill="#ffffff"/>
+<text x="24" y="35" font-size="21" font-weight="700" fill="#1f2328">同体积量化质量对比：谁的量化保真度更高</text>
+<text x="24" y="59" font-size="12.3" fill="#656d76">🟢 同协议实测可直接横比 · ⚠ 跨协议仅作方向参考 · KLD ↓ 越小越好，Top-1 ↑ 越高越好</text>
+<text x="24" y="84" font-size="11.8" font-weight="700" fill="#2563eb" text-anchor="start">量化方案 · 体积</text>
+<text x="396" y="84" font-size="11.8" font-weight="700" fill="#2563eb" text-anchor="start">Mean KLD ↓（越短越好）</text>
+<text x="640" y="84" font-size="11.8" font-weight="700" fill="#2563eb" text-anchor="start">Top-1 一致 ↑（78–100%）</text>
+<text x="892" y="84" font-size="11.8" font-weight="700" fill="#2563eb" text-anchor="start">PPL 漂移 / 下游</text>
+<text x="1196" y="84" font-size="11.8" font-weight="700" fill="#2563eb" text-anchor="end">来源</text>
+<line x1="24" y1="92" x2="1196" y2="92" stroke="#d8dee4"/>
+<rect x="16" y="112" width="1188" height="30" rx="5" fill="#f6f8fa"/>
+<rect x="16" y="112" width="3.5" height="30" rx="1.7" fill="#2563eb"/>
+<text x="28" y="133" font-size="12.5" font-weight="700" fill="#2563eb">🟢 同协议 A · qbench（wikitext-2-raw-v1 + greedy HumanEval，BF16 50.5 GiB 参考）</text>
+<text x="28" y="172" font-size="12.3" font-weight="400" fill="#1f2328">BF16（参考）</text>
+<text x="28" y="186" font-size="10.3" fill="#656d76">50.5 GiB</text>
+<text x="396" y="178" font-size="11.5" fill="#656d76">—</text>
+<rect x="640" y="170" width="140" height="10" rx="3" fill="#eaeef2"/>
+<rect x="640" y="170" width="140.0" height="10" rx="3" fill="#2563eb"/>
+<text x="788" y="178" font-size="11.5" font-weight="400" fill="#1f2328">100.0 / 100.0%</text>
+<text x="892" y="178" font-size="11.2" fill="#1f2328">PPL 6.56 · HE 78.8%</text>
+<text x="1196" y="178" font-size="11" fill="#656d76" text-anchor="end">Honkware</text>
+<rect x="20" y="192" width="1180" height="36" rx="3" fill="#1a7f37" opacity="0.35"/>
+<text x="28" y="210" font-size="12.3" font-weight="700" fill="#1f2328">EXL3 HQ-4.00bpw ✓</text>
+<text x="28" y="224" font-size="10.3" fill="#656d76">12.7 GiB</text>
+<rect x="396" y="208" width="155" height="10" rx="3" fill="#eaeef2"/>
+<rect x="396" y="208" width="13.1" height="10" rx="3" fill="#1a7f37"/>
+<text x="558" y="216" font-size="11.5" font-weight="700" fill="#1f2328">0.0152</text>
+<rect x="640" y="208" width="140" height="10" rx="3" fill="#eaeef2"/>
+<rect x="640" y="208" width="110.7" height="10" rx="3" fill="#1a7f37"/>
+<text x="788" y="216" font-size="11.5" font-weight="700" fill="#1f2328">97.9 / 95.4%</text>
+<text x="892" y="216" font-size="11.2" fill="#1f2328">PPL +0.73% · HE 77.5%</text>
+<text x="1196" y="216" font-size="11" fill="#656d76" text-anchor="end">Honkware</text>
+<text x="28" y="248" font-size="12.3" font-weight="400" fill="#1f2328">官方 NVFP4 QAT</text>
+<text x="28" y="262" font-size="10.3" fill="#656d76">16.2 GiB</text>
+<rect x="396" y="246" width="155" height="10" rx="3" fill="#eaeef2"/>
+<rect x="396" y="246" width="27.6" height="10" rx="3" fill="#2563eb"/>
+<text x="558" y="254" font-size="11.5" font-weight="400" fill="#1f2328">0.0321</text>
+<rect x="640" y="246" width="140" height="10" rx="3" fill="#eaeef2"/>
+<rect x="640" y="246" width="97.4" height="10" rx="3" fill="#2563eb"/>
+<text x="788" y="254" font-size="11.5" font-weight="400" fill="#1f2328">96.6 / 93.3%</text>
+<text x="892" y="254" font-size="11.2" fill="#1f2328">PPL +1.86% · HE 76.3%</text>
+<text x="1196" y="254" font-size="11" fill="#656d76" text-anchor="end">Honkware</text>
+<rect x="16" y="280" width="1188" height="30" rx="5" fill="#f6f8fa"/>
+<rect x="16" y="280" width="3.5" height="30" rx="1.7" fill="#2563eb"/>
+<text x="28" y="301" font-size="12.5" font-weight="700" fill="#2563eb">🟢 同协议 B · Basalt quality suite v2（417 对话 / 322K token，BF16 参考）</text>
+<rect x="20" y="322" width="1180" height="36" rx="3" fill="#1a7f37" opacity="0.35"/>
+<text x="28" y="340" font-size="12.3" font-weight="700" fill="#1f2328">STQ 3.50 + int8 KV ✓</text>
+<text x="28" y="354" font-size="10.3" fill="#656d76">~16.3 GB</text>
+<rect x="396" y="338" width="155" height="10" rx="3" fill="#eaeef2"/>
+<rect x="396" y="338" width="30.9" height="10" rx="3" fill="#1a7f37"/>
+<text x="558" y="346" font-size="11.5" font-weight="700" fill="#1f2328">0.0359</text>
+<rect x="640" y="338" width="140" height="10" rx="3" fill="#eaeef2"/>
+<rect x="640" y="338" width="103.3" height="10" rx="3" fill="#1a7f37"/>
+<text x="788" y="346" font-size="11.5" font-weight="700" fill="#1f2328">94.23%</text>
+<text x="892" y="346" font-size="11.2" fill="#1f2328">PPL ×1.0396</text>
+<text x="1196" y="346" font-size="11" fill="#656d76" text-anchor="end">lifeidle</text>
+<text x="28" y="378" font-size="12.3" font-weight="400" fill="#1f2328">STQ 3.50 + nvfp4 KV</text>
+<text x="28" y="392" font-size="10.3" fill="#656d76">~16.3 GB</text>
+<rect x="396" y="376" width="155" height="10" rx="3" fill="#eaeef2"/>
+<rect x="396" y="376" width="37.8" height="10" rx="3" fill="#2563eb"/>
+<text x="558" y="384" font-size="11.5" font-weight="400" fill="#1f2328">0.0439</text>
+<rect x="640" y="376" width="140" height="10" rx="3" fill="#eaeef2"/>
+<rect x="640" y="376" width="99.1" height="10" rx="3" fill="#2563eb"/>
+<text x="788" y="384" font-size="11.5" font-weight="400" fill="#1f2328">93.57%</text>
+<text x="892" y="384" font-size="11.2" fill="#1f2328">PPL ×1.0471</text>
+<text x="1196" y="384" font-size="11" fill="#656d76" text-anchor="end">lifeidle</text>
+<text x="28" y="416" font-size="12.3" font-weight="400" fill="#1f2328">官方 NVFP4 + nvfp4 KV</text>
+<text x="28" y="430" font-size="10.3" fill="#656d76">~16.3 GB</text>
+<rect x="396" y="414" width="155" height="10" rx="3" fill="#eaeef2"/>
+<rect x="396" y="414" width="46.2" height="10" rx="3" fill="#2563eb"/>
+<text x="558" y="422" font-size="11.5" font-weight="400" fill="#1f2328">0.0537</text>
+<rect x="640" y="414" width="140" height="10" rx="3" fill="#eaeef2"/>
+<rect x="640" y="414" width="93.9" height="10" rx="3" fill="#2563eb"/>
+<text x="788" y="422" font-size="11.5" font-weight="400" fill="#1f2328">92.75%</text>
+<text x="892" y="422" font-size="11.2" fill="#1f2328">PPL ×1.0765</text>
+<text x="1196" y="422" font-size="11" fill="#656d76" text-anchor="end">lifeidle</text>
+<rect x="16" y="448" width="1188" height="30" rx="5" fill="#f6f8fa"/>
+<rect x="16" y="448" width="3.5" height="30" rx="1.7" fill="#2563eb"/>
+<text x="28" y="469" font-size="12.5" font-weight="700" fill="#2563eb">🟢 同协议 C · 低比特 4-bit/2-bit 块大小（25 题 table3，BF16 参考）</text>
+<rect x="20" y="490" width="1180" height="36" rx="3" fill="#1a7f37" opacity="0.35"/>
+<text x="28" y="508" font-size="12.3" font-weight="700" fill="#1f2328">INT8 g=256 trunk + BF16 head ✓</text>
+<text x="28" y="522" font-size="10.3" fill="#656d76">—</text>
+<rect x="396" y="506" width="155" height="10" rx="3" fill="#eaeef2"/>
+<rect x="396" y="506" width="2.0" height="10" rx="3" fill="#1a7f37"/>
+<text x="558" y="514" font-size="11.5" font-weight="700" fill="#1f2328">4.492e-07</text>
+<rect x="640" y="506" width="140" height="10" rx="3" fill="#eaeef2"/>
+<rect x="640" y="506" width="140.0" height="10" rx="3" fill="#1a7f37"/>
+<text x="788" y="514" font-size="11.5" font-weight="700" fill="#1f2328">0/25 flip</text>
+<text x="892" y="514" font-size="11.2" fill="#1f2328">Mean KL 4.49e-07</text>
+<text x="1196" y="514" font-size="11" fill="#656d76" text-anchor="end">KindPinning</text>
+<text x="28" y="546" font-size="12.3" font-weight="400" fill="#1f2328">INT4-g128 head/Attn + Q4×Q8</text>
+<text x="28" y="560" font-size="10.3" fill="#656d76">4.81 GiB VRAM</text>
+<rect x="396" y="544" width="155" height="10" rx="3" fill="#eaeef2"/>
+<rect x="396" y="544" width="2.0" height="10" rx="3" fill="#2563eb"/>
+<text x="558" y="552" font-size="11.5" font-weight="400" fill="#1f2328">2.037e-05</text>
+<rect x="640" y="544" width="140" height="10" rx="3" fill="#eaeef2"/>
+<rect x="640" y="544" width="140.0" height="10" rx="3" fill="#2563eb"/>
+<text x="788" y="552" font-size="11.5" font-weight="400" fill="#1f2328">0/25 flip</text>
+<text x="892" y="552" font-size="11.2" fill="#1f2328">Mean KL 2.04e-05</text>
+<text x="1196" y="552" font-size="11" fill="#656d76" text-anchor="end">KindPinning</text>
+<text x="28" y="584" font-size="12.3" font-weight="400" fill="#1f2328">INT4 g=256 + BF16 head</text>
+<text x="28" y="598" font-size="10.3" fill="#656d76">—</text>
+<rect x="396" y="582" width="155" height="10" rx="3" fill="#eaeef2"/>
+<rect x="396" y="582" width="2.0" height="10" rx="3" fill="#2563eb"/>
+<text x="558" y="590" font-size="11.5" font-weight="400" fill="#1f2328">3.252e-05</text>
+<rect x="640" y="582" width="140" height="10" rx="3" fill="#eaeef2"/>
+<rect x="640" y="582" width="140.0" height="10" rx="3" fill="#2563eb"/>
+<text x="788" y="590" font-size="11.5" font-weight="400" fill="#1f2328">0/25 flip</text>
+<text x="892" y="590" font-size="11.2" fill="#1f2328">Mean KL 3.25e-05</text>
+<text x="1196" y="590" font-size="11" fill="#656d76" text-anchor="end">KindPinning</text>
+<rect x="16" y="616" width="1188" height="30" rx="5" fill="#f6f8fa"/>
+<rect x="16" y="616" width="3.5" height="30" rx="1.7" fill="#9a6700"/>
+<text x="28" y="637" font-size="12.5" font-weight="700" fill="#9a6700">⚠ 跨协议参考 · Magnitude 公布套件（不可与上方直接相减）</text>
+<text x="28" y="676" font-size="12.3" font-weight="400" fill="#1f2328">Magnitude IQ3_XXS</text>
+<text x="28" y="690" font-size="10.3" fill="#656d76">12.6 GB</text>
+<rect x="396" y="674" width="155" height="10" rx="3" fill="#eaeef2"/>
+<rect x="396" y="674" width="55.7" height="10" rx="3" fill="#2563eb"/>
+<text x="558" y="682" font-size="11.5" font-weight="400" fill="#1f2328">0.06468</text>
+<rect x="640" y="674" width="140" height="10" rx="3" fill="#eaeef2"/>
+<rect x="640" y="674" width="92.1" height="10" rx="3" fill="#2563eb"/>
+<text x="788" y="682" font-size="11.5" font-weight="400" fill="#1f2328">92.48%</text>
+<text x="892" y="682" font-size="11.2" fill="#1f2328">EAR 92.71%</text>
+<text x="1196" y="682" font-size="11" fill="#656d76" text-anchor="end">Magnitude</text>
+<text x="28" y="714" font-size="12.3" font-weight="400" fill="#1f2328">Meta 官方 QAT Q4_K</text>
+<text x="28" y="728" font-size="10.3" fill="#656d76">17.8 GB</text>
+<rect x="396" y="712" width="155" height="10" rx="3" fill="#eaeef2"/>
+<rect x="396" y="712" width="81.5" height="10" rx="3" fill="#2563eb"/>
+<text x="558" y="720" font-size="11.5" font-weight="400" fill="#1f2328">0.09468</text>
+<rect x="640" y="712" width="140" height="10" rx="3" fill="#eaeef2"/>
+<rect x="640" y="712" width="78.0" height="10" rx="3" fill="#2563eb"/>
+<text x="788" y="720" font-size="11.5" font-weight="400" fill="#1f2328">90.26%</text>
+<text x="892" y="720" font-size="11.2" fill="#1f2328">Meta 16项 -2.0%</text>
+<text x="1196" y="720" font-size="11" fill="#656d76" text-anchor="end">Meta</text>
+<rect x="16" y="746" width="1188" height="30" rx="5" fill="#f6f8fa"/>
+<rect x="16" y="746" width="3.5" height="30" rx="1.7" fill="#2563eb"/>
+<text x="28" y="767" font-size="12.5" font-weight="700" fill="#2563eb">🟢 Unsloth UD GGUF 逐档 Top-1（BF16 GGUF 参考，695K tokens / 10 域，节选）</text>
+<text x="28" y="806" font-size="12.3" font-weight="400" fill="#1f2328">UD-IQ2_XXS</text>
+<text x="28" y="820" font-size="10.3" fill="#656d76">10.74 GB</text>
+<text x="396" y="812" font-size="11.5" fill="#656d76">—</text>
+<rect x="640" y="804" width="140" height="10" rx="3" fill="#eaeef2"/>
+<rect x="640" y="804" width="69.2" height="10" rx="3" fill="#2563eb"/>
+<text x="788" y="812" font-size="11.5" font-weight="400" fill="#1f2328">88.87%</text>
+<text x="892" y="812" font-size="11.2" fill="#1f2328">est 70.0</text>
+<text x="1196" y="812" font-size="11" fill="#656d76" text-anchor="end">Unsloth</text>
+<text x="28" y="844" font-size="12.3" font-weight="400" fill="#1f2328">UD-IQ3_XXS</text>
+<text x="28" y="858" font-size="10.3" fill="#656d76">13.12 GB</text>
+<text x="396" y="850" font-size="11.5" fill="#656d76">—</text>
+<rect x="640" y="842" width="140" height="10" rx="3" fill="#eaeef2"/>
+<rect x="640" y="842" width="91.3" height="10" rx="3" fill="#2563eb"/>
+<text x="788" y="850" font-size="11.5" font-weight="400" fill="#1f2328">92.35%</text>
+<text x="892" y="850" font-size="11.2" fill="#1f2328">est 72.8</text>
+<text x="1196" y="850" font-size="11" fill="#656d76" text-anchor="end">Unsloth</text>
+<text x="28" y="882" font-size="12.3" font-weight="400" fill="#1f2328">UD-IQ4_XS</text>
+<text x="28" y="896" font-size="10.3" fill="#656d76">15.68 GB</text>
+<text x="396" y="888" font-size="11.5" fill="#656d76">—</text>
+<rect x="640" y="880" width="140" height="10" rx="3" fill="#eaeef2"/>
+<rect x="640" y="880" width="107.3" height="10" rx="3" fill="#2563eb"/>
+<text x="788" y="888" font-size="11.5" font-weight="400" fill="#1f2328">94.86%</text>
+<text x="892" y="888" font-size="11.2" fill="#1f2328">est 74.7</text>
+<text x="1196" y="888" font-size="11" fill="#656d76" text-anchor="end">Unsloth</text>
+<text x="28" y="920" font-size="12.3" font-weight="400" fill="#1f2328">UD-Q5_K_XL</text>
+<text x="28" y="934" font-size="10.3" fill="#656d76">21.78 GB</text>
+<text x="396" y="926" font-size="11.5" fill="#656d76">—</text>
+<rect x="640" y="918" width="140" height="10" rx="3" fill="#eaeef2"/>
+<rect x="640" y="918" width="124.0" height="10" rx="3" fill="#2563eb"/>
+<text x="788" y="926" font-size="11.5" font-weight="400" fill="#1f2328">97.49%</text>
+<text x="892" y="926" font-size="11.2" fill="#1f2328">est 76.8</text>
+<text x="1196" y="926" font-size="11" fill="#656d76" text-anchor="end">Unsloth</text>
+<text x="28" y="958" font-size="12.3" font-weight="400" fill="#1f2328">Q8_0</text>
+<text x="28" y="972" font-size="10.3" fill="#656d76">29.61 GB</text>
+<text x="396" y="964" font-size="11.5" fill="#656d76">—</text>
+<rect x="640" y="956" width="140" height="10" rx="3" fill="#eaeef2"/>
+<rect x="640" y="956" width="131.1" height="10" rx="3" fill="#2563eb"/>
+<text x="788" y="964" font-size="11.5" font-weight="400" fill="#1f2328">98.60%</text>
+<text x="892" y="964" font-size="11.2" fill="#1f2328">est 77.7</text>
+<text x="1196" y="964" font-size="11" fill="#656d76" text-anchor="end">Unsloth</text>
+<text x="24" y="1022" font-size="11.2" fill="#656d76">同体积示例：EXL3 HQ-4.00bpw 仅 12.7 GiB，却比 16.2 GiB 官方 NVFP4 的 Mean KLD 低 2.1×、2K/16K Top-1 与 HumanEval 均更高；STQ 3.50 在同体积下也优于 NVFP4+NVFP4 KV。</text>
+<text x="24" y="1039" font-size="11.2" fill="#656d76">数据均为 GitHub 一手实测；KLD 以各自 BF16/原生权重为参考，⚠ 跨协议组不可直接相减。</text>
+<text x="1196" y="1080" font-size="11" fill="#656d76" text-anchor="end">github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks</text>
+</svg>
