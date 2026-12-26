@@ -1,0 +1,266 @@
+{
+ "zh": {
+  "title": "Hugging Face 五个 Muse 1.5 量化包：跑分 × 质量 × 本地选型",
+  "sub": "🟢 原版权重 · 同协议 basalt-bench（417 对话 / 322K 行，BF16 参考） · ⚠ Coder393 后训练权重 · 798 题另一协议，两组的 KLD 不可直接相减",
+  "cols": [
+   [
+    "包 / 基础权重 / 体积",
+    28
+   ],
+   [
+    "质量：KLD ↓ · Top-1 ↑ · PPL-Ratio ↓",
+    372
+   ],
+   [
+    "下游跑分",
+    664
+   ],
+   [
+    "本地实测速度",
+    876
+   ],
+   [
+    "来源",
+    1196
+   ]
+  ],
+  "groups": [
+   {
+    "label": "🟢 原版权重 meta-models/Muse-Glimmer-1.5-30B · 同协议可直接横比",
+    "color": "blue",
+    "rows": [
+     {
+      "name": "① 官方 NVFP4（Meta QAD）",
+      "size": "14.59 GiB text / 17.98 GiB 包 · 5.31 bpw",
+      "kld": 0.04911,
+      "kld_txt": "0.04911",
+      "top1": "93.10%",
+      "ppl": "×1.0707",
+      "score": "官方 QAD 平均损失 −1.3%",
+      "score2": "6/6 领域均落后 STQ 3.50",
+      "speed": "5070Ti×2 单流 51.0 / DFlash2 139.0",
+      "speed2": "conv/struct/prose · spec 0 / 16",
+      "src": "meta-models",
+      "star": false
+     },
+     {
+      "name": "② STQ 3.50bpw-Attn4.00  ★ 质量最佳",
+      "size": "11.93 GiB text / 15.32 GiB 包 · 3.59 bpw",
+      "kld": 0.03529,
+      "kld_txt": "0.03529",
+      "top1": "94.27%",
+      "ppl": "×1.0386",
+      "score": "6/6 领域全胜官方 NVFP4",
+      "score2": "ΔKLD −28.2% · Top-1 +1.17 pp",
+      "speed": "5070Ti 单卡 54.2 / 双卡 DFlash2 159.2",
+      "speed2": "16K 预填 2,463 tok/s",
+      "src": "florian862-art",
+      "star": true
+     },
+     {
+      "name": "③ STQ 3.00bpw-Attn3.50",
+      "size": "10.47 GiB text / 13.86 GiB 包 · 3.09 bpw",
+      "kld": 0.06378,
+      "kld_txt": "0.06378",
+      "top1": "92.43%",
+      "ppl": "×1.0689",
+      "score": "16GB 甜点 · PPL 优于 NVFP4",
+      "score2": "spec16 快 +3%~43%（vs 2 卡）",
+      "speed": "5070Ti 单卡 60.0 / DFlash2 159.4",
+      "speed2": "结构化输出 572.6 tok/s · +17.6%",
+      "src": "florian862-art",
+      "star": false
+     }
+    ]
+   },
+   {
+    "label": "⚠ Coder393 后训练权重 nerkyor/Muse-Glimmer-1.5-30B-Coder393-EfficientThink · 798 题同协议（ GPQA 198 + MMLU 500 + LCB 100 ）",
+    "color": "warn",
+    "rows": [
+     {
+      "name": "④ Coder393 NVFP4.basalt（W4A4）",
+      "size": "17.98 GiB 包 · 4.500 bpw · 含视觉+DFlash2",
+      "kld": null,
+      "kld_txt": "未公布",
+      "top1": "—",
+      "ppl": "⚠ 无同协议 KLD",
+      "score": "715 / 798 · 89.60%",
+      "score2": "三科 90.16% · LCB 93 · 零截断",
+      "speed": "PRO 6000 C=1 DFlash2 474.9",
+      "speed2": "峰值 2,234.8 tok/s · TTFT 61 ms",
+      "src": "nerkyor",
+      "star": false,
+      "score_bar": 715
+     },
+     {
+      "name": "⑤ Coder393 STQ-3.00bpw-Attn3.50  ★ 编码最佳",
+      "size": "13.86 GiB 包 · 3.090 bpw · GPU 全驻 12.21 GiB",
+      "kld": null,
+      "kld_txt": "未公布",
+      "top1": "—",
+      "ppl": "⚠ 无同协议 KLD",
+      "score": "727 / 798 · 91.10%",
+      "score2": "三科 91.90% · LCB 95 · 零截断",
+      "speed": "DGX Spark C=1 DFlash2 68.1",
+      "speed2": "峰值 264.1 tok/s · 16GB 50 系全驻",
+      "src": "nerkyor",
+      "star": true,
+      "score_bar": 727
+     }
+    ]
+   }
+  ],
+  "verdict_title": "本地跑 Muse 1.5，该选哪一个？",
+  "verdicts": [
+   [
+    "🥇 综合最佳 · 24GB+ / 2×16GB：② STQ 3.50bpw-Attn4.00",
+    "比更大的官方 NVFP4 质量更好（KLD 低 28.2%、Top-1 +1.17 pp、PPL 1.0386 vs 1.0707），文本还少 2.66 GiB；要原版能力就选它。"
+   ],
+   [
+    "🥈 16GB 单卡：③ STQ 3.00bpw-Attn3.50",
+    "单张 5070Ti 比双卡 NVFP4 快 +17.6%~18%，PPL 1.0689 仍略优于官方 NVFP4；推荐 --kv int8，别用 nvfp4 KV。"
+   ],
+   [
+    "⚡ 最强编码 / Agent：⑤ Coder393 STQ-3.00bpw（727/798）",
+    "Coder393 后训练权重，LCB 95/100 且 12.21 GiB GPU 全驻，反超同仓 NVFP4（715）；24–32GB Blackwell 追速度再选 ④ NVFP4（474.9 tok/s）。"
+   ]
+  ],
+  "foot": [
+   "基线：原版 BF16 KLD 0 / Top-1 100% / PPL 1.0000；Coder393 BF16 母版 731/798（三科均值 92.74%）。",
+   "口径：🟢 组三包同协议 basalt-bench（--quality-max-context 36864 --kv fp16 --spec 0，BF16 参考）可直接横比；⚠ 组五包中 Coder393 为后训练权重、798 题为不同协议，不可与左组 KLD 相减。",
+   "速度列设备与并发口径各不相同（RTX 5070 Ti / RTX PRO 6000 / DGX Spark），只作各自场景参考，不做跨设备横比；所有数字均为 GitHub / Hugging Face 一手实测。"
+  ]
+ },
+ "en": {
+  "title": "Five Hugging Face Muse 1.5 Quant Packs: Scores x Quality x Local Pick",
+  "sub": "🟢 Base weights · same-protocol basalt-bench (417 convs / 322K rows, BF16 ref) · ⚠ Coder393 post-trained weights · 798-item suite (different protocol): KLD not directly comparable across groups",
+  "cols": [
+   [
+    "Pack / Base / Size",
+    28
+   ],
+   [
+    "Quality: KLD ↓ · Top-1 ↑ · PPL-Ratio ↓",
+    372
+   ],
+   [
+    "Downstream score",
+    664
+   ],
+   [
+    "Measured local speed",
+    876
+   ],
+   [
+    "Source",
+    1196
+   ]
+  ],
+  "groups": [
+   {
+    "label": "🟢 Base weights meta-models/Muse-Glimmer-1.5-30B · directly comparable",
+    "color": "blue",
+    "rows": [
+     {
+      "name": "(1) Official NVFP4 (Meta QAD)",
+      "size": "14.59 GiB text / 17.98 GiB pack · 5.31 bpw",
+      "kld": 0.04911,
+      "kld_txt": "0.04911",
+      "top1": "93.10%",
+      "ppl": "x1.0707",
+      "score": "Official QAD avg loss -1.3%",
+      "score2": "Trails STQ 3.50 on all 6 domains",
+      "speed": "2x5070Ti 51.0 / DFlash2 139.0",
+      "speed2": "conv/struct/prose · spec 0 / 16",
+      "src": "meta-models",
+      "star": false
+     },
+     {
+      "name": "(2) STQ 3.50bpw-Attn4.00  ★ Best quality",
+      "size": "11.93 GiB text / 15.32 GiB pack · 3.59 bpw",
+      "kld": 0.03529,
+      "kld_txt": "0.03529",
+      "top1": "94.27%",
+      "ppl": "x1.0386",
+      "score": "Wins 6/6 domains vs official NVFP4",
+      "score2": "dKLD -28.2% · Top-1 +1.17 pp",
+      "speed": "1x5070Ti 54.2 / 2G DFlash2 159.2",
+      "speed2": "16K prefill 2,463 tok/s",
+      "src": "florian862-art",
+      "star": true
+     },
+     {
+      "name": "(3) STQ 3.00bpw-Attn3.50",
+      "size": "10.47 GiB text / 13.86 GiB pack · 3.09 bpw",
+      "kld": 0.06378,
+      "kld_txt": "0.06378",
+      "top1": "92.43%",
+      "ppl": "x1.0689",
+      "score": "16GB sweet spot · PPL beats NVFP4",
+      "score2": "+3%-43% spec16 vs 2x16GB",
+      "speed": "1x5070Ti 60.0 / DFlash2 159.4",
+      "speed2": "structured 572.6 tok/s · +17.6%",
+      "src": "florian862-art",
+      "star": false
+     }
+    ]
+   },
+   {
+    "label": "⚠ Coder393 post-trained weights nerkyor/Muse-Glimmer-1.5-30B-Coder393-EfficientThink · 798-item suite (GPQA 198 + MMLU 500 + LCB 100)",
+    "color": "warn",
+    "rows": [
+     {
+      "name": "(4) Coder393 NVFP4.basalt (W4A4)",
+      "size": "17.98 GiB pack · 4.500 bpw · vision + DFlash2",
+      "kld": null,
+      "kld_txt": "not reported",
+      "top1": "—",
+      "ppl": "⚠ no same-protocol KLD",
+      "score": "715 / 798 · 89.60%",
+      "score2": "Macro 90.16% · LCB 93 · 0 caps",
+      "speed": "PRO 6000 C=1 DFlash2 474.9",
+      "speed2": "Peak 2,234.8 tok/s · TTFT 61 ms",
+      "src": "nerkyor",
+      "star": false,
+      "score_bar": 715
+     },
+     {
+      "name": "(5) Coder393 STQ-3.00bpw-Attn3.50  ★ Best coding",
+      "size": "13.86 GiB pack · 3.090 bpw · 12.21 GiB GPU all-in",
+      "kld": null,
+      "kld_txt": "not reported",
+      "top1": "—",
+      "ppl": "⚠ no same-protocol KLD",
+      "score": "727 / 798 · 91.10%",
+      "score2": "Macro 91.90% · LCB 95 · 0 caps",
+      "speed": "DGX Spark C=1 DFlash2 68.1",
+      "speed2": "Peak 264.1 tok/s · 16GB all-in",
+      "src": "nerkyor",
+      "star": true,
+      "score_bar": 727
+     }
+    ]
+   }
+  ],
+  "verdict_title": "Which pack should I run locally?",
+  "verdicts": [
+   [
+    "🥇 Overall best · 24GB+ / 2x16GB: (2) STQ 3.50bpw-Attn4.00",
+    "Beats the larger official NVFP4 (KLD -28.2%, Top-1 +1.17 pp, PPL 1.0386 vs 1.0707) while using 2.66 GiB less text weights. Pick this for base-model quality."
+   ],
+   [
+    "🥈 16GB single GPU: (3) STQ 3.00bpw-Attn3.50",
+    "+17.6%-18% faster than 2x16GB NVFP4 on one 5070 Ti, with PPL 1.0689 still slightly better than official NVFP4. Use --kv int8, avoid nvfp4 KV."
+   ],
+   [
+    "⚡ Best coding / agent: (5) Coder393 STQ-3.00bpw (727/798)",
+    "Post-trained Coder393 weights, LCB 95/100, 12.21 GiB GPU all-in, beating same-repo NVFP4 (715). For 24-32GB Blackwell max speed pick (4) NVFP4 (474.9 tok/s)."
+   ]
+  ],
+  "foot": [
+   "Baselines: base BF16 KLD 0 / Top-1 100% / PPL 1.0000; Coder393 BF16 master 731/798 (macro 92.74%).",
+   "Protocol: green group shares basalt-bench (--quality-max-context 36864 --kv fp16 --spec 0, BF16 ref); Coder393 is post-trained and uses the 798-item suite, so KLD must not be subtracted across groups.",
+   "Speeds were measured on different devices and concurrency settings (RTX 5070 Ti / RTX PRO 6000 / DGX Spark) - for scenario reference only, never cross-compared. All numbers are first-hand GitHub / Hugging Face measurements."
+  ]
+ }
+}
