@@ -1,0 +1,189 @@
+{
+ "meta": {
+  "title_zh": "同体积量化质量对比：谁的量化保真度更高",
+  "title_en": "Quantization quality at comparable size: which pack preserves the model better",
+  "sub_zh": "🟢 同协议实测可直接横比 · ⚠ 跨协议仅作方向参考 · KLD ↓ 越小越好，Top-1 ↑ 越高越好",
+  "sub_en": "🟢 Same-protocol runs are directly comparable · ⚠ cross-protocol = directional only · KLD ↓ lower is better, Top-1 ↑ higher is better",
+  "note_zh": "同体积示例：EXL3 HQ-4.00bpw 仅 12.7 GiB，却比 16.2 GiB 官方 NVFP4 的 Mean KLD 低 2.1×、2K/16K Top-1 与 HumanEval 均更高；STQ 3.50 在同体积下也优于 NVFP4+NVFP4 KV。",
+  "note_en": "Same-size example: EXL3 HQ-4.00bpw at 12.7 GiB has 2.1x lower Mean KLD than the larger 16.2 GiB official NVFP4, with higher 2K/16K Top-1 and HumanEval; STQ 3.50 also beats NVFP4+NVFP4 KV at equal size."
+ },
+ "groups": [
+  {
+   "title_zh": "🟢 同协议 A · qbench（wikitext-2-raw-v1 + greedy HumanEval，BF16 50.5 GiB 参考）",
+   "title_en": "🟢 Same-protocol A · qbench (wikitext-2-raw-v1 + greedy HumanEval, BF16 50.5 GiB ref)",
+   "rows": [
+    {
+     "name": "BF16（参考）",
+     "size": "50.5 GiB",
+     "kld": null,
+     "top1": "100.0 / 100.0%",
+     "top1v": 100.0,
+     "extra": "PPL 6.56 · HE 78.8%",
+     "src": "Honkware"
+    },
+    {
+     "name": "EXL3 HQ-4.00bpw",
+     "size": "12.7 GiB",
+     "kld": 0.0152,
+     "top1": "97.9 / 95.4%",
+     "top1v": 95.4,
+     "extra": "PPL +0.73% · HE 77.5%",
+     "src": "Honkware",
+     "best": true
+    },
+    {
+     "name": "官方 NVFP4 QAT",
+     "size": "16.2 GiB",
+     "kld": 0.0321,
+     "top1": "96.6 / 93.3%",
+     "top1v": 93.3,
+     "extra": "PPL +1.86% · HE 76.3%",
+     "src": "Honkware"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 B · Basalt quality suite v2（417 对话 / 322K token，BF16 参考）",
+   "title_en": "🟢 Same-protocol B · Basalt quality suite v2 (417 conversations / 322K tokens, BF16 ref)",
+   "rows": [
+    {
+     "name": "STQ 3.50 + int8 KV",
+     "size": "~16.3 GB",
+     "kld": 0.0359,
+     "top1": "94.23%",
+     "top1v": 94.23,
+     "extra": "PPL ×1.0396",
+     "src": "lifeidle",
+     "best": true
+    },
+    {
+     "name": "STQ 3.50 + nvfp4 KV",
+     "size": "~16.3 GB",
+     "kld": 0.0439,
+     "top1": "93.57%",
+     "top1v": 93.57,
+     "extra": "PPL ×1.0471",
+     "src": "lifeidle"
+    },
+    {
+     "name": "官方 NVFP4 + nvfp4 KV",
+     "size": "~16.3 GB",
+     "kld": 0.0537,
+     "top1": "92.75%",
+     "top1v": 92.75,
+     "extra": "PPL ×1.0765",
+     "src": "lifeidle"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 C · 低比特 4-bit/2-bit 块大小（25 题 table3，BF16 参考）",
+   "title_en": "🟢 Same-protocol C · 4-bit / 2-bit group size (25-prompt table3, BF16 ref)",
+   "rows": [
+    {
+     "name": "INT8 g=256 trunk + BF16 head",
+     "size": "—",
+     "kld": 4.492e-07,
+     "top1": "0/25 flip",
+     "top1v": 100.0,
+     "extra": "Mean KL 4.49e-07",
+     "src": "KindPinning",
+     "best": true
+    },
+    {
+     "name": "INT4-g128 head/Attn + Q4×Q8",
+     "size": "4.81 GiB VRAM",
+     "kld": 2.037e-05,
+     "top1": "0/25 flip",
+     "top1v": 100.0,
+     "extra": "Mean KL 2.04e-05",
+     "src": "KindPinning"
+    },
+    {
+     "name": "INT4 g=256 + BF16 head",
+     "size": "—",
+     "kld": 3.252e-05,
+     "top1": "0/25 flip",
+     "top1v": 100.0,
+     "extra": "Mean KL 3.25e-05",
+     "src": "KindPinning"
+    }
+   ]
+  },
+  {
+   "title_zh": "⚠ 跨协议参考 · Magnitude 公布套件（不可与上方直接相减）",
+   "title_en": "⚠ Cross-protocol reference · Magnitude suite (not directly subtractable from above)",
+   "rows": [
+    {
+     "name": "Magnitude IQ3_XXS",
+     "size": "12.6 GB",
+     "kld": 0.06468,
+     "top1": "92.48%",
+     "top1v": 92.48,
+     "extra": "EAR 92.71%",
+     "src": "Magnitude"
+    },
+    {
+     "name": "Meta 官方 QAT Q4_K",
+     "size": "17.8 GB",
+     "kld": 0.09468,
+     "top1": "90.26%",
+     "top1v": 90.26,
+     "extra": "Meta 16项 -2.0%",
+     "src": "Meta"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 Unsloth UD GGUF 逐档 Top-1（BF16 GGUF 参考，695K tokens / 10 域，节选）",
+   "title_en": "🟢 Unsloth UD GGUF per-tier Top-1 (BF16 GGUF ref, 695K tokens / 10 domains, excerpt)",
+   "rows": [
+    {
+     "name": "UD-IQ2_XXS",
+     "size": "10.74 GB",
+     "kld": null,
+     "top1": "88.87%",
+     "top1v": 88.87,
+     "extra": "est 70.0",
+     "src": "Unsloth"
+    },
+    {
+     "name": "UD-IQ3_XXS",
+     "size": "13.12 GB",
+     "kld": null,
+     "top1": "92.35%",
+     "top1v": 92.35,
+     "extra": "est 72.8",
+     "src": "Unsloth"
+    },
+    {
+     "name": "UD-IQ4_XS",
+     "size": "15.68 GB",
+     "kld": null,
+     "top1": "94.86%",
+     "top1v": 94.86,
+     "extra": "est 74.7",
+     "src": "Unsloth"
+    },
+    {
+     "name": "UD-Q5_K_XL",
+     "size": "21.78 GB",
+     "kld": null,
+     "top1": "97.49%",
+     "top1v": 97.49,
+     "extra": "est 76.8",
+     "src": "Unsloth"
+    },
+    {
+     "name": "Q8_0",
+     "size": "29.61 GB",
+     "kld": null,
+     "top1": "98.60%",
+     "top1v": 98.6,
+     "extra": "est 77.7",
+     "src": "Unsloth"
+    }
+   ]
+  }
+ ]
+}
