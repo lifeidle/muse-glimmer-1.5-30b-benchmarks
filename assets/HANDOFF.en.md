@@ -14,6 +14,8 @@
 - README 10 sections bilingual; BENCHMARKS bilingual; 8 author charts (light/dark); decision.html, matrix3d.html, hardware-guide.html; panorama/hardware-map/speed/cross-model charts (light/dark, zh/en).
 - Community archives: `community/meta-official/`, `unsloth/`, `pratikgx-apple/`, `tonyd2wild-3090/` + 5 GitHub sweep archives (github-2026-12-19 / 19b / 20 / 20b / 20c).
 - Homepage layout (since 2026-12-20): top "three images" (unified quant chart / hardware map / full speed chart, no prose before them) -> tier route table -> single compact small-font detail table (one table, tier column, no horizontal scroll) -> TL;DR and body.
+- Homepage layout (since 2026-12-26): top "five images" (unified quant chart / hardware map / full speed chart / HF five-pack showdown / quantization quality at comparable size, no prose before them) -> tier route table -> single compact 124-row detail table -> TL;DR and body. Image 4 answers which local quant pack to pick.
+
 
 ## 3. File responsibilities
 
@@ -99,3 +101,5 @@ Gotchas:
 - Add single-card RTX 5090 / 4090 community first-hand DFlash-2 runs (currently official table + dual-card community).
 - Add more providers' per-tier fidelity tables.
 - Re-run Meta official throughput/benchmark tables after model updates.
+
+- `assets/unified/quality/hf-five-pack-compare*.{svg,png}` + `hf-five-pack-data.json`: **homepage image #4** (zh/en x light/dark); generator `.workbuddy/tools/gen_five_pack_chart.py`, built from three first-hand HF model cards (meta-models NVFP4, florian862-art STQ-Basalt, nerkyor Coder393-EfficientThink). Base-weight packs share basalt-bench KLD/Top-1/PPL-Ratio; Coder393 packs use the separate 798-item suite - KLD is never subtracted across groups, and speeds from different devices are never cross-compared.
