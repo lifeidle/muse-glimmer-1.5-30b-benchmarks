@@ -1,6 +1,6 @@
 # Muse Glimmer 1.5 30B 实测矩阵：量化 × 硬件 × 引擎
 
-![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/muse-glimmer-1.5-30b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/muse-glimmer-1.5-30b-benchmarks?style=flat-square) ![124 data rows](https://img.shields.io/badge/124-data%20rows-blue?style=flat-square) ![39 engines](https://img.shields.io/badge/39-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![12 quant families](https://img.shields.io/badge/12-quant%20families-green?style=flat-square)
+![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/muse-glimmer-1.5-30b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/muse-glimmer-1.5-30b-benchmarks?style=flat-square) ![124 data rows](https://img.shields.io/badge/124-data%20rows-blue?style=flat-square) ![39 engines](https://img.shields.io/badge/39-engines-purple?style=flat-square) ![10 charts](https://img.shields.io/badge/10-charts-orange?style=flat-square) ![12 quant families](https://img.shields.io/badge/12-quant%20families-green?style=flat-square)
 
 [English](README.md) · 简体中文
 
@@ -29,7 +29,19 @@
   <source media="(prefers-color-scheme: light)" srcset="assets/decision/speed-by-hardware.png">
   <img src="assets/decision/speed-by-hardware.png" alt="全量实测解码速度：设备 × 量化模型 × 引擎（120 条单流）">
 </picture>
-### ④ 同体积量化质量对比：保真度实测（KLD ↓ / Top-1 ↑）
+
+### ④ Hugging Face 五个量化包对决：跑分 × 质量 × 本地最佳选择
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/unified/quality/hf-five-pack-compare-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/unified/quality/hf-five-pack-compare.png">
+  <img src="assets/unified/quality/hf-five-pack-compare.png" alt="五个 Muse 1.5 量化包：官方 NVFP4、STQ 3.50、STQ 3.00、Coder393 NVFP4 与 STQ 3.00 的成绩与质量对比">
+</picture>
+
+> **本地综合最佳：`STQ-3.50bpw-Attn4.00`**（比更大的官方 NVFP4 KLD 低 28.2%、Top-1 +1.17 pp、PPL 1.0386 vs 1.0707，文本少 2.66 GiB）；16GB 单卡选 `STQ-3.00bpw-Attn3.50`；最强编码 / Agent 选 Coder393 `STQ-3.00bpw-Attn3.50`（727/798、LCB 95）。来源与口径见 [hf-five-pack-data.json](assets/unified/quality/hf-five-pack-data.json)。
+
+
+### ⑤ 同体积量化质量对比：保真度实测（KLD ↓ / Top-1 ↑）
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/unified/quality/quality-compare-dark.png">
@@ -452,7 +464,7 @@ A：Apache-2.0，权重与 muse-inference 引擎均可商用。
 
 - 2026-12-26（十一轮）：矩阵 116→**124 条**——新增 8 条社区一手：RX 9070 XT tj-rdna4-hip（code/edit 237–384；117）、RTX 5070 Ti OROCHI 纯 Vulkan（60.9；118）、M5 Max NukeTorch 2.0（188.0；119）、M5 Max Blood（50.6，128/128 bit-exact；120）、RTX 4060 Ti DFlash-2 vs SoloSpec（62.34；121）、2×Arc B580 xe-serve（51.6–69.4；122）、RX 6800 NoTensorStrata（59.2；123）、RTX 3090 QEngine（160 text / 288 code；124）。速度图扩至 120 条单流；新增「同体积量化质量对比」图（assets/unified/quality/）。
 
-## 10. 数据来源
+- 2026-12-26（五包对决）：顶部新增「Hugging Face 五个量化包对决」图（官方 NVFP4 / STQ 3.50 / STQ 3.00 / Coder393 NVFP4 / Coder393 STQ 3.00，跑分 × 质量 × 速度 × 本地选型），给出结论：综合最佳 `STQ-3.50bpw-Attn4.00`，16GB 单卡 `STQ-3.00bpw-Attn3.50`，最强编码 Coder393 `STQ-3.00bpw-Attn3.50`。\n\n## 10. 数据来源
 
 - 姊妹基准仓：[qwen4-35b-a3b-benchmarks](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks) · [mistral-5-nano-nemochonk-95b-benchmarks](https://github.com/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks) · [llm-quant-benchmarks](https://github.com/lifeidle/llm-quant-benchmarks) · [qwen4-27b-flash-air-forecast](https://github.com/lifeidle/qwen4-27b-flash-air-forecast)
 
