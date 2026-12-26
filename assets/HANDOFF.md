@@ -14,12 +14,13 @@
 - README 中英各 10 节；BENCHMARKS 中英；8 张 author 图（明暗双版）；决策页 decision.html、matrix3d.html、hardware-guide.html；全景/硬件速查/速度/跨模型质量图（明暗 + 中英）。
 - 社区档案：`community/` 下 meta-official、unsloth、pratikgx-apple、tonyd2wild-3090 + 5 轮 GitHub 社区档案（github-2026-12-19 / 19b / 20 / 20b / 20c）。
 - 首页结构（2026-12-20 起）：顶部「三图速览」（统一首图 / 硬件地图 / 全量速度图，图前不放解释）→ 档位路线表 → 75 条合并小字明细表（单表、档位列归类、无横向滚动）→ TL;DR 与正文。
+- 首页结构（2026-12-26 起）：顶部「五图速览」= ①统一首图 ②硬件地图 ③全量速度图 ④HF 五包对决（官方 NVFP4 / STQ 3.50 / STQ 3.00 / Coder393 NVFP4 / Coder393 STQ 3.00，跑分×质量×速度×本地选型）⑤同体积量化质量对比；图前不放解释，④ 后一行给出最佳量化包结论；再接档位表与 124 条单表明细。
 
 ## 3. 文件职责
 
 | 文件 | 职责 |
 |---|---|
-| `README.md` / `README.zh.md` | 首页：三图速览（统一首图 / 硬件地图 / 全量速度图）、档位表、单表明细、TL;DR、8 图、10 节正文、来源 |
+| `README.md` / `README.zh.md` | 首页：五图速览（统一首图 / 硬件地图 / 全量速度图 / HF 五包对决 / 同体积质量对比）、档位表、124 条单表明细、TL;DR、8 图、10 节正文、来源 |
 | `assets/BENCHMARKS.md` / `.en.md` | 逐条实测矩阵（75 条）+ 一手表格照录 + 质量基线 |
 | `assets/matrix3d/data.json` | 实测矩阵唯一数据源（meta + records） |
 | `assets/decision/data.json` | 全景对决器数据（baseModels + quants + panels） |
@@ -99,3 +100,5 @@ python .workbuddy/tools/svg_to_png.py           # 全部 SVG -> PNG（Edge headl
 - 补 RTX 5090 / 4090 单卡的社区一手 DFlash-2 实测（本仓目前官方表 + 双卡社区为主）。
 - 补更多机构（GGUF 转换者）的逐档保真度表。
 - 模型更新后重跑 Meta 官方吞吐表与基准表。
+
+- `assets/unified/quality/hf-five-pack-compare*.{svg,png}` + `hf-five-pack-data.json`：**首页第 4 张图**（中英 × 明暗 4 版）；生成器 `.workbuddy/tools/gen_five_pack_chart.py`，数据源为 HF 三家一手模型卡（meta-models NVFP4、florian862-art STQ-Basalt、nerkyor Coder393-EfficientThink）。原版三包为同协议 basalt-bench（KLD/Top-1/PPL-Ratio），Coder393 两包为 798 题另一协议，两组 KLD 不可相减；速度列设备不同不横比。
