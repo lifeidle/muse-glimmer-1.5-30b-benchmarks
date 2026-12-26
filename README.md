@@ -1,6 +1,6 @@
 # Muse Glimmer 1.5 30B Benchmark Matrix: Quantization x Hardware x Engine
 
-![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/muse-glimmer-1.5-30b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/muse-glimmer-1.5-30b-benchmarks?style=flat-square) ![124 data rows](https://img.shields.io/badge/124-data%20rows-blue?style=flat-square) ![39 engines](https://img.shields.io/badge/39-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![12 quant families](https://img.shields.io/badge/12-quant%20families-green?style=flat-square)
+![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/muse-glimmer-1.5-30b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/muse-glimmer-1.5-30b-benchmarks?style=flat-square) ![124 data rows](https://img.shields.io/badge/124-data%20rows-blue?style=flat-square) ![39 engines](https://img.shields.io/badge/39-engines-purple?style=flat-square) ![10 charts](https://img.shields.io/badge/10-charts-orange?style=flat-square) ![12 quant families](https://img.shields.io/badge/12-quant%20families-green?style=flat-square)
 
 English · [简体中文](README.zh.md)
 
@@ -29,7 +29,19 @@ English · [简体中文](README.zh.md)
   <source media="(prefers-color-scheme: light)" srcset="assets/decision/speed-by-hardware-en.png">
   <img src="assets/decision/speed-by-hardware-en.png" alt="All single-stream decode speed: device x quant model x engine (120 runs)">
 </picture>
-### 4. Quantization quality at comparable size: measured fidelity (KLD ↓ / Top-1 ↑)
+
+### 4. Five Hugging Face quant packs head-to-head: scores x quality x best local pick
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/unified/quality/hf-five-pack-compare-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/unified/quality/hf-five-pack-compare-en.png">
+  <img src="assets/unified/quality/hf-five-pack-compare-en.png" alt="Five Muse 1.5 quant packs: official NVFP4, STQ 3.50, STQ 3.00, Coder393 NVFP4 and STQ 3.00 scores and quality">
+</picture>
+
+> **Best overall locally: `STQ-3.50bpw-Attn4.00`** (KLD -28.2%, Top-1 +1.17 pp, PPL 1.0386 vs 1.0707 and 2.66 GiB less text than the larger official NVFP4); pick `STQ-3.00bpw-Attn3.50` for 16GB single GPU; for best coding / agent pick Coder393 `STQ-3.00bpw-Attn3.50` (727/798, LCB 95). Sources and protocol: [hf-five-pack-data.json](assets/unified/quality/hf-five-pack-data.json).
+
+
+### 5. Quantization quality at comparable size: measured fidelity (KLD ↓ / Top-1 ↑)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/unified/quality/quality-compare-en-dark.png">
@@ -439,7 +451,7 @@ Pitfalls: add `q4_1-q4_1` to `-DGGML_CUDA_FA_QUANTS` for CUDA; video input needs
 
 - 2026-12-26 (wave 11): Matrix 116->**124 runs** - eight first-hand community additions: RX 9070 XT tj-rdna4-hip (code/edit 237-384; 117), RTX 5070 Ti OROCHI pure Vulkan (60.9; 118), M5 Max NukeTorch 2.0 (188.0; 119), M5 Max Blood (50.6, 128/128 bit-exact; 120), RTX 4060 Ti DFlash-2 vs SoloSpec (62.34; 121), 2x Arc B580 xe-serve (51.6-69.4; 122), RX 6800 NoTensorStrata (59.2; 123), RTX 3090 QEngine (160 text / 288 code; 124). Speed chart now 120 single-stream runs; added "quantization quality at comparable size" chart (assets/unified/quality/).
 
-## 10. Sources
+- 2026-12-26 (five-pack showdown): added a top "Five Hugging Face quant packs" comparison (official NVFP4 / STQ 3.50 / STQ 3.00 / Coder393 NVFP4 / Coder393 STQ 3.00: scores x quality x speed x local pick). Verdict: best overall `STQ-3.50bpw-Attn4.00`, 16GB single GPU `STQ-3.00bpw-Attn3.50`, best coding Coder393 `STQ-3.00bpw-Attn3.50`.\n\n## 10. Sources
 
 - Sister benchmark repos: [qwen4-35b-a3b-benchmarks](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks) · [mistral-5-nano-nemochonk-95b-benchmarks](https://github.com/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks) · [llm-quant-benchmarks](https://github.com/lifeidle/llm-quant-benchmarks) · [qwen4-27b-flash-air-forecast](https://github.com/lifeidle/qwen4-27b-flash-air-forecast)
 
