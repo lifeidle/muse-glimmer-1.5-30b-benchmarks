@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 851" width="100%" role="img" aria-label="HF five Muse 1.5 quant packs comparison">
+<rect width="1220" height="851" fill="#0d1117"/>
+<text x="24" y="35" font-size="20.5" font-weight="700" fill="#e6edf3">Hugging Face 五个 Muse 1.5 量化包：跑分 × 质量 × 本地选型</text>
+<text x="24" y="56" font-size="11.6" fill="#8b949e">🟢 原版权重 · 同协议 basalt-bench（417 对话 / 322K 行，BF16 参考） · ⚠ Coder393 后训练权重 · 798 题另一协议，两组的 KLD 不可直接相减</text>
+<text x="28" y="84" font-size="11.6" font-weight="700" fill="#58a6ff" text-anchor="start">包 / 基础权重 / 体积</text>
+<text x="372" y="84" font-size="11.6" font-weight="700" fill="#58a6ff" text-anchor="start">质量：KLD ↓ · Top-1 ↑ · PPL-Ratio ↓</text>
+<text x="664" y="84" font-size="11.6" font-weight="700" fill="#58a6ff" text-anchor="start">下游跑分</text>
+<text x="876" y="84" font-size="11.6" font-weight="700" fill="#58a6ff" text-anchor="start">本地实测速度</text>
+<text x="1196" y="84" font-size="11.6" font-weight="700" fill="#58a6ff" text-anchor="end">来源</text>
+<line x1="24" y1="93" x2="1196" y2="93" stroke="#30363d"/>
+<rect x="16" y="107" width="1188" height="28" rx="5" fill="#161b22"/>
+<rect x="16" y="107" width="3.5" height="28" rx="1.7" fill="#58a6ff"/>
+<text x="28" y="126" font-size="12" font-weight="700" fill="#58a6ff">🟢 原版权重 meta-models/Muse-Glimmer-1.5-30B · 同协议可直接横比</text>
+<text x="28" y="160" font-size="12.4" font-weight="600" fill="#e6edf3">① 官方 NVFP4（Meta QAD）</text>
+<text x="28" y="177" font-size="10.2" fill="#8b949e">14.59 GiB text / 17.98 GiB 包 · 5.31 bpw</text>
+<rect x="372" y="153" width="152" height="9" rx="3" fill="#21262d"/>
+<rect x="372" y="153" width="93.3" height="9" rx="3" fill="#58a6ff"/>
+<text x="532" y="161" font-size="11.4" font-weight="400" fill="#e6edf3">0.04911</text>
+<text x="372" y="179" font-size="10.8" fill="#8b949e">Top-1 93.10% · PPL ×1.0707</text>
+<text x="664" y="161" font-size="11.6" font-weight="400" fill="#e6edf3">官方 QAD 平均损失 −1.3%</text>
+<text x="664" y="179" font-size="10.2" fill="#8b949e">6/6 领域均落后 STQ 3.50</text>
+<text x="876" y="161" font-size="11.4" font-weight="600" fill="#e6edf3">5070Ti×2 单流 51.0 / DFlash2 139.0</text>
+<text x="876" y="179" font-size="10.2" fill="#8b949e">conv/struct/prose · spec 0 / 16</text>
+<text x="1196" y="161" font-size="10.8" fill="#8b949e" text-anchor="end">meta-models</text>
+<line x1="24" y1="214" x2="1196" y2="214" stroke="#30363d"/>
+<text x="28" y="242" font-size="12.4" font-weight="700" fill="#3fb950">② STQ 3.50bpw-Attn4.00  ★ 质量最佳</text>
+<text x="28" y="259" font-size="10.2" fill="#8b949e">11.93 GiB text / 15.32 GiB 包 · 3.59 bpw</text>
+<rect x="372" y="235" width="152" height="9" rx="3" fill="#21262d"/>
+<rect x="372" y="235" width="67.1" height="9" rx="3" fill="#3fb950"/>
+<text x="532" y="243" font-size="11.4" font-weight="700" fill="#e6edf3">0.03529</text>
+<text x="372" y="261" font-size="10.8" fill="#8b949e">Top-1 94.27% · PPL ×1.0386</text>
+<text x="664" y="243" font-size="11.6" font-weight="700" fill="#e6edf3">6/6 领域全胜官方 NVFP4</text>
+<text x="664" y="261" font-size="10.2" fill="#8b949e">ΔKLD −28.2% · Top-1 +1.17 pp</text>
+<text x="876" y="243" font-size="11.4" font-weight="600" fill="#e6edf3">5070Ti 单卡 54.2 / 双卡 DFlash2 159.2</text>
+<text x="876" y="261" font-size="10.2" fill="#8b949e">16K 预填 2,463 tok/s</text>
+<text x="1196" y="243" font-size="10.8" fill="#8b949e" text-anchor="end">florian862-art</text>
+<line x1="24" y1="296" x2="1196" y2="296" stroke="#30363d"/>
+<text x="28" y="324" font-size="12.4" font-weight="600" fill="#e6edf3">③ STQ 3.00bpw-Attn3.50</text>
+<text x="28" y="341" font-size="10.2" fill="#8b949e">10.47 GiB text / 13.86 GiB 包 · 3.09 bpw</text>
+<rect x="372" y="317" width="152" height="9" rx="3" fill="#21262d"/>
+<rect x="372" y="317" width="121.2" height="9" rx="3" fill="#58a6ff"/>
+<text x="532" y="325" font-size="11.4" font-weight="400" fill="#e6edf3">0.06378</text>
+<text x="372" y="343" font-size="10.8" fill="#8b949e">Top-1 92.43% · PPL ×1.0689</text>
+<text x="664" y="325" font-size="11.6" font-weight="400" fill="#e6edf3">16GB 甜点 · PPL 优于 NVFP4</text>
+<text x="664" y="343" font-size="10.2" fill="#8b949e">spec16 快 +3%~43%（vs 2 卡）</text>
+<text x="876" y="325" font-size="11.4" font-weight="600" fill="#e6edf3">5070Ti 单卡 60.0 / DFlash2 159.4</text>
+<text x="876" y="343" font-size="10.2" fill="#8b949e">结构化输出 572.6 tok/s · +17.6%</text>
+<text x="1196" y="325" font-size="10.8" fill="#8b949e" text-anchor="end">florian862-art</text>
+<line x1="24" y1="378" x2="1196" y2="378" stroke="#30363d"/>
+<rect x="16" y="393" width="1188" height="28" rx="5" fill="#161b22"/>
+<rect x="16" y="393" width="3.5" height="28" rx="1.7" fill="#d29922"/>
+<text x="28" y="412" font-size="12" font-weight="700" fill="#d29922">⚠ Coder393 后训练权重 nerkyor/Muse-Glimmer-1.5-30B-Coder393-EfficientThink · 798 题同协议（ GPQA 198 + MMLU 500 + LCB 100 ）</text>
+<text x="28" y="446" font-size="12.4" font-weight="600" fill="#e6edf3">④ Coder393 NVFP4.basalt（W4A4）</text>
+<text x="28" y="463" font-size="10.2" fill="#8b949e">17.98 GiB 包 · 4.500 bpw · 含视觉+DFlash2</text>
+<text x="372" y="447" font-size="11.4" font-weight="700" fill="#d29922">未公布</text>
+<text x="372" y="465" font-size="10.8" fill="#8b949e">⚠ 无同协议 KLD</text>
+<rect x="664" y="439" width="168" height="9" rx="3" fill="#21262d"/>
+<rect x="664" y="439" width="150.5" height="9" rx="3" fill="#58a6ff"/>
+<text x="664" y="464" font-size="11.6" font-weight="400" fill="#e6edf3">715 / 798 · 89.60%</text>
+<text x="664" y="479" font-size="10.2" fill="#8b949e">三科 90.16% · LCB 93 · 零截断</text>
+<text x="876" y="447" font-size="11.4" font-weight="600" fill="#e6edf3">PRO 6000 C=1 DFlash2 474.9</text>
+<text x="876" y="465" font-size="10.2" fill="#8b949e">峰值 2,234.8 tok/s · TTFT 61 ms</text>
+<text x="1196" y="447" font-size="10.8" fill="#8b949e" text-anchor="end">nerkyor</text>
+<line x1="24" y1="500" x2="1196" y2="500" stroke="#30363d"/>
+<text x="28" y="528" font-size="12.4" font-weight="700" fill="#3fb950">⑤ Coder393 STQ-3.00bpw-Attn3.50  ★ 编码最佳</text>
+<text x="28" y="545" font-size="10.2" fill="#8b949e">13.86 GiB 包 · 3.090 bpw · GPU 全驻 12.21 GiB</text>
+<text x="372" y="529" font-size="11.4" font-weight="700" fill="#d29922">未公布</text>
+<text x="372" y="547" font-size="10.8" fill="#8b949e">⚠ 无同协议 KLD</text>
+<rect x="664" y="521" width="168" height="9" rx="3" fill="#21262d"/>
+<rect x="664" y="521" width="153.1" height="9" rx="3" fill="#3fb950"/>
+<text x="664" y="546" font-size="11.6" font-weight="700" fill="#e6edf3">727 / 798 · 91.10%</text>
+<text x="664" y="561" font-size="10.2" fill="#8b949e">三科 91.90% · LCB 95 · 零截断</text>
+<text x="876" y="529" font-size="11.4" font-weight="600" fill="#e6edf3">DGX Spark C=1 DFlash2 68.1</text>
+<text x="876" y="547" font-size="10.2" fill="#8b949e">峰值 264.1 tok/s · 16GB 50 系全驻</text>
+<text x="1196" y="529" font-size="10.8" fill="#8b949e" text-anchor="end">nerkyor</text>
+<line x1="24" y1="582" x2="1196" y2="582" stroke="#30363d"/>
+<rect x="16" y="601" width="1188" height="28" rx="5" fill="#12253d"/>
+<rect x="16" y="601" width="3.5" height="28" rx="1.7" fill="#3fb950"/>
+<text x="28" y="620" font-size="12.5" font-weight="700" fill="#3fb950">本地跑 Muse 1.5，该选哪一个？</text>
+<text x="28" y="637" font-size="12.2" font-weight="700" fill="#e6edf3">🥇 综合最佳 · 24GB+ / 2×16GB：② STQ 3.50bpw-Attn4.00</text>
+<text x="42" y="654" font-size="11.2" fill="#8b949e">比更大的官方 NVFP4 质量更好（KLD 低 28.2%、Top-1 +1.17 pp、PPL 1.0386 vs 1.0707），文本还少 2.66 GiB；要原版能力就选它。</text>
+<text x="28" y="676" font-size="12.2" font-weight="700" fill="#e6edf3">🥈 16GB 单卡：③ STQ 3.00bpw-Attn3.50</text>
+<text x="42" y="693" font-size="11.2" fill="#8b949e">单张 5070Ti 比双卡 NVFP4 快 +17.6%~18%，PPL 1.0689 仍略优于官方 NVFP4；推荐 --kv int8，别用 nvfp4 KV。</text>
+<text x="28" y="715" font-size="12.2" font-weight="700" fill="#e6edf3">⚡ 最强编码 / Agent：⑤ Coder393 STQ-3.00bpw（727/798）</text>
+<text x="42" y="732" font-size="11.2" fill="#8b949e">Coder393 后训练权重，LCB 95/100 且 12.21 GiB GPU 全驻，反超同仓 NVFP4（715）；24–32GB Blackwell 追速度再选 ④ NVFP4（474.9 tok/s）。</text>
+<line x1="24" y1="762" x2="1196" y2="762" stroke="#30363d"/>
+<text x="24" y="779" font-size="10.6" fill="#8b949e">基线：原版 BF16 KLD 0 / Top-1 100% / PPL 1.0000；Coder393 BF16 母版 731/798（三科均值 92.74%）。</text>
+<text x="24" y="793" font-size="10.6" fill="#8b949e">口径：🟢 组三包同协议 basalt-bench（--quality-max-context 36864 --kv fp16 --spec 0，BF16 参考）可直接横比；⚠ 组五包中 Coder393 为后训练权重、798 题为不同协议，不可与左组 KLD 相减。</text>
+<text x="24" y="807" font-size="10.6" fill="#8b949e">速度列设备与并发口径各不相同（RTX 5070 Ti / RTX PRO 6000 / DGX Spark），只作各自场景参考，不做跨设备横比；所有数字均为 GitHub / Hugging Face 一手实测。</text>
+<text x="1196" y="843" font-size="10.5" fill="#8b949e" text-anchor="end">github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks</text>
+</svg>
