@@ -4,8 +4,8 @@
   "title_en": "Quantization quality at comparable size: which pack preserves the model better",
   "sub_zh": "🟢 同协议实测可直接横比 · ⚠ 跨协议仅作方向参考 · KLD ↓ 越小越好，Top-1 ↑ 越高越好",
   "sub_en": "🟢 Same-protocol runs are directly comparable · ⚠ cross-protocol = directional only · KLD ↓ lower is better, Top-1 ↑ higher is better",
-  "note_zh": "同体积示例：EXL3 HQ-4.00bpw 仅 12.7 GiB，却比 16.2 GiB 官方 NVFP4 的 Mean KLD 低 2.1×、2K/16K Top-1 与 HumanEval 均更高；STQ 3.50 在同体积下也优于 NVFP4+NVFP4 KV。",
-  "note_en": "Same-size example: EXL3 HQ-4.00bpw at 12.7 GiB has 2.1x lower Mean KLD than the larger 16.2 GiB official NVFP4, with higher 2K/16K Top-1 and HumanEval; STQ 3.50 also beats NVFP4+NVFP4 KV at equal size."
+  "note_zh": "同体积示例：EXL3 HQ-4.00bpw 仅 12.7 GiB，却比 16.2 GiB 官方 NVFP4 的 Mean KLD 低 2.1×；新增 BFuzed8.19（30.5 GB，Top-1 99.70%，KLD 0.000101）与 35.0 GB 的 Q8_K_XL 同距、体积小 13%；BFuzed4.46（16.6 GB）0.012166 明显优于同体积 UD-Q4_K_XL 0.028208。EXL3-SC-QAD 1.93bpw 把 2-bit 档在 6.75 GB GPU 上做到 PPL 8.15 / Top-1 77.50%。",
+  "note_en": "Same-size: EXL3 HQ-4.00bpw (12.7 GiB) has 2.1x lower Mean KLD than 16.2 GiB official NVFP4; new BFuzed8.19 (30.5 GB, Top-1 99.70%, KLD 0.000101) matches Q8_K_XL at 35.0 GB while 13% smaller; BFuzed4.46 (16.6 GB) reaches 0.012166, clearly better than same-size UD-Q4_K_XL 0.028208; EXL3-SC-QAD 1.93bpw pushes 2-bit to PPL 8.15 / Top-1 77.50% on a 6.75 GB GPU."
  },
  "groups": [
   {
@@ -107,6 +107,128 @@
      "top1v": 100.0,
      "extra": "Mean KL 3.25e-05",
      "src": "KindPinning"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 D · BFuzed 位平面分级（FP32 exact 参考，混合文本 1/4 文本+代码+数学+WikiText）",
+   "title_en": "🟢 Same-protocol D · BFuzed bit-plane tiers (FP32 exact reference, mixed text/code/math/WikiText)",
+   "rows": [
+    {
+     "name": "BFuzed16（lossless）",
+     "size": "40.6 GB 文件 / 33.6 GB VRAM",
+     "kld": 7e-06,
+     "top1": "99.95%",
+     "top1v": 99.95,
+     "extra": "BF16 无损，文件小 30%",
+     "src": "BFuzed"
+    },
+    {
+     "name": "BFuzed8.73",
+     "size": "32.5 GB 文件 / 26.1 GB VRAM",
+     "kld": 6.6e-05,
+     "top1": "99.80%",
+     "top1v": 99.8,
+     "extra": "15% 精确 + 其余 8-bit",
+     "src": "BFuzed"
+    },
+    {
+     "name": "BFuzed8.19",
+     "size": "30.5 GB 文件 / 24.2 GB VRAM",
+     "kld": 0.000101,
+     "top1": "99.70%",
+     "top1v": 99.7,
+     "extra": "同距 Q8_K_XL，体积小 13%",
+     "src": "BFuzed",
+     "best": true
+    },
+    {
+     "name": "BFuzed6.42",
+     "size": "23.9 GB 文件 / 18.1 GB VRAM",
+     "kld": 0.000778,
+     "top1": "99.25%",
+     "top1v": 99.25,
+     "extra": "≈ UD-Q6_K_XL，体积略小",
+     "src": "BFuzed"
+    },
+    {
+     "name": "BFuzed4.46",
+     "size": "16.6 GB 文件 / 11.3 GB VRAM",
+     "kld": 0.012166,
+     "top1": "96.97%",
+     "top1v": 96.97,
+     "extra": "优于 UD-Q4_K_XL（0.0282）",
+     "src": "BFuzed"
+    },
+    {
+     "name": "prithivMLmods Q8_K_XL",
+     "size": "35.0 GB 文件",
+     "kld": 0.000109,
+     "top1": "99.70%",
+     "top1v": 99.7,
+     "extra": "GGUF Q8_K_XL",
+     "src": "prithivMLmods"
+    },
+    {
+     "name": "BF16 in PyTorch",
+     "size": "59.6 GB 文件",
+     "kld": 0.000121,
+     "top1": "99.67%",
+     "top1v": 99.67,
+     "extra": "BF16 自身距 exact 0.000121",
+     "src": "BFuzed"
+    },
+    {
+     "name": "Unsloth UD-Q6_K_XL",
+     "size": "26.2 GB 文件",
+     "kld": 0.000698,
+     "top1": "99.35%",
+     "top1v": 99.35,
+     "extra": "GGUF",
+     "src": "Unsloth"
+    },
+    {
+     "name": "Unsloth UD-Q4_K_XL",
+     "size": "15.7 GB 文件",
+     "kld": 0.028208,
+     "top1": "95.24%",
+     "top1v": 95.24,
+     "extra": "GGUF",
+     "src": "Unsloth"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 E · Yash456k EXL3-SC 低比特（WikiText-2 10×2048，BF16 teacher PPL 6.04）",
+   "title_en": "🟢 Same-protocol E · Yash456k EXL3-SC low-bit (WikiText-2 10x2048, BF16 teacher PPL 6.04)",
+   "rows": [
+    {
+     "name": "EXL3-SC-QAD 1.93bpw",
+     "size": "6.75 GB GPU / 10.41 GB 磁盘",
+     "kld": 0.143,
+     "top1": "77.50%",
+     "top1v": 77.5,
+     "extra": "PPL 8.15 · mean 0.361",
+     "src": "Yash456k",
+     "best": true
+    },
+    {
+     "name": "EXL3-SC-ToolCal 1.88bpw",
+     "size": "6.59 GB GPU / 10.25 GB 磁盘",
+     "kld": 0.209,
+     "top1": "74.42%",
+     "top1v": 74.42,
+     "extra": "PPL 8.58 · mean 0.459",
+     "src": "Yash456k"
+    },
+    {
+     "name": "Stage A PTQ 1.93bpw（QAD 前）",
+     "size": "6.75 GB GPU",
+     "kld": 0.187,
+     "top1": "75.46%",
+     "top1v": 75.46,
+     "extra": "PPL 8.48 · mean 0.419",
+     "src": "Yash456k"
     }
    ]
   },
