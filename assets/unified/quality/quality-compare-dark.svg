@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 1675" width="100%" role="img" aria-label="Quantization quality comparison">
-<rect width="1220" height="1675" fill="#0d1117"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 1881" width="100%" role="img" aria-label="Quantization quality comparison">
+<rect width="1220" height="1881" fill="#0d1117"/>
 <text x="24" y="35" font-size="21" font-weight="700" fill="#e6edf3">同体积量化质量对比：谁的量化保真度更高</text>
 <text x="24" y="59" font-size="12.3" fill="#8b949e">🟢 同协议实测可直接横比 · ⚠ 跨协议仅作方向参考 · KLD ↓ 越小越好，Top-1 ↑ 越高越好</text>
 <text x="24" y="84" font-size="11.8" font-weight="700" fill="#82aaff" text-anchor="start">量化方案 · 体积</text>
@@ -237,73 +237,117 @@
 <text x="892" y="1154" font-size="11.2" fill="#e6edf3">PPL 8.48 · mean 0.419</text>
 <text x="1196" y="1154" font-size="11" fill="#8b949e" text-anchor="end">Yash456k</text>
 <rect x="16" y="1180" width="1188" height="30" rx="5" fill="#161b22"/>
-<rect x="16" y="1180" width="3.5" height="30" rx="1.7" fill="#d29922"/>
-<text x="28" y="1201" font-size="12.5" font-weight="700" fill="#d29922">⚠ 跨协议参考 · Magnitude 公布套件（不可与上方直接相减）</text>
-<text x="28" y="1240" font-size="12.3" font-weight="400" fill="#e6edf3">Magnitude IQ3_XXS</text>
-<text x="28" y="1254" font-size="10.3" fill="#8b949e">12.6 GB</text>
+<rect x="16" y="1180" width="3.5" height="30" rx="1.7" fill="#82aaff"/>
+<text x="28" y="1201" font-size="12.5" font-weight="700" fill="#82aaff">🟢 同协议 F · ouroborosofficial 16GB Basalt 配方（basalt-quality-v2 BF16 20,894 行）</text>
+<rect x="20" y="1222" width="1180" height="36" rx="3" fill="#3fb950" opacity="0.35"/>
+<text x="28" y="1240" font-size="12.3" font-weight="700" fill="#e6edf3">STQ 3.50 + UGU_BF16=1 ✓</text>
+<text x="28" y="1254" font-size="10.3" fill="#8b949e">15.32 GiB · -52 MiB</text>
 <rect x="396" y="1238" width="155" height="10" rx="3" fill="#21262d"/>
-<rect x="396" y="1238" width="55.7" height="10" rx="3" fill="#82aaff"/>
-<text x="558" y="1246" font-size="11.5" font-weight="400" fill="#e6edf3">0.06468</text>
+<rect x="396" y="1238" width="31.1" height="10" rx="3" fill="#3fb950"/>
+<text x="558" y="1246" font-size="11.5" font-weight="700" fill="#e6edf3">0.036081</text>
 <rect x="640" y="1238" width="140" height="10" rx="3" fill="#21262d"/>
-<rect x="640" y="1238" width="92.1" height="10" rx="3" fill="#82aaff"/>
-<text x="788" y="1246" font-size="11.5" font-weight="400" fill="#e6edf3">92.48%</text>
-<text x="892" y="1246" font-size="11.2" fill="#e6edf3">EAR 92.71%</text>
-<text x="1196" y="1246" font-size="11" fill="#8b949e" text-anchor="end">Magnitude</text>
-<text x="28" y="1278" font-size="12.3" font-weight="400" fill="#e6edf3">Meta 官方 QAT Q4_K</text>
-<text x="28" y="1292" font-size="10.3" fill="#8b949e">17.8 GB</text>
+<rect x="640" y="1238" width="103.5" height="10" rx="3" fill="#3fb950"/>
+<text x="788" y="1246" font-size="11.5" font-weight="700" fill="#e6edf3">94.26%</text>
+<text x="892" y="1246" font-size="11.2" fill="#e6edf3">PPL×1.0415</text>
+<text x="1196" y="1246" font-size="11" fill="#8b949e" text-anchor="end">ouroboros</text>
+<text x="28" y="1278" font-size="12.3" font-weight="400" fill="#e6edf3">STQ 3.50 默认</text>
+<text x="28" y="1292" font-size="10.3" fill="#8b949e">15.32 GiB</text>
 <rect x="396" y="1276" width="155" height="10" rx="3" fill="#21262d"/>
-<rect x="396" y="1276" width="81.5" height="10" rx="3" fill="#82aaff"/>
-<text x="558" y="1284" font-size="11.5" font-weight="400" fill="#e6edf3">0.09468</text>
+<rect x="396" y="1276" width="31.3" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="1284" font-size="11.5" font-weight="400" fill="#e6edf3">0.036354</text>
 <rect x="640" y="1276" width="140" height="10" rx="3" fill="#21262d"/>
-<rect x="640" y="1276" width="78.0" height="10" rx="3" fill="#82aaff"/>
-<text x="788" y="1284" font-size="11.5" font-weight="400" fill="#e6edf3">90.26%</text>
-<text x="892" y="1284" font-size="11.2" fill="#e6edf3">Meta 16项 -2.0%</text>
-<text x="1196" y="1284" font-size="11" fill="#8b949e" text-anchor="end">Meta</text>
-<rect x="16" y="1310" width="1188" height="30" rx="5" fill="#161b22"/>
-<rect x="16" y="1310" width="3.5" height="30" rx="1.7" fill="#82aaff"/>
-<text x="28" y="1331" font-size="12.5" font-weight="700" fill="#82aaff">🟢 Unsloth UD GGUF 逐档 Top-1（BF16 GGUF 参考，695K tokens / 10 域，节选）</text>
-<text x="28" y="1370" font-size="12.3" font-weight="400" fill="#e6edf3">UD-IQ2_XXS</text>
-<text x="28" y="1384" font-size="10.3" fill="#8b949e">10.74 GB</text>
-<text x="396" y="1376" font-size="11.5" fill="#8b949e">—</text>
-<rect x="640" y="1368" width="140" height="10" rx="3" fill="#21262d"/>
-<rect x="640" y="1368" width="69.2" height="10" rx="3" fill="#82aaff"/>
-<text x="788" y="1376" font-size="11.5" font-weight="400" fill="#e6edf3">88.87%</text>
-<text x="892" y="1376" font-size="11.2" fill="#e6edf3">est 70.0</text>
-<text x="1196" y="1376" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
-<text x="28" y="1408" font-size="12.3" font-weight="400" fill="#e6edf3">UD-IQ3_XXS</text>
-<text x="28" y="1422" font-size="10.3" fill="#8b949e">13.12 GB</text>
-<text x="396" y="1414" font-size="11.5" fill="#8b949e">—</text>
-<rect x="640" y="1406" width="140" height="10" rx="3" fill="#21262d"/>
-<rect x="640" y="1406" width="91.3" height="10" rx="3" fill="#82aaff"/>
-<text x="788" y="1414" font-size="11.5" font-weight="400" fill="#e6edf3">92.35%</text>
-<text x="892" y="1414" font-size="11.2" fill="#e6edf3">est 72.8</text>
-<text x="1196" y="1414" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
-<text x="28" y="1446" font-size="12.3" font-weight="400" fill="#e6edf3">UD-IQ4_XS</text>
-<text x="28" y="1460" font-size="10.3" fill="#8b949e">15.68 GB</text>
-<text x="396" y="1452" font-size="11.5" fill="#8b949e">—</text>
+<rect x="640" y="1276" width="103.5" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="1284" font-size="11.5" font-weight="400" fill="#e6edf3">94.26%</text>
+<text x="892" y="1284" font-size="11.2" fill="#e6edf3">PPL×1.0415 · 4/4 greedy</text>
+<text x="1196" y="1284" font-size="11" fill="#8b949e" text-anchor="end">ouroboros</text>
+<text x="28" y="1316" font-size="12.3" font-weight="400" fill="#e6edf3">STQ 3.50 + nvfp4 KV</text>
+<text x="28" y="1330" font-size="10.3" fill="#8b949e">15.32 GiB</text>
+<rect x="396" y="1314" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="1314" width="37.6" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="1322" font-size="11.5" font-weight="400" fill="#e6edf3">0.043658</text>
+<rect x="640" y="1314" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="1314" width="99.3" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="1322" font-size="11.5" font-weight="400" fill="#e6edf3">93.61%</text>
+<text x="892" y="1322" font-size="11.2" fill="#e6edf3">KV 量化劣化</text>
+<text x="1196" y="1322" font-size="11" fill="#8b949e" text-anchor="end">ouroboros</text>
+<text x="28" y="1354" font-size="12.3" font-weight="400" fill="#e6edf3">官方 NVFP4 24GB</text>
+<text x="28" y="1368" font-size="10.3" fill="#8b949e">~16.3 GB</text>
+<rect x="396" y="1352" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="1352" width="42.5" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="1360" font-size="11.5" font-weight="400" fill="#e6edf3">0.0493</text>
+<rect x="640" y="1352" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="1352" width="96.0" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="1360" font-size="11.5" font-weight="400" fill="#e6edf3">93.09%</text>
+<text x="892" y="1360" font-size="11.2" fill="#e6edf3">Comm #1 对照</text>
+<text x="1196" y="1360" font-size="11" fill="#8b949e" text-anchor="end">ouroboros</text>
+<rect x="16" y="1386" width="1188" height="30" rx="5" fill="#161b22"/>
+<rect x="16" y="1386" width="3.5" height="30" rx="1.7" fill="#d29922"/>
+<text x="28" y="1407" font-size="12.5" font-weight="700" fill="#d29922">⚠ 跨协议参考 · Magnitude 公布套件（不可与上方直接相减）</text>
+<text x="28" y="1446" font-size="12.3" font-weight="400" fill="#e6edf3">Magnitude IQ3_XXS</text>
+<text x="28" y="1460" font-size="10.3" fill="#8b949e">12.6 GB</text>
+<rect x="396" y="1444" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="1444" width="55.7" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="1452" font-size="11.5" font-weight="400" fill="#e6edf3">0.06468</text>
 <rect x="640" y="1444" width="140" height="10" rx="3" fill="#21262d"/>
-<rect x="640" y="1444" width="107.3" height="10" rx="3" fill="#82aaff"/>
-<text x="788" y="1452" font-size="11.5" font-weight="400" fill="#e6edf3">94.86%</text>
-<text x="892" y="1452" font-size="11.2" fill="#e6edf3">est 74.7</text>
-<text x="1196" y="1452" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
-<text x="28" y="1484" font-size="12.3" font-weight="400" fill="#e6edf3">UD-Q5_K_XL</text>
-<text x="28" y="1498" font-size="10.3" fill="#8b949e">21.78 GB</text>
-<text x="396" y="1490" font-size="11.5" fill="#8b949e">—</text>
+<rect x="640" y="1444" width="92.1" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="1452" font-size="11.5" font-weight="400" fill="#e6edf3">92.48%</text>
+<text x="892" y="1452" font-size="11.2" fill="#e6edf3">EAR 92.71%</text>
+<text x="1196" y="1452" font-size="11" fill="#8b949e" text-anchor="end">Magnitude</text>
+<text x="28" y="1484" font-size="12.3" font-weight="400" fill="#e6edf3">Meta 官方 QAT Q4_K</text>
+<text x="28" y="1498" font-size="10.3" fill="#8b949e">17.8 GB</text>
+<rect x="396" y="1482" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="1482" width="81.5" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="1490" font-size="11.5" font-weight="400" fill="#e6edf3">0.09468</text>
 <rect x="640" y="1482" width="140" height="10" rx="3" fill="#21262d"/>
-<rect x="640" y="1482" width="124.0" height="10" rx="3" fill="#82aaff"/>
-<text x="788" y="1490" font-size="11.5" font-weight="400" fill="#e6edf3">97.49%</text>
-<text x="892" y="1490" font-size="11.2" fill="#e6edf3">est 76.8</text>
-<text x="1196" y="1490" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
-<text x="28" y="1522" font-size="12.3" font-weight="400" fill="#e6edf3">Q8_0</text>
-<text x="28" y="1536" font-size="10.3" fill="#8b949e">29.61 GB</text>
-<text x="396" y="1528" font-size="11.5" fill="#8b949e">—</text>
-<rect x="640" y="1520" width="140" height="10" rx="3" fill="#21262d"/>
-<rect x="640" y="1520" width="131.1" height="10" rx="3" fill="#82aaff"/>
-<text x="788" y="1528" font-size="11.5" font-weight="400" fill="#e6edf3">98.60%</text>
-<text x="892" y="1528" font-size="11.2" fill="#e6edf3">est 77.7</text>
-<text x="1196" y="1528" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
-<text x="24" y="1586" font-size="11.2" fill="#8b949e">同体积示例：EXL3 HQ-4.00bpw 仅 12.7 GiB，却比 16.2 GiB 官方 NVFP4 的 Mean KLD 低 2.1×；新增 BFuzed8.19（30.5 GB，Top-1 99.70%，KLD 0.000101）与 35.0 GB 的 Q8_K_XL 同距、体积小 13%；BFuzed4.4</text>
-<text x="24" y="1603" font-size="11.2" fill="#8b949e">6（16.6 GB）0.012166 明显优于同体积 UD-Q4_K_XL 0.028208。EXL3-SC-QAD 1.93bpw 把 2-bit 档在 6.75 GB GPU 上做到 PPL 8.15 / Top-1 77.50%。</text>
-<text x="24" y="1620" font-size="11.2" fill="#8b949e">数据均为 GitHub 一手实测；KLD 以各自 BF16/原生权重为参考，⚠ 跨协议组不可直接相减。</text>
-<text x="1196" y="1661" font-size="11" fill="#8b949e" text-anchor="end">github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks</text>
+<rect x="640" y="1482" width="78.0" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="1490" font-size="11.5" font-weight="400" fill="#e6edf3">90.26%</text>
+<text x="892" y="1490" font-size="11.2" fill="#e6edf3">Meta 16项 -2.0%</text>
+<text x="1196" y="1490" font-size="11" fill="#8b949e" text-anchor="end">Meta</text>
+<rect x="16" y="1516" width="1188" height="30" rx="5" fill="#161b22"/>
+<rect x="16" y="1516" width="3.5" height="30" rx="1.7" fill="#82aaff"/>
+<text x="28" y="1537" font-size="12.5" font-weight="700" fill="#82aaff">🟢 Unsloth UD GGUF 逐档 Top-1（BF16 GGUF 参考，695K tokens / 10 域，节选）</text>
+<text x="28" y="1576" font-size="12.3" font-weight="400" fill="#e6edf3">UD-IQ2_XXS</text>
+<text x="28" y="1590" font-size="10.3" fill="#8b949e">10.74 GB</text>
+<text x="396" y="1582" font-size="11.5" fill="#8b949e">—</text>
+<rect x="640" y="1574" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="1574" width="69.2" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="1582" font-size="11.5" font-weight="400" fill="#e6edf3">88.87%</text>
+<text x="892" y="1582" font-size="11.2" fill="#e6edf3">est 70.0</text>
+<text x="1196" y="1582" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
+<text x="28" y="1614" font-size="12.3" font-weight="400" fill="#e6edf3">UD-IQ3_XXS</text>
+<text x="28" y="1628" font-size="10.3" fill="#8b949e">13.12 GB</text>
+<text x="396" y="1620" font-size="11.5" fill="#8b949e">—</text>
+<rect x="640" y="1612" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="1612" width="91.3" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="1620" font-size="11.5" font-weight="400" fill="#e6edf3">92.35%</text>
+<text x="892" y="1620" font-size="11.2" fill="#e6edf3">est 72.8</text>
+<text x="1196" y="1620" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
+<text x="28" y="1652" font-size="12.3" font-weight="400" fill="#e6edf3">UD-IQ4_XS</text>
+<text x="28" y="1666" font-size="10.3" fill="#8b949e">15.68 GB</text>
+<text x="396" y="1658" font-size="11.5" fill="#8b949e">—</text>
+<rect x="640" y="1650" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="1650" width="107.3" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="1658" font-size="11.5" font-weight="400" fill="#e6edf3">94.86%</text>
+<text x="892" y="1658" font-size="11.2" fill="#e6edf3">est 74.7</text>
+<text x="1196" y="1658" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
+<text x="28" y="1690" font-size="12.3" font-weight="400" fill="#e6edf3">UD-Q5_K_XL</text>
+<text x="28" y="1704" font-size="10.3" fill="#8b949e">21.78 GB</text>
+<text x="396" y="1696" font-size="11.5" fill="#8b949e">—</text>
+<rect x="640" y="1688" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="1688" width="124.0" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="1696" font-size="11.5" font-weight="400" fill="#e6edf3">97.49%</text>
+<text x="892" y="1696" font-size="11.2" fill="#e6edf3">est 76.8</text>
+<text x="1196" y="1696" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
+<text x="28" y="1728" font-size="12.3" font-weight="400" fill="#e6edf3">Q8_0</text>
+<text x="28" y="1742" font-size="10.3" fill="#8b949e">29.61 GB</text>
+<text x="396" y="1734" font-size="11.5" fill="#8b949e">—</text>
+<rect x="640" y="1726" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="1726" width="131.1" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="1734" font-size="11.5" font-weight="400" fill="#e6edf3">98.60%</text>
+<text x="892" y="1734" font-size="11.2" fill="#e6edf3">est 77.7</text>
+<text x="1196" y="1734" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
+<text x="24" y="1792" font-size="11.2" fill="#8b949e">新结论：ouroborosofficial STQ 3.50 的 UGU_BF16=1 将 BF16 KLD 从 0.036354 降到 0.036081 且省 52 MiB VRAM；BFuzed8.19 0.000101 与 Q8_K_XL 同距小 13%，BFuzed4.46 0.012166 优于 UD-Q4_K_XL 0.02</text>
+<text x="24" y="1809" font-size="11.2" fill="#8b949e">8208；EXL3-SC-QAD 1.93bpw 6.75GB PPL 8.15/77.50%。</text>
+<text x="24" y="1826" font-size="11.2" fill="#8b949e">数据均为 GitHub 一手实测；KLD 以各自 BF16/原生权重为参考，⚠ 跨协议组不可直接相减。</text>
+<text x="1196" y="1867" font-size="11" fill="#8b949e" text-anchor="end">github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks</text>
 </svg>
