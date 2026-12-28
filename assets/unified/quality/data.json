@@ -4,8 +4,8 @@
   "title_en": "Quantization quality at comparable size: which pack preserves the model better",
   "sub_zh": "🟢 同协议实测可直接横比 · ⚠ 跨协议仅作方向参考 · KLD ↓ 越小越好，Top-1 ↑ 越高越好",
   "sub_en": "🟢 Same-protocol runs are directly comparable · ⚠ cross-protocol = directional only · KLD ↓ lower is better, Top-1 ↑ higher is better",
-  "note_zh": "同体积示例：EXL3 HQ-4.00bpw 仅 12.7 GiB，却比 16.2 GiB 官方 NVFP4 的 Mean KLD 低 2.1×；新增 BFuzed8.19（30.5 GB，Top-1 99.70%，KLD 0.000101）与 35.0 GB 的 Q8_K_XL 同距、体积小 13%；BFuzed4.46（16.6 GB）0.012166 明显优于同体积 UD-Q4_K_XL 0.028208。EXL3-SC-QAD 1.93bpw 把 2-bit 档在 6.75 GB GPU 上做到 PPL 8.15 / Top-1 77.50%。",
-  "note_en": "Same-size: EXL3 HQ-4.00bpw (12.7 GiB) has 2.1x lower Mean KLD than 16.2 GiB official NVFP4; new BFuzed8.19 (30.5 GB, Top-1 99.70%, KLD 0.000101) matches Q8_K_XL at 35.0 GB while 13% smaller; BFuzed4.46 (16.6 GB) reaches 0.012166, clearly better than same-size UD-Q4_K_XL 0.028208; EXL3-SC-QAD 1.93bpw pushes 2-bit to PPL 8.15 / Top-1 77.50% on a 6.75 GB GPU."
+  "note_zh": "新结论：ouroborosofficial STQ 3.50 的 UGU_BF16=1 将 BF16 KLD 从 0.036354 降到 0.036081 且省 52 MiB VRAM；BFuzed8.19 0.000101 与 Q8_K_XL 同距小 13%，BFuzed4.46 0.012166 优于 UD-Q4_K_XL 0.028208；EXL3-SC-QAD 1.93bpw 6.75GB PPL 8.15/77.50%。",
+  "note_en": "New: ouroborosofficial STQ 3.50 with UGU_BF16=1 lowers BF16 KLD 0.036354 -> 0.036081 and saves 52 MiB; BFuzed8.19 0.000101 is 13% closer than Q8_K_XL, BFuzed4.46 0.012166 beats UD-Q4_K_XL 0.028208; EXL3-SC-QAD 1.93bpw 6.75GB PPL 8.15/77.50%."
  },
  "groups": [
   {
@@ -229,6 +229,49 @@
      "top1v": 75.46,
      "extra": "PPL 8.48 · mean 0.419",
      "src": "Yash456k"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 F · ouroborosofficial 16GB Basalt 配方（basalt-quality-v2 BF16 20,894 行）",
+   "title_en": "🟢 Same-protocol F · ouroborosofficial 16GB Basalt recipe (basalt-quality-v2, 20,894 BF16 rows)",
+   "rows": [
+    {
+     "name": "STQ 3.50 + UGU_BF16=1",
+     "size": "15.32 GiB · -52 MiB",
+     "kld": 0.036081,
+     "top1": "94.26%",
+     "top1v": 94.26,
+     "extra": "PPL×1.0415",
+     "src": "ouroboros",
+     "best": true
+    },
+    {
+     "name": "STQ 3.50 默认",
+     "size": "15.32 GiB",
+     "kld": 0.036354,
+     "top1": "94.26%",
+     "top1v": 94.26,
+     "extra": "PPL×1.0415 · 4/4 greedy",
+     "src": "ouroboros"
+    },
+    {
+     "name": "STQ 3.50 + nvfp4 KV",
+     "size": "15.32 GiB",
+     "kld": 0.043658,
+     "top1": "93.61%",
+     "top1v": 93.61,
+     "extra": "KV 量化劣化",
+     "src": "ouroboros"
+    },
+    {
+     "name": "官方 NVFP4 24GB",
+     "size": "~16.3 GB",
+     "kld": 0.0493,
+     "top1": "93.09%",
+     "top1v": 93.09,
+     "extra": "Comm #1 对照",
+     "src": "ouroboros"
     }
    ]
   },
