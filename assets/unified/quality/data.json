@@ -4,8 +4,8 @@
   "title_en": "Quantization quality at comparable size: which pack preserves the model better",
   "sub_zh": "🟢 同协议实测可直接横比 · ⚠ 跨协议仅作方向参考 · KLD ↓ 越小越好，Top-1 ↑ 越高越好",
   "sub_en": "🟢 Same-protocol runs are directly comparable · ⚠ cross-protocol = directional only · KLD ↓ lower is better, Top-1 ↑ higher is better",
-  "note_zh": "新结论：ouroborosofficial STQ 3.50 的 UGU_BF16=1 将 BF16 KLD 从 0.036354 降到 0.036081 且省 52 MiB VRAM；BFuzed8.19 0.000101 与 Q8_K_XL 同距小 13%，BFuzed4.46 0.012166 优于 UD-Q4_K_XL 0.028208；EXL3-SC-QAD 1.93bpw 6.75GB PPL 8.15/77.50%。",
-  "note_en": "New: ouroborosofficial STQ 3.50 with UGU_BF16=1 lowers BF16 KLD 0.036354 -> 0.036081 and saves 52 MiB; BFuzed8.19 0.000101 is 13% closer than Q8_K_XL, BFuzed4.46 0.012166 beats UD-Q4_K_XL 0.028208; EXL3-SC-QAD 1.93bpw 6.75GB PPL 8.15/77.50%."
+  "note_zh": "新结论：LUOXIAO92 262K-token 32k KL 中 Q4_K_M 0.0556 比官方 NVFP4 0.1724 低 3.10×；verusferro EXL3 SC-3.5bpw KL 0.0098 优于 SC-3.0 0.0194；T-Engine sm_75 上 GGUF Q4_K PPL 7.9967 略优于 Meta 官方 INT4 QAT 8.1712；ouroborosofficial STQ 3.50 UGU_BF16 KLD 0.036081。",
+  "note_en": "New: LUOXIAO92 262K-token 32k KL: Q4_K_M 0.0556 is 3.10x lower than official NVFP4 0.1724; verusferro EXL3 SC-3.5bpw KL 0.0098 beats SC-3.0 0.0194; on T-Engine sm_75 GGUF Q4_K PPL 7.9967 edges Meta INT4 QAT 8.1712; ouroborosofficial STQ 3.50 UGU_BF16 KLD 0.036081."
  },
  "groups": [
   {
@@ -272,6 +272,99 @@
      "top1v": 93.09,
      "extra": "Comm #1 对照",
      "src": "ouroboros"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 G · Adamyno T-Engine sm_75 WikiText-2 PPL（n_ctx=512，后半窗计分）",
+   "title_en": "🟢 Same-protocol G · Adamyno T-Engine sm_75 WikiText-2 PPL (n_ctx=512, last-half scoring)",
+   "rows": [
+    {
+     "name": "GGUF Q6_K（高比特锚）",
+     "size": "26.25 GB",
+     "kld": null,
+     "top1": null,
+     "top1v": null,
+     "extra": "PPL 7.8353 ± 0.332",
+     "src": "Adamyno"
+    },
+    {
+     "name": "GGUF INT4-Q4_K ✓",
+     "size": "15.69 GB",
+     "kld": null,
+     "top1": null,
+     "top1v": null,
+     "extra": "PPL 7.9967 ± 0.339",
+     "src": "Adamyno",
+     "best": true
+    },
+    {
+     "name": "官方 Meta INT4 QAT",
+     "size": "16.05 GB",
+     "kld": null,
+     "top1": null,
+     "top1v": null,
+     "extra": "PPL 8.1712 (+2.18%)",
+     "src": "Adamyno"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 H · LUOXIAO92 262,144-token 32k KL（vs BF16 Full Attention）",
+   "title_en": "🟢 Same-protocol H · LUOXIAO92 262,144-token 32k KL (vs BF16 Full Attention)",
+   "rows": [
+    {
+     "name": "GGUF Q4_K_M ✓",
+     "size": "17.37 GiB",
+     "kld": 0.0556,
+     "top1": "±0.0290",
+     "top1v": null,
+     "extra": "W4A16 + Q6_K",
+     "src": "LUOXIAO92",
+     "best": true
+    },
+    {
+     "name": "官方 NVFP4",
+     "size": "~16.2 GB",
+     "kld": 0.1724,
+     "top1": "±0.1490",
+     "top1v": null,
+     "extra": "W4A4 动态 MLP",
+     "src": "LUOXIAO92"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 I · verusferro EXL3 SC 低比特（RX 9070 XT，KL 同协议）",
+   "title_en": "🟢 Same-protocol I · verusferro EXL3 SC low-bit (RX 9070 XT, paired KL)",
+   "rows": [
+    {
+     "name": "EXL3 SC-3.5bpw ✓",
+     "size": "15.1 GiB",
+     "kld": 0.0098,
+     "top1": null,
+     "top1v": null,
+     "extra": "105 / 366–398 t/s",
+     "src": "verusferro",
+     "best": true
+    },
+    {
+     "name": "EXL3 SC-3.0bpw",
+     "size": "14.6 GiB",
+     "kld": 0.0194,
+     "top1": null,
+     "top1v": null,
+     "extra": "105–118 / 409–437 t/s",
+     "src": "verusferro"
+    },
+    {
+     "name": "GGUF IQ3_XS",
+     "size": "~15.5 GiB",
+     "kld": 0.07,
+     "top1": null,
+     "top1v": null,
+     "extra": "~90 t/s (~0.07+)",
+     "src": "verusferro"
     }
    ]
   },
