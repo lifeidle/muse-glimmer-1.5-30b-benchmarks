@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 2347" width="100%" role="img" aria-label="Quantization quality comparison">
-<rect width="1220" height="2347" fill="#0d1117"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 2683" width="100%" role="img" aria-label="Quantization quality comparison">
+<rect width="1220" height="2683" fill="#0d1117"/>
 <text x="24" y="35" font-size="21" font-weight="700" fill="#e6edf3">Quantization quality at comparable size: which pack preserves the model better</text>
 <text x="24" y="59" font-size="12.3" fill="#8b949e">🟢 Same-protocol runs are directly comparable · ⚠ cross-protocol = directional only · KLD ↓ lower is better, Top-1 ↑ higher is better</text>
 <text x="24" y="84" font-size="11.8" font-weight="700" fill="#82aaff" text-anchor="start">Quant · size</text>
@@ -416,8 +416,62 @@
 <text x="788" y="2200" font-size="11.5" font-weight="400" fill="#e6edf3">98.60%</text>
 <text x="892" y="2200" font-size="11.2" fill="#e6edf3">est 77.7</text>
 <text x="1196" y="2200" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
-<text x="24" y="2258" font-size="11.2" fill="#8b949e">New: LUOXIAO92 262K-token 32k KL: Q4_K_M 0.0556 is 3.10x lower than official NVFP4 0.1724; verusferro EXL3 SC-3.5bpw KL 0.0098 beats SC-3.0 0.0194; on T-Engine sm_75 GGUF Q4_K PPL 7.996</text>
-<text x="24" y="2275" font-size="11.2" fill="#8b949e">7 edges Meta INT4 QAT 8.1712; ouroborosofficial STQ 3.50 UGU_BF16 KLD 0.036081.</text>
-<text x="24" y="2292" font-size="11.2" fill="#8b949e">All numbers are first-hand GitHub measurements; KLD is relative to each BF16/native reference; ⚠ cross-protocol groups are not directly subtractable.</text>
-<text x="1196" y="2333" font-size="11" fill="#8b949e" text-anchor="end">github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks</text>
+<rect x="16" y="2226" width="1188" height="30" rx="5" fill="#161b22"/>
+<rect x="16" y="2226" width="3.5" height="30" rx="1.7" fill="#82aaff"/>
+<text x="28" y="2247" font-size="12.5" font-weight="700" fill="#82aaff">🟢 Same-protocol J · rdna4-lab RX 9070 XT paired KLD (Stock &amp; Wave 3 share weights)</text>
+<rect x="20" y="2268" width="1180" height="36" rx="3" fill="#3fb950" opacity="0.35"/>
+<text x="28" y="2286" font-size="12.3" font-weight="700" fill="#e6edf3">EXL3 3.5bpw ✓</text>
+<text x="28" y="2300" font-size="10.3" fill="#8b949e">16 GB 档</text>
+<rect x="396" y="2284" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="2284" width="16.1" height="10" rx="3" fill="#3fb950"/>
+<text x="558" y="2292" font-size="11.5" font-weight="700" fill="#e6edf3">0.0187</text>
+<text x="640" y="2292" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="2292" font-size="11.2" fill="#e6edf3">101.0 / 128.0 t/s</text>
+<text x="1196" y="2292" font-size="11" fill="#8b949e" text-anchor="end">rdna4-lab</text>
+<text x="28" y="2324" font-size="12.3" font-weight="400" fill="#e6edf3">EXL3 3.0bpw</text>
+<text x="28" y="2338" font-size="10.3" fill="#8b949e">16 GB 档</text>
+<rect x="396" y="2322" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="2322" width="28.5" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="2330" font-size="11.5" font-weight="400" fill="#e6edf3">0.0331</text>
+<text x="640" y="2330" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="2330" font-size="11.2" fill="#e6edf3">95.6 / 112.5 t/s</text>
+<text x="1196" y="2330" font-size="11" fill="#8b949e" text-anchor="end">rdna4-lab</text>
+<text x="28" y="2362" font-size="12.3" font-weight="400" fill="#e6edf3">Coder393 Radiance Wave 3</text>
+<text x="28" y="2376" font-size="10.3" fill="#8b949e">32 GB + SSD</text>
+<rect x="396" y="2360" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="2360" width="33.0" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="2368" font-size="11.5" font-weight="400" fill="#e6edf3">0.03832</text>
+<text x="640" y="2368" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="2368" font-size="11.2" fill="#e6edf3">162.4 / 256.5 t/s</text>
+<text x="1196" y="2368" font-size="11" fill="#8b949e" text-anchor="end">rdna4-lab</text>
+<rect x="16" y="2394" width="1188" height="30" rx="5" fill="#161b22"/>
+<rect x="16" y="2394" width="3.5" height="30" rx="1.7" fill="#82aaff"/>
+<text x="28" y="2415" font-size="12.5" font-weight="700" fill="#82aaff">🟢 Same-protocol K · L0xRE V3 QSA tiers WikiText-2 (same runtime)</text>
+<rect x="20" y="2436" width="1180" height="36" rx="3" fill="#3fb950" opacity="0.35"/>
+<text x="28" y="2454" font-size="12.3" font-weight="700" fill="#e6edf3">V3 High SweetSpot-QSA ✓</text>
+<text x="28" y="2468" font-size="10.3" fill="#8b949e">16.08 GiB GPU</text>
+<rect x="396" y="2452" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="2452" width="4.1" height="10" rx="3" fill="#3fb950"/>
+<text x="558" y="2460" font-size="11.5" font-weight="700" fill="#e6edf3">0.0048</text>
+<text x="640" y="2460" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="2460" font-size="11.2" fill="#e6edf3">PPL 8.3077 · -23.1% vs V2</text>
+<text x="1196" y="2460" font-size="11" fill="#8b949e" text-anchor="end">L0xRE</text>
+<text x="28" y="2492" font-size="12.3" font-weight="400" fill="#e6edf3">V3 Mid-v2 QSA</text>
+<text x="28" y="2506" font-size="10.3" fill="#8b949e">12.51 GiB GPU</text>
+<text x="396" y="2498" font-size="11.5" fill="#8b949e">—</text>
+<text x="640" y="2498" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="2498" font-size="11.2" fill="#e6edf3">PPL 8.3846 · Δ -0.0127</text>
+<text x="1196" y="2498" font-size="11" fill="#8b949e" text-anchor="end">L0xRE</text>
+<text x="28" y="2530" font-size="12.3" font-weight="400" fill="#e6edf3">V3 Low QSA</text>
+<text x="28" y="2544" font-size="10.3" fill="#8b949e">8.99 GiB GPU</text>
+<rect x="396" y="2528" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="2528" width="41.1" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="2536" font-size="11.5" font-weight="400" fill="#e6edf3">0.0477</text>
+<text x="640" y="2536" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="2536" font-size="11.2" fill="#e6edf3">PPL 8.5490 · 134/150 xhigh</text>
+<text x="1196" y="2536" font-size="11" fill="#8b949e" text-anchor="end">L0xRE</text>
+<text x="24" y="2594" font-size="11.2" fill="#8b949e">New: rdna4-lab RX 9070 XT paired KLD: EXL3 3.5bpw 0.0187 beats 3.0bpw 0.0331 and Coder393 Radiance 0.03832; L0xRE V3 High QSA WT2 KLD 0.0048 / PPL 8.3077, V3 Low 0.0477 / 8.5490; LUOXIA</text>
+<text x="24" y="2611" font-size="11.2" fill="#8b949e">O92 Q4_K_M 0.0556 is 3.10x below NVFP4 0.1724.</text>
+<text x="24" y="2628" font-size="11.2" fill="#8b949e">All numbers are first-hand GitHub measurements; KLD is relative to each BF16/native reference; ⚠ cross-protocol groups are not directly subtractable.</text>
+<text x="1196" y="2669" font-size="11" fill="#8b949e" text-anchor="end">github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks</text>
 </svg>
