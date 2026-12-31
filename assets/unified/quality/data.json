@@ -4,8 +4,8 @@
   "title_en": "Quantization quality at comparable size: which pack preserves the model better",
   "sub_zh": "🟢 同协议实测可直接横比 · ⚠ 跨协议仅作方向参考 · KLD ↓ 越小越好，Top-1 ↑ 越高越好",
   "sub_en": "🟢 Same-protocol runs are directly comparable · ⚠ cross-protocol = directional only · KLD ↓ lower is better, Top-1 ↑ higher is better",
-  "note_zh": "新结论：LUOXIAO92 262K-token 32k KL 中 Q4_K_M 0.0556 比官方 NVFP4 0.1724 低 3.10×；verusferro EXL3 SC-3.5bpw KL 0.0098 优于 SC-3.0 0.0194；T-Engine sm_75 上 GGUF Q4_K PPL 7.9967 略优于 Meta 官方 INT4 QAT 8.1712；ouroborosofficial STQ 3.50 UGU_BF16 KLD 0.036081。",
-  "note_en": "New: LUOXIAO92 262K-token 32k KL: Q4_K_M 0.0556 is 3.10x lower than official NVFP4 0.1724; verusferro EXL3 SC-3.5bpw KL 0.0098 beats SC-3.0 0.0194; on T-Engine sm_75 GGUF Q4_K PPL 7.9967 edges Meta INT4 QAT 8.1712; ouroborosofficial STQ 3.50 UGU_BF16 KLD 0.036081."
+  "note_zh": "新结论：rdna4-lab RX 9070 XT 同测 EXL3 3.5bpw KLD 0.0187 优于 3.0bpw 0.0331 与 Coder393 Radiance 0.03832；L0xRE V3 High SweetSpot-QSA WT2 KLD 0.0048 / PPL 8.3077，V3 Low 0.0477 / 8.5490；LUOXIAO92 Q4_K_M 0.0556 比 NVFP4 0.1724 低 3.10×。",
+  "note_en": "New: rdna4-lab RX 9070 XT paired KLD: EXL3 3.5bpw 0.0187 beats 3.0bpw 0.0331 and Coder393 Radiance 0.03832; L0xRE V3 High QSA WT2 KLD 0.0048 / PPL 8.3077, V3 Low 0.0477 / 8.5490; LUOXIAO92 Q4_K_M 0.0556 is 3.10x below NVFP4 0.1724."
  },
  "groups": [
   {
@@ -440,6 +440,74 @@
      "top1v": 98.6,
      "extra": "est 77.7",
      "src": "Unsloth"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 J · rdna4-lab RX 9070 XT 同测 KLD（Stock 与 Wave 3 同权重）",
+   "title_en": "🟢 Same-protocol J · rdna4-lab RX 9070 XT paired KLD (Stock & Wave 3 share weights)",
+   "rows": [
+    {
+     "name": "EXL3 3.5bpw",
+     "size": "16 GB 档",
+     "kld": 0.0187,
+     "top1": "—",
+     "top1v": null,
+     "extra": "101.0 / 128.0 t/s",
+     "src": "rdna4-lab",
+     "best": true
+    },
+    {
+     "name": "EXL3 3.0bpw",
+     "size": "16 GB 档",
+     "kld": 0.0331,
+     "top1": "—",
+     "top1v": null,
+     "extra": "95.6 / 112.5 t/s",
+     "src": "rdna4-lab"
+    },
+    {
+     "name": "Coder393 Radiance Wave 3",
+     "size": "32 GB + SSD",
+     "kld": 0.03832,
+     "top1": "—",
+     "top1v": null,
+     "extra": "162.4 / 256.5 t/s",
+     "src": "rdna4-lab"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 K · L0xRE V3 QSA 逐档 WikiText-2（同运行时）",
+   "title_en": "🟢 Same-protocol K · L0xRE V3 QSA tiers WikiText-2 (same runtime)",
+   "rows": [
+    {
+     "name": "V3 High SweetSpot-QSA",
+     "size": "16.08 GiB GPU",
+     "kld": 0.0048,
+     "top1": "—",
+     "top1v": null,
+     "extra": "PPL 8.3077 · -23.1% vs V2",
+     "src": "L0xRE",
+     "best": true
+    },
+    {
+     "name": "V3 Mid-v2 QSA",
+     "size": "12.51 GiB GPU",
+     "kld": null,
+     "top1": "—",
+     "top1v": null,
+     "extra": "PPL 8.3846 · Δ -0.0127",
+     "src": "L0xRE"
+    },
+    {
+     "name": "V3 Low QSA",
+     "size": "8.99 GiB GPU",
+     "kld": 0.0477,
+     "top1": "—",
+     "top1v": null,
+     "extra": "PPL 8.5490 · 134/150 xhigh",
+     "src": "L0xRE"
     }
    ]
   }
