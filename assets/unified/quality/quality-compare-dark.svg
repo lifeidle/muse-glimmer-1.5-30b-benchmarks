@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 2683" width="100%" role="img" aria-label="Quantization quality comparison">
-<rect width="1220" height="2683" fill="#0d1117"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 3225" width="100%" role="img" aria-label="Quantization quality comparison">
+<rect width="1220" height="3225" fill="#0d1117"/>
 <text x="24" y="35" font-size="21" font-weight="700" fill="#e6edf3">同体积量化质量对比：谁的量化保真度更高</text>
 <text x="24" y="59" font-size="12.3" fill="#8b949e">🟢 同协议实测可直接横比 · ⚠ 跨协议仅作方向参考 · KLD ↓ 越小越好，Top-1 ↑ 越高越好</text>
 <text x="24" y="84" font-size="11.8" font-weight="700" fill="#82aaff" text-anchor="start">量化方案 · 体积</text>
@@ -470,8 +470,112 @@
 <text x="640" y="2536" font-size="11.5" fill="#8b949e">—</text>
 <text x="892" y="2536" font-size="11.2" fill="#e6edf3">PPL 8.5490 · 134/150 xhigh</text>
 <text x="1196" y="2536" font-size="11" fill="#8b949e" text-anchor="end">L0xRE</text>
-<text x="24" y="2594" font-size="11.2" fill="#8b949e">新结论：rdna4-lab RX 9070 XT 同测 EXL3 3.5bpw KLD 0.0187 优于 3.0bpw 0.0331 与 Coder393 Radiance 0.03832；L0xRE V3 High SweetSpot-QSA WT2 KLD 0.0048 / PPL 8.3077，V3 Low 0.0477 / 8.5490；</text>
-<text x="24" y="2611" font-size="11.2" fill="#8b949e">LUOXIAO92 Q4_K_M 0.0556 比 NVFP4 0.1724 低 3.10×。</text>
-<text x="24" y="2628" font-size="11.2" fill="#8b949e">数据均为 GitHub 一手实测；KLD 以各自 BF16/原生权重为参考，⚠ 跨协议组不可直接相减。</text>
-<text x="1196" y="2669" font-size="11" fill="#8b949e" text-anchor="end">github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks</text>
+<rect x="16" y="2562" width="1188" height="30" rx="5" fill="#161b22"/>
+<rect x="16" y="2562" width="3.5" height="30" rx="1.7" fill="#82aaff"/>
+<text x="28" y="2583" font-size="12.5" font-weight="700" fill="#82aaff">🟢 同协议 L · OctaQuanta 60×512 WikiText-2（Meta BF16 PPL 6.6908 参考）</text>
+<text x="28" y="2622" font-size="12.3" font-weight="400" fill="#e6edf3">Meta 官方 INT4-Q4_K</text>
+<text x="28" y="2636" font-size="10.3" fill="#8b949e">14.60 GiB</text>
+<text x="396" y="2628" font-size="11.5" fill="#8b949e">—</text>
+<text x="640" y="2628" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="2628" font-size="11.2" fill="#e6edf3">PPL 6.8444</text>
+<text x="1196" y="2628" font-size="11" fill="#8b949e" text-anchor="end">OctaQuanta</text>
+<rect x="20" y="2642" width="1180" height="36" rx="3" fill="#3fb950" opacity="0.35"/>
+<text x="28" y="2660" font-size="12.3" font-weight="700" fill="#e6edf3">muse15_s4k (e4l4) ✓</text>
+<text x="28" y="2674" font-size="10.3" fill="#8b949e">13.78 GiB</text>
+<rect x="396" y="2658" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="2658" width="23.2" height="10" rx="3" fill="#3fb950"/>
+<text x="558" y="2666" font-size="11.5" font-weight="700" fill="#e6edf3">0.027</text>
+<rect x="640" y="2658" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="2658" width="99.3" height="10" rx="3" fill="#3fb950"/>
+<text x="788" y="2666" font-size="11.5" font-weight="700" fill="#e6edf3">93.6%</text>
+<text x="892" y="2666" font-size="11.2" fill="#e6edf3">PPL 6.7764 · 优于 Meta</text>
+<text x="1196" y="2666" font-size="11" fill="#8b949e" text-anchor="end">OctaQuanta</text>
+<text x="28" y="2698" font-size="12.3" font-weight="400" fill="#e6edf3">muse15_qtip30 (e4l4)</text>
+<text x="28" y="2712" font-size="10.3" fill="#8b949e">10.87 GiB</text>
+<rect x="396" y="2696" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="2696" width="55.1" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="2704" font-size="11.5" font-weight="400" fill="#e6edf3">0.064</text>
+<rect x="640" y="2696" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="2696" width="80.8" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="2704" font-size="11.5" font-weight="400" fill="#e6edf3">90.7%</text>
+<text x="892" y="2704" font-size="11.2" fill="#e6edf3">PPL 6.9520</text>
+<text x="1196" y="2704" font-size="11" fill="#8b949e" text-anchor="end">OctaQuanta</text>
+<text x="28" y="2736" font-size="12.3" font-weight="400" fill="#e6edf3">muse15_qtip_mix</text>
+<text x="28" y="2750" font-size="10.3" fill="#8b949e">10.19 GiB</text>
+<rect x="396" y="2734" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="2734" width="74.1" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="2742" font-size="11.5" font-weight="400" fill="#e6edf3">0.086</text>
+<rect x="640" y="2734" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="2734" width="70.0" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="2742" font-size="11.5" font-weight="400" fill="#e6edf3">89.0%</text>
+<text x="892" y="2742" font-size="11.2" fill="#e6edf3">PPL 7.0435</text>
+<text x="1196" y="2742" font-size="11" fill="#8b949e" text-anchor="end">OctaQuanta</text>
+<text x="28" y="2774" font-size="12.3" font-weight="400" fill="#e6edf3">muse15_qtip25</text>
+<text x="28" y="2788" font-size="10.3" fill="#8b949e">9.42 GiB</text>
+<rect x="396" y="2772" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="2772" width="106.8" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="2780" font-size="11.5" font-weight="400" fill="#e6edf3">0.124</text>
+<rect x="640" y="2772" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="2772" width="57.3" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="2780" font-size="11.5" font-weight="400" fill="#e6edf3">87.0%</text>
+<text x="892" y="2780" font-size="11.2" fill="#e6edf3">PPL 7.2505</text>
+<text x="1196" y="2780" font-size="11" fill="#8b949e" text-anchor="end">OctaQuanta</text>
+<text x="28" y="2812" font-size="12.3" font-weight="400" fill="#e6edf3">muse15_e8p12</text>
+<text x="28" y="2826" font-size="10.3" fill="#8b949e">7.96 GiB</text>
+<rect x="396" y="2810" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="2810" width="155.0" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="2818" font-size="11.5" font-weight="400" fill="#e6edf3">0.271</text>
+<rect x="640" y="2810" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="2810" width="14.0" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="2818" font-size="11.5" font-weight="400" fill="#e6edf3">80.2%</text>
+<text x="892" y="2818" font-size="11.2" fill="#e6edf3">PPL 8.0740 · 最快</text>
+<text x="1196" y="2818" font-size="11" fill="#8b949e" text-anchor="end">OctaQuanta</text>
+<rect x="16" y="2844" width="1188" height="30" rx="5" fill="#161b22"/>
+<rect x="16" y="2844" width="3.5" height="30" rx="1.7" fill="#82aaff"/>
+<text x="28" y="2865" font-size="12.5" font-weight="700" fill="#82aaff">🟢 同协议 M · TandemEngine DGX Spark EXL3 逐档（vs BF16）</text>
+<rect x="20" y="2886" width="1180" height="36" rx="3" fill="#3fb950" opacity="0.35"/>
+<text x="28" y="2904" font-size="12.3" font-weight="700" fill="#e6edf3">EXL3 4.00-H6 ✓</text>
+<text x="28" y="2918" font-size="10.3" fill="#8b949e">13.61 GiB</text>
+<rect x="396" y="2902" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="2902" width="18.3" height="10" rx="3" fill="#3fb950"/>
+<text x="558" y="2910" font-size="11.5" font-weight="700" fill="#e6edf3">0.0212</text>
+<rect x="640" y="2902" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="2902" width="107.0" height="10" rx="3" fill="#3fb950"/>
+<text x="788" y="2910" font-size="11.5" font-weight="700" fill="#e6edf3">94.82%</text>
+<text x="892" y="2910" font-size="11.2" fill="#e6edf3">PPL 6.5944 · 54.6 t/s</text>
+<text x="1196" y="2910" font-size="11" fill="#8b949e" text-anchor="end">TandemEngine</text>
+<text x="28" y="2942" font-size="12.3" font-weight="400" fill="#e6edf3">EXL3 3.25-H5</text>
+<text x="28" y="2956" font-size="10.3" fill="#8b949e">11.08 GiB</text>
+<rect x="396" y="2940" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="2940" width="38.2" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="2948" font-size="11.5" font-weight="400" fill="#e6edf3">0.0444</text>
+<rect x="640" y="2940" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="2940" width="90.6" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="2948" font-size="11.5" font-weight="400" fill="#e6edf3">92.23%</text>
+<text x="892" y="2948" font-size="11.2" fill="#e6edf3">PPL 6.7228 · 73.0 t/s</text>
+<text x="1196" y="2948" font-size="11" fill="#8b949e" text-anchor="end">TandemEngine</text>
+<rect x="16" y="2974" width="1188" height="30" rx="5" fill="#161b22"/>
+<rect x="16" y="2974" width="3.5" height="30" rx="1.7" fill="#d29922"/>
+<text x="28" y="2995" font-size="12.5" font-weight="700" fill="#d29922">⚠ 跨协议参考 · Tessera EXLR8 QuantMark 逐词保真度（参考引擎不同）</text>
+<rect x="20" y="3016" width="1180" height="36" rx="3" fill="#3fb950" opacity="0.35"/>
+<text x="28" y="3034" font-size="12.3" font-weight="700" fill="#e6edf3">EXLR8 k4 (5.16bpw) ✓</text>
+<text x="28" y="3048" font-size="10.3" fill="#8b949e">17 GiB</text>
+<text x="396" y="3040" font-size="11.5" fill="#8b949e">—</text>
+<rect x="640" y="3032" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="3032" width="134.3" height="10" rx="3" fill="#3fb950"/>
+<text x="788" y="3040" font-size="11.5" font-weight="700" fill="#e6edf3">99.1%</text>
+<text x="892" y="3040" font-size="11.2" fill="#e6edf3">code 99.4 · agent 98.1</text>
+<text x="1196" y="3040" font-size="11" fill="#8b949e" text-anchor="end">Tessera</text>
+<text x="28" y="3072" font-size="12.3" font-weight="400" fill="#e6edf3">EXLR8 k3 (4.26bpw)</text>
+<text x="28" y="3086" font-size="10.3" fill="#8b949e">14 GiB</text>
+<text x="396" y="3078" font-size="11.5" fill="#8b949e">—</text>
+<rect x="640" y="3070" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="3070" width="117.1" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="3078" font-size="11.5" font-weight="400" fill="#e6edf3">96.4%</text>
+<text x="892" y="3078" font-size="11.2" fill="#e6edf3">code 97.7 · agent 93.2</text>
+<text x="1196" y="3078" font-size="11" fill="#8b949e" text-anchor="end">Tessera</text>
+<text x="24" y="3136" font-size="11.2" fill="#8b949e">新结论：OctaQuanta muse15_s4k 13.78 GiB WikiText-2 PPL 6.7764 / KLD 0.027 / Top-1 93.6%，优于 Meta 官方 INT4-Q4_K 14.60 GiB 的 6.8444；TandemEngine EXL3 4.00-H6 KL 0.0212 / Top-1 94.82% </text>
+<text x="24" y="3153" font-size="11.2" fill="#8b949e">最接近 BF16；EXLR8 k4 QuantMark 逐词保真度 99.1%。</text>
+<text x="24" y="3170" font-size="11.2" fill="#8b949e">数据均为 GitHub 一手实测；KLD 以各自 BF16/原生权重为参考，⚠ 跨协议组不可直接相减。</text>
+<text x="1196" y="3211" font-size="11" fill="#8b949e" text-anchor="end">github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks</text>
 </svg>
