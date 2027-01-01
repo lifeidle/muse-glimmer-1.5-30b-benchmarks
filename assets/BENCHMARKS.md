@@ -32,7 +32,7 @@
 
 **Unsloth UD v3.1 逐档保真度（vs BF16 GGUF，695K tokens / 10 任务域）**：UD-IQ2_XXS 10.74GB/88.87%/KLD 0.1085 → UD-Q4_K_XL 15.69GB（QAT 直转，99.90% 权重精确，不在此曲线）→ UD-Q6_K_XL 26.25GB/98.33%/0.0066 → Q8_0 29.61GB/98.60%/0.0054。详见 `community/unsloth/README.md`。
 
-## 1. 矩阵总览（190 条）
+## 1. 矩阵总览（199 条）
 
 | # | 硬件 | 引擎 | 量化 | 上下文 | Decode tok/s | Prefill | 质量/备注 | 显存 | 三层标签 | 来源 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -226,6 +226,15 @@
 | 188 | AMD Radeon RX 9070 XT 16GB（OctaQuanta muse15_s4k） | Strata-odce8 v2 T-037 | OctaQuanta S4_K e4l4 13.78 GiB | — | 44.7 tok/s std（rep 73.1；plain 30.8；llama.cpp tg128 37.0） | 927.8 pp512（llama.cpp 1,176.7） | WikiText-2 PPL 6.7764（优于 Meta 官方 INT4 6.8444）· KLD 0.027 / Top-1 93.6% | 13.78 GiB VRAM | L1:16GB·AMD / L2:其他·4-bit / L3:octaquanta-Strata | [github.com](https://github.com/mhndayesh/OctaQuanta) |
 | 189 | AMD RX 9070 XT 16GB + Radeon AI PRO R9700 32GB（huihui IQ4R） | Radiance 2.13.0 | huihui abliterated IQ4R-V4 (GPTQ) | 256K | 174 tok/s on coding turns（⚠ 去审查衍生） | — | IQ4R-V4 calibrated；vision tower in RAM | 两卡拆分 | L1:32GB·AMD / L2:其他·4-bit / L3:Radiance | [github.com](https://github.com/kr4ckhe4d/local-llm-benchmarks) |
 | 190 | 2× AMD Radeon RX 9070 XT 16GB（llama.cpp-rdna-lab Muse Q6） | llama.cpp-rdna-lab | GGUF Q6 | 475K（400K 深度） | 44 tok/s behind 400K tokens | 451K tokens in 134 s（Mistral Q4 参照） | — | 2×16 GB VRAM | L1:多卡·AMD / L2:Q6_K·6-bit / L3:llama.cpp | [github.com](https://github.com/MrLordCat/llama.cpp-rdna-lab) |
+| 191 | NVIDIA RTX 3090 24GB（Glimmer 3090 FITQ 1.0 T4） | Glimmer 3090 (Ampere) | FITQ 1.0 T4 4.67bpw | 256K | 115 tok/s Python generation single stream（256K English prose 45.5；64 streams 970 为聚合） | 2,948 tok/s @32K | QuantMark Macro KL 0.008595 / 99.14% fidelity | 24 GB VRAM | L1:24GB·NVIDIA / L2:其他·4.67bpw / L3:Glimmer 3090 | [github.com](https://github.com/oneES1/glimmer-3090) |
+| 192 | NVIDIA RTX PRO 6000 Blackwell 96GB（gsgun QAD8 STE4-v2） | Basalt fork (gsgun QAD8) | DERISKED QAD8 BF16STE4-v2 (NVFP4 STE QAT) | — | 212.2 tok/s C1（C12 med 66.6 / agg 592.4 为聚合） | 16,201 tok/s @4K | S4 gate n=4136 KLD 0.01740 / top-1 92.58%；DERISKED 重打包 | 96 GB VRAM | L1:96GB·NVIDIA / L2:NVFP4·4-bit / L3:Basalt fork | [github.com](https://github.com/gsgun/muse-glimmer-1.5-qad8-bf16ste3-rtx-pro-6000) |
+| 193 | NVIDIA RTX PRO 6000 Blackwell 96GB（gsgun QAD8 STE3 回滚档） | Basalt fork (gsgun QAD8) | DERISKED QAD8 BF16STE3 (NVFP4 STE QAT) | — | 197.5 tok/s C1（C12 med 53.0 为聚合） | 14,468 tok/s @4K | S4 gate KLD 0.01916 / top-1 92.65%；DERISKED 重打包 | 96 GB VRAM | L1:96GB·NVIDIA / L2:NVFP4·4-bit / L3:Basalt fork | [github.com](https://github.com/gsgun/muse-glimmer-1.5-qad8-bf16ste3-rtx-pro-6000) |
+| 194 | NVIDIA Jetson AGX Orin 64GB（orinfer UD-Q4_K_XL） | orinfer (sm_87) | UD-Q4_K_XL + DFlash2 (block 16) | 256K | 8.23 tok/s plain greedy（DFlash2 17.61 repo-code；高接受提示 70.71） | 281.1 / 292.5 @1K/8K plain | Greedy spec==plain 64/64；logits KLD 4e-5..5e-4 | 14.61 GiB + 1.75 GiB drafter | L1:统一内存·NVIDIA / L2:UD-Q·4-bit / L3:orinfer | [github.com](https://github.com/ampliq-dev/orinfer) |
+| 195 | Jetson AGX Orin 64GB + RTX 3080（orinfer split 20 双 GPU） | orinfer 2-worker (Orin + RTX 3080) | UD-Q4_K_XL + DFlash2 | — | 12.99 tok/s plain greedy（8.43 单 Orin，+54.1%） | 1k prompt prefill 提升 | 5.777 / 8.820 GiB weight arenas | 64 GB UMA + RTX 3080 VRAM | L1:多卡·NVIDIA / L2:UD-Q·4-bit / L3:orinfer | [github.com](https://github.com/ampliq-dev/orinfer) |
+| 196 | AMD Radeon RX 6800 XT 16GB（BLACKADDER OBLITERATED-Q8） | BLACKADDER v2.8 Vulkan 1.2 | OBLITERATED-Q8 (52/52 L) | 64K | 29.56 tok/s（29.68；selective 61.47 2.09×；⚠ 去审查衍生） | 441.2 tok/s | P4 32/32 exact；0 VUID / 0 spills | 12.80–13.01 GiB | L1:16GB·AMD / L2:Q8_0·8-bit / L3:BLACKADDER | [github.com](https://github.com/darkfibr/blackadder) |
+| 197 | AMD Radeon RX 6800 XT 16GB（BLACKADDER INT4-Q4_K 1M KV-Vault） | BLACKADDER v2.8 Vulkan 1.2 | 官方 INT4-Q4_K + 1M KV-Vault | 1M（needle exact） | 25.57 tok/s（1M KV-Vault needle exact） | 353.5 tok/s @6,826t | 1M  needle 精确召回 | 12.80 GiB | L1:16GB·AMD / L2:INT4-QAT·4-bit / L3:BLACKADDER | [github.com](https://github.com/darkfibr/blackadder) |
+| 198 | AMD Radeon RX 9060 XT 16GB（AMPERE UD-Q4_K_XL + DFlash2） | AMPERE | UD-Q4_K_XL + DFlash2 | — | 15.1 t/s with DFlash2 n_max 4（10.2 t/s 无草稿；2026-12-19） | — | — | 16 GB VRAM | L1:16GB·AMD / L2:UD-Q·4-bit / L3:AMPERE | [github.com](https://github.com/ominousrat/AMPERE) |
+| 199 | NVIDIA RTX 3060 12GB（HDLab Lightning FITQ t3 + DFlash2） | HDLab Lightning 0.92.2 | Muse FITQ t3 + DFlash2 drafter | 58K | 26 tok/s Dutch（183 code；⚠ 去审查衍生） | ~1,050 tok/s | 62/63 与 61/63 测试 | 12 GB VRAM | L1:12GB·NVIDIA / L2:其他·3-bit / L3:HDLab Lightning | [github.com](https://github.com/Cardan64/bumblebee-llm-metingen) |
 ## 2. 量化质量基线
 
 Meta 官方模型卡：AA Intelligence Index v5.0.2 — Muse Glimmer 1.5 **34** / Qwen4-35B 25 / Qwen3.8-27B 20 / Inkling 2 Mini 20 / Muse 1.0 6。DeepSWE v1.1 74.1；Terminal-Bench 4.1 34.9；AutomationBench 65.0；每任务输出 66.2K token。
