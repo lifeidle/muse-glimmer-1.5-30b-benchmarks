@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 3225" width="100%" role="img" aria-label="Quantization quality comparison">
-<rect width="1220" height="3225" fill="#0d1117"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 3490" width="100%" role="img" aria-label="Quantization quality comparison">
+<rect width="1220" height="3490" fill="#0d1117"/>
 <text x="24" y="35" font-size="21" font-weight="700" fill="#e6edf3">同体积量化质量对比：谁的量化保真度更高</text>
 <text x="24" y="59" font-size="12.3" fill="#8b949e">🟢 同协议实测可直接横比 · ⚠ 跨协议仅作方向参考 · KLD ↓ 越小越好，Top-1 ↑ 越高越好</text>
 <text x="24" y="84" font-size="11.8" font-weight="700" fill="#82aaff" text-anchor="start">量化方案 · 体积</text>
@@ -556,7 +556,7 @@
 <text x="1196" y="2948" font-size="11" fill="#8b949e" text-anchor="end">TandemEngine</text>
 <rect x="16" y="2974" width="1188" height="30" rx="5" fill="#161b22"/>
 <rect x="16" y="2974" width="3.5" height="30" rx="1.7" fill="#d29922"/>
-<text x="28" y="2995" font-size="12.5" font-weight="700" fill="#d29922">⚠ 跨协议参考 · Tessera EXLR8 QuantMark 逐词保真度（参考引擎不同）</text>
+<text x="28" y="2995" font-size="12.5" font-weight="700" fill="#d29922">⚠ 跨协议参考 · QuantMark 逐词保真度 / Macro KL（参考引擎不同）</text>
 <rect x="20" y="3016" width="1180" height="36" rx="3" fill="#3fb950" opacity="0.35"/>
 <text x="28" y="3034" font-size="12.3" font-weight="700" fill="#e6edf3">EXLR8 k4 (5.16bpw) ✓</text>
 <text x="28" y="3048" font-size="10.3" fill="#8b949e">17 GiB</text>
@@ -574,8 +574,71 @@
 <text x="788" y="3078" font-size="11.5" font-weight="400" fill="#e6edf3">96.4%</text>
 <text x="892" y="3078" font-size="11.2" fill="#e6edf3">code 97.7 · agent 93.2</text>
 <text x="1196" y="3078" font-size="11" fill="#8b949e" text-anchor="end">Tessera</text>
-<text x="24" y="3136" font-size="11.2" fill="#8b949e">新结论：OctaQuanta muse15_s4k 13.78 GiB WikiText-2 PPL 6.7764 / KLD 0.027 / Top-1 93.6%，优于 Meta 官方 INT4-Q4_K 14.60 GiB 的 6.8444；TandemEngine EXL3 4.00-H6 KL 0.0212 / Top-1 94.82% </text>
-<text x="24" y="3153" font-size="11.2" fill="#8b949e">最接近 BF16；EXLR8 k4 QuantMark 逐词保真度 99.1%。</text>
-<text x="24" y="3170" font-size="11.2" fill="#8b949e">数据均为 GitHub 一手实测；KLD 以各自 BF16/原生权重为参考，⚠ 跨协议组不可直接相减。</text>
-<text x="1196" y="3211" font-size="11" fill="#8b949e" text-anchor="end">github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks</text>
+<text x="28" y="3110" font-size="12.3" font-weight="400" fill="#e6edf3">FITQ 1.0 T4</text>
+<text x="28" y="3124" font-size="10.3" fill="#8b949e">4.67 bpw</text>
+<rect x="396" y="3108" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="3108" width="7.4" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="3116" font-size="11.5" font-weight="400" fill="#e6edf3">0.008595</text>
+<rect x="640" y="3108" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="3108" width="134.5" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="3116" font-size="11.5" font-weight="400" fill="#e6edf3">99.14%</text>
+<text x="892" y="3116" font-size="11.2" fill="#e6edf3">Glimmer 3090 选用</text>
+<text x="1196" y="3116" font-size="11" fill="#8b949e" text-anchor="end">QuantMark</text>
+<text x="28" y="3148" font-size="12.3" font-weight="400" fill="#e6edf3">Meta 官方 INT4</text>
+<text x="28" y="3162" font-size="10.3" fill="#8b949e">4.13 bpw</text>
+<rect x="396" y="3146" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="3146" width="35.2" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="3154" font-size="11.5" font-weight="400" fill="#e6edf3">0.040872</text>
+<rect x="640" y="3146" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="3146" width="114.5" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="3154" font-size="11.5" font-weight="400" fill="#e6edf3">96.00%</text>
+<text x="892" y="3154" font-size="11.2" fill="#e6edf3">Macro KL 高 4.76×</text>
+<text x="1196" y="3154" font-size="11" fill="#8b949e" text-anchor="end">QuantMark</text>
+<text x="28" y="3186" font-size="12.3" font-weight="400" fill="#e6edf3">Unsloth UD-Q4_K_XL</text>
+<text x="28" y="3200" font-size="10.3" fill="#8b949e">4.50 bpw</text>
+<rect x="396" y="3184" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="3184" width="35.3" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="3192" font-size="11.5" font-weight="400" fill="#e6edf3">0.040938</text>
+<rect x="640" y="3184" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="3184" width="114.5" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="3192" font-size="11.5" font-weight="400" fill="#e6edf3">95.99%</text>
+<text x="892" y="3192" font-size="11.2" fill="#e6edf3">同 4-bit 档对照</text>
+<text x="1196" y="3192" font-size="11" fill="#8b949e" text-anchor="end">QuantMark</text>
+<rect x="16" y="3218" width="1188" height="30" rx="5" fill="#161b22"/>
+<rect x="16" y="3218" width="3.5" height="30" rx="1.7" fill="#82aaff"/>
+<text x="28" y="3239" font-size="12.5" font-weight="700" fill="#82aaff">🟢 同协议 P · gsgun DERISKED QAD8 STE 逐档（S4 gate n=4136 vs STE fp16 ref）</text>
+<rect x="20" y="3260" width="1180" height="36" rx="3" fill="#3fb950" opacity="0.35"/>
+<text x="28" y="3278" font-size="12.3" font-weight="700" fill="#e6edf3">QAD8 BF16STE4-v2 (static scale) ✓</text>
+<text x="28" y="3292" font-size="10.3" fill="#8b949e">96 GB 卡</text>
+<rect x="396" y="3276" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="3276" width="15.0" height="10" rx="3" fill="#3fb950"/>
+<text x="558" y="3284" font-size="11.5" font-weight="700" fill="#e6edf3">0.0174</text>
+<rect x="640" y="3276" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="3276" width="92.8" height="10" rx="3" fill="#3fb950"/>
+<text x="788" y="3284" font-size="11.5" font-weight="700" fill="#e6edf3">92.58%</text>
+<text x="892" y="3284" font-size="11.2" fill="#e6edf3">C1 212.2 · 4K pf 16,201</text>
+<text x="1196" y="3284" font-size="11" fill="#8b949e" text-anchor="end">gsgun</text>
+<text x="28" y="3316" font-size="12.3" font-weight="400" fill="#e6edf3">QAD8 BF16STE4</text>
+<text x="28" y="3330" font-size="10.3" fill="#8b949e">96 GB 卡</text>
+<rect x="396" y="3314" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="3314" width="15.0" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="3322" font-size="11.5" font-weight="400" fill="#e6edf3">0.0174</text>
+<rect x="640" y="3314" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="3314" width="92.8" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="3322" font-size="11.5" font-weight="400" fill="#e6edf3">92.58%</text>
+<text x="892" y="3322" font-size="11.2" fill="#e6edf3">C1 210.8 · 4K pf 16,032</text>
+<text x="1196" y="3322" font-size="11" fill="#8b949e" text-anchor="end">gsgun</text>
+<text x="28" y="3354" font-size="12.3" font-weight="400" fill="#e6edf3">QAD8 BF16STE3</text>
+<text x="28" y="3368" font-size="10.3" fill="#8b949e">96 GB 卡</text>
+<rect x="396" y="3352" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="3352" width="16.5" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="3360" font-size="11.5" font-weight="400" fill="#e6edf3">0.01916</text>
+<rect x="640" y="3352" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="3352" width="93.2" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="3360" font-size="11.5" font-weight="400" fill="#e6edf3">92.65%</text>
+<text x="892" y="3360" font-size="11.2" fill="#e6edf3">C1 197.5 · 4K pf 14,468</text>
+<text x="1196" y="3360" font-size="11" fill="#8b949e" text-anchor="end">gsgun</text>
+<text x="24" y="3418" font-size="11.2" fill="#8b949e">新结论：QuantMark 中 FITQ 1.0 T4（4.67bpw）Macro KL 0.008595 / 99.14%，比 Meta INT4 0.040872（96.00%）与 UD-Q4_K_XL 0.040938（95.99%）低 79%；gsgun QAD8 STE4-v2 KLD 0.01740 / 92.58%。</text>
+<text x="24" y="3435" font-size="11.2" fill="#8b949e">数据均为 GitHub 一手实测；KLD 以各自 BF16/原生权重为参考，⚠ 跨协议组不可直接相减。</text>
+<text x="1196" y="3476" font-size="11" fill="#8b949e" text-anchor="end">github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks</text>
 </svg>
