@@ -4,8 +4,8 @@
   "title_en": "Quantization quality at comparable size: which pack preserves the model better",
   "sub_zh": "🟢 同协议实测可直接横比 · ⚠ 跨协议仅作方向参考 · KLD ↓ 越小越好，Top-1 ↑ 越高越好",
   "sub_en": "🟢 Same-protocol runs are directly comparable · ⚠ cross-protocol = directional only · KLD ↓ lower is better, Top-1 ↑ higher is better",
-  "note_zh": "新结论：OctaQuanta muse15_s4k 13.78 GiB WikiText-2 PPL 6.7764 / KLD 0.027 / Top-1 93.6%，优于 Meta 官方 INT4-Q4_K 14.60 GiB 的 6.8444；TandemEngine EXL3 4.00-H6 KL 0.0212 / Top-1 94.82% 最接近 BF16；EXLR8 k4 QuantMark 逐词保真度 99.1%。",
-  "note_en": "New: OctaQuanta muse15_s4k 13.78 GiB WikiText-2 PPL 6.7764 / KLD 0.027 / Top-1 93.6% beats Meta official INT4-Q4_K 14.60 GiB (6.8444); TandemEngine EXL3 4.00-H6 KL 0.0212 / Top-1 94.82% is closest to BF16; EXLR8 k4 QuantMark fidelity 99.1%."
+  "note_zh": "新结论：QuantMark 中 FITQ 1.0 T4（4.67bpw）Macro KL 0.008595 / 99.14%，比 Meta INT4 0.040872（96.00%）与 UD-Q4_K_XL 0.040938（95.99%）低 79%；gsgun QAD8 STE4-v2 KLD 0.01740 / 92.58%。",
+  "note_en": "New: QuantMark official benchmark: FITQ 1.0 T4 (4.67bpw) Macro KL 0.008595 / 99.14% fidelity, ~79% lower than Meta INT4 0.040872 (96.00%) and UD-Q4_K_XL 0.040938 (95.99%); gsgun QAD8 STE4-v2 same-protocol KLD 0.01740 / Top-1 92.58% at C1 212.2 tok/s."
  },
  "groups": [
   {
@@ -598,8 +598,8 @@
    ]
   },
   {
-   "title_zh": "⚠ 跨协议参考 · Tessera EXLR8 QuantMark 逐词保真度（参考引擎不同）",
-   "title_en": "⚠ Cross-protocol reference · Tessera EXLR8 QuantMark word-level fidelity",
+   "title_zh": "⚠ 跨协议参考 · QuantMark 逐词保真度 / Macro KL（参考引擎不同）",
+   "title_en": "⚠ Cross-protocol reference · QuantMark word-level fidelity / Macro KL",
    "rows": [
     {
      "name": "EXLR8 k4 (5.16bpw)",
@@ -619,6 +619,67 @@
      "top1v": 96.4,
      "extra": "code 97.7 · agent 93.2",
      "src": "Tessera"
+    },
+    {
+     "name": "FITQ 1.0 T4",
+     "size": "4.67 bpw",
+     "kld": 0.008595,
+     "top1": "99.14%",
+     "top1v": 99.14,
+     "extra": "Glimmer 3090 选用",
+     "src": "QuantMark"
+    },
+    {
+     "name": "Meta 官方 INT4",
+     "size": "4.13 bpw",
+     "kld": 0.040872,
+     "top1": "96.00%",
+     "top1v": 96.0,
+     "extra": "Macro KL 高 4.76×",
+     "src": "QuantMark"
+    },
+    {
+     "name": "Unsloth UD-Q4_K_XL",
+     "size": "4.50 bpw",
+     "kld": 0.040938,
+     "top1": "95.99%",
+     "top1v": 95.99,
+     "extra": "同 4-bit 档对照",
+     "src": "QuantMark"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 P · gsgun DERISKED QAD8 STE 逐档（S4 gate n=4136 vs STE fp16 ref）",
+   "title_en": "🟢 Same-protocol P · gsgun DERISKED QAD8 STE tiers (S4 gate n=4136 vs STE fp16 ref)",
+   "rows": [
+    {
+     "name": "QAD8 BF16STE4-v2 (static scale)",
+     "size": "96 GB 卡",
+     "kld": 0.0174,
+     "top1": "92.58%",
+     "top1v": 92.58,
+     "extra": "C1 212.2 · 4K pf 16,201",
+     "src": "gsgun",
+     "best": true
+    },
+    {
+     "name": "QAD8 BF16STE4",
+     "size": "96 GB 卡",
+     "kld": 0.0174,
+     "top1": "92.58%",
+     "top1v": 92.58,
+     "extra": "C1 210.8 · 4K pf 16,032",
+     "src": "gsgun"
+    },
+    {
+     "name": "QAD8 BF16STE3",
+     "size": "96 GB 卡",
+     "kld": 0.01916,
+     "top1": "92.65%",
+     "top1v": 92.65,
+     "extra": "C1 197.5 · 4K pf 14,468",
+     "src": "gsgun"
     }
    ]
   }
