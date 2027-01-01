@@ -4,8 +4,8 @@
   "title_en": "Quantization quality at comparable size: which pack preserves the model better",
   "sub_zh": "🟢 同协议实测可直接横比 · ⚠ 跨协议仅作方向参考 · KLD ↓ 越小越好，Top-1 ↑ 越高越好",
   "sub_en": "🟢 Same-protocol runs are directly comparable · ⚠ cross-protocol = directional only · KLD ↓ lower is better, Top-1 ↑ higher is better",
-  "note_zh": "新结论：rdna4-lab RX 9070 XT 同测 EXL3 3.5bpw KLD 0.0187 优于 3.0bpw 0.0331 与 Coder393 Radiance 0.03832；L0xRE V3 High SweetSpot-QSA WT2 KLD 0.0048 / PPL 8.3077，V3 Low 0.0477 / 8.5490；LUOXIAO92 Q4_K_M 0.0556 比 NVFP4 0.1724 低 3.10×。",
-  "note_en": "New: rdna4-lab RX 9070 XT paired KLD: EXL3 3.5bpw 0.0187 beats 3.0bpw 0.0331 and Coder393 Radiance 0.03832; L0xRE V3 High QSA WT2 KLD 0.0048 / PPL 8.3077, V3 Low 0.0477 / 8.5490; LUOXIAO92 Q4_K_M 0.0556 is 3.10x below NVFP4 0.1724."
+  "note_zh": "新结论：OctaQuanta muse15_s4k 13.78 GiB WikiText-2 PPL 6.7764 / KLD 0.027 / Top-1 93.6%，优于 Meta 官方 INT4-Q4_K 14.60 GiB 的 6.8444；TandemEngine EXL3 4.00-H6 KL 0.0212 / Top-1 94.82% 最接近 BF16；EXLR8 k4 QuantMark 逐词保真度 99.1%。",
+  "note_en": "New: OctaQuanta muse15_s4k 13.78 GiB WikiText-2 PPL 6.7764 / KLD 0.027 / Top-1 93.6% beats Meta official INT4-Q4_K 14.60 GiB (6.8444); TandemEngine EXL3 4.00-H6 KL 0.0212 / Top-1 94.82% is closest to BF16; EXLR8 k4 QuantMark fidelity 99.1%."
  },
  "groups": [
   {
@@ -508,6 +508,117 @@
      "top1v": null,
      "extra": "PPL 8.5490 · 134/150 xhigh",
      "src": "L0xRE"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 L · OctaQuanta 60×512 WikiText-2（Meta BF16 PPL 6.6908 参考）",
+   "title_en": "🟢 Same-protocol L · OctaQuanta 60x512 WikiText-2 (Meta BF16 PPL 6.6908 ref)",
+   "rows": [
+    {
+     "name": "Meta 官方 INT4-Q4_K",
+     "size": "14.60 GiB",
+     "kld": null,
+     "top1": "—",
+     "top1v": null,
+     "extra": "PPL 6.8444",
+     "src": "OctaQuanta"
+    },
+    {
+     "name": "muse15_s4k (e4l4)",
+     "size": "13.78 GiB",
+     "kld": 0.027,
+     "top1": "93.6%",
+     "top1v": 93.6,
+     "extra": "PPL 6.7764 · 优于 Meta",
+     "src": "OctaQuanta",
+     "best": true
+    },
+    {
+     "name": "muse15_qtip30 (e4l4)",
+     "size": "10.87 GiB",
+     "kld": 0.064,
+     "top1": "90.7%",
+     "top1v": 90.7,
+     "extra": "PPL 6.9520",
+     "src": "OctaQuanta"
+    },
+    {
+     "name": "muse15_qtip_mix",
+     "size": "10.19 GiB",
+     "kld": 0.086,
+     "top1": "89.0%",
+     "top1v": 89.0,
+     "extra": "PPL 7.0435",
+     "src": "OctaQuanta"
+    },
+    {
+     "name": "muse15_qtip25",
+     "size": "9.42 GiB",
+     "kld": 0.124,
+     "top1": "87.0%",
+     "top1v": 87.0,
+     "extra": "PPL 7.2505",
+     "src": "OctaQuanta"
+    },
+    {
+     "name": "muse15_e8p12",
+     "size": "7.96 GiB",
+     "kld": 0.271,
+     "top1": "80.2%",
+     "top1v": 80.2,
+     "extra": "PPL 8.0740 · 最快",
+     "src": "OctaQuanta"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 M · TandemEngine DGX Spark EXL3 逐档（vs BF16）",
+   "title_en": "🟢 Same-protocol M · TandemEngine DGX Spark EXL3 tiers (vs BF16)",
+   "rows": [
+    {
+     "name": "EXL3 4.00-H6",
+     "size": "13.61 GiB",
+     "kld": 0.0212,
+     "top1": "94.82%",
+     "top1v": 94.82,
+     "extra": "PPL 6.5944 · 54.6 t/s",
+     "src": "TandemEngine",
+     "best": true
+    },
+    {
+     "name": "EXL3 3.25-H5",
+     "size": "11.08 GiB",
+     "kld": 0.0444,
+     "top1": "92.23%",
+     "top1v": 92.23,
+     "extra": "PPL 6.7228 · 73.0 t/s",
+     "src": "TandemEngine"
+    }
+   ]
+  },
+  {
+   "title_zh": "⚠ 跨协议参考 · Tessera EXLR8 QuantMark 逐词保真度（参考引擎不同）",
+   "title_en": "⚠ Cross-protocol reference · Tessera EXLR8 QuantMark word-level fidelity",
+   "rows": [
+    {
+     "name": "EXLR8 k4 (5.16bpw)",
+     "size": "17 GiB",
+     "kld": null,
+     "top1": "99.1%",
+     "top1v": 99.1,
+     "extra": "code 99.4 · agent 98.1",
+     "src": "Tessera",
+     "best": true
+    },
+    {
+     "name": "EXLR8 k3 (4.26bpw)",
+     "size": "14 GiB",
+     "kld": null,
+     "top1": "96.4%",
+     "top1v": 96.4,
+     "extra": "code 97.7 · agent 93.2",
+     "src": "Tessera"
     }
    ]
   }
